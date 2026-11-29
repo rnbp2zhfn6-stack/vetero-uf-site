@@ -815,21 +815,7 @@ body { background: var(--paper); color: var(--ink); }
 /* VeteRo studio renders: digital visualizations are clearly labelled and never replace source photos. */
 .product-story-media { position: relative; background: #F5F2E9; }
 .product-story-media img { object-fit: contain; padding: 8px; background: #F5F2E9; }
-.visualization-stamp {
-  position: absolute;
-  left: 12px;
-  bottom: 12px;
-  z-index: 2;
-  padding: 6px 9px;
-  border: 1px solid rgba(53,70,56,.14);
-  background: rgba(255,254,250,.92);
-  color: #536052;
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: .13em;
-  line-height: 1.2;
-  text-transform: uppercase;
-}
+
 .gallery-main {
   width: 100%;
   height: auto;
@@ -905,8 +891,8 @@ body { background: var(--paper); color: var(--ink); }
 .form-privacy-note,.form-submit-status { margin:0; color:var(--muted); font-size:10px; line-height:1.6; }
 .form-submit-status { color:var(--green); }
 .gallery-main { position:relative; }
-.gallery-image-label { position:absolute; left:13px; bottom:13px; z-index:2; padding:7px 10px; border:1px solid rgba(53,70,56,.13); background:rgba(255,254,250,.94); color:var(--green); font-size:9px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; pointer-events:none; }
-.gallery-image-label[hidden] { display:none; }
+
+
 .gallery-thumb:focus-visible,.gallery-main:focus-visible { outline:2px solid var(--green); outline-offset:3px; }
 @media (max-width:760px) {
   .trust-strip-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px 20px; }
@@ -1037,7 +1023,7 @@ body { background: var(--paper); color: var(--ink); }
 .pillow-stage-gallery .pillow-stage-controls button { min-height: 32px; }
 .product-story-media { aspect-ratio: 1 / 1; background: #F5F2E9; }
 .product-story-media img { background: #F5F2E9; }
-.visualization-stamp-photo { background: rgba(255,254,250,.94); }
+
 @media (max-width:760px) {
   .pillow-stage { margin: 22px 0 30px; }
   .pillow-stage-surface { aspect-ratio: 4 / 3; }

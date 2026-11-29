@@ -91,7 +91,6 @@ function closeLightbox() {
 }
 
 const galleryThumbs = document.querySelectorAll("[data-gallery-thumb]");
-const galleryLabel = document.querySelector("[data-gallery-label]");
 const galleryStage = document.querySelector("[data-pillow-stage]");
 if (lightboxOpen) lightboxOpen.disabled = false;
 galleryThumbs.forEach(button => {
@@ -100,23 +99,18 @@ galleryThumbs.forEach(button => {
     if (!mainImage) return;
     mainImage.src = button.dataset.image;
     mainImage.alt = button.dataset.alt || "VeteRo produktbild";
-    if (galleryLabel) {
-      const isRender = button.dataset.kind === "render";
-      galleryLabel.hidden = !isRender;
-      galleryLabel.textContent = isRender ? "3D-visualisering" : "";
-    }
     if (galleryStage) {
-      const isRender = button.dataset.kind === "render";
+      const isInteractiveView = button.dataset.kind === "render";
       galleryStage.dataset.stageKind = button.dataset.kind || "photo";
-      galleryStage.classList.toggle("is-stage-disabled", !isRender);
+      galleryStage.classList.toggle("is-stage-disabled", !isInteractiveView);
       galleryStage.querySelectorAll("[data-stage-step],[data-stage-reset]").forEach(control => {
-        control.disabled = !isRender;
+        control.disabled = !isInteractiveView;
       });
       const stageHint = galleryStage.querySelector("[data-stage-hint]");
       if (stageHint) {
-        stageHint.textContent = isRender
-          ? "Dra bilden med musen eller fingret för att ändra perspektivet. Du kan också använda knapparna."
-          : "Originalfoto visas utan perspektiveffekt. Välj en 3D-visualisering för att ändra vyn.";
+        stageHint.textContent = isInteractiveView
+          ? "Dra bilden med musen eller fingret för att ändra vinkeln. Du kan också använda knapparna."
+          : "Den här bilden har ingen justerbar vinkel. Välj huvudbilden för att använda reglagen.";
       }
     }
     galleryThumbs.forEach(thumb => {
@@ -250,7 +244,7 @@ document.querySelectorAll("[data-pillow-stage]").forEach(stage => {
     controls.forEach(button => { button.disabled = disabled; });
     if (reset) reset.disabled = disabled;
     if (hint && disabled) {
-      hint.textContent = "Originalfoto visas utan perspektiveffekt. Välj en 3D-visualisering för att ändra vyn.";
+      hint.textContent = "Den här bilden har ingen justerbar vinkel. Välj huvudbilden för att använda reglagen.";
     }
   };
 
