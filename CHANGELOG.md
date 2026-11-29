@@ -105,3 +105,12 @@
 - Uppdaterat integritetssidan om hur formuläret fungerar.
 - Lagt till tydlig märkning av 3D-visualiseringar respektive originalfoton i produktgalleriet.
 - Förbättrat fokusmarkeringar, formulärfält och mobilanpassning.
+
+
+## 29 november 2026 – förenklad produktfotografering
+
+- Ersatt de tre konkurrerande produktbilderna på startsidan med ett riktigt miljöfoto.
+- Behållit de tre produktförklaringarna som text i en gemensam redaktionell layout.
+- Förenklat produktsidans galleri till samma riktiga produktfoto.
+- Tagit bort rendergalleriet och perspektivreglagen från produktsidan.
+- Uppdaterat produktens sociala förhandsvisning, strukturerade bilddata och bildsitemap till den riktiga produktbilden.
