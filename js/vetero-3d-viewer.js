@@ -122,6 +122,7 @@ function createCushion(THREE, options) {
   const height = options.height;
   const columns = 8;
   const rows = 2;
+  const showChannels = options.channels !== false;
   const group = new THREE.Group();
 
   function surfaceHeight(x, z, isTop) {
@@ -142,9 +143,13 @@ function createCushion(THREE, options) {
     const grooveZ = Math.exp(-Math.pow(seamDistanceZ / .022, 2));
 
     if (isTop) {
-      return .018 + edge * (.128 + bump * .045 - grooveX * .052 - grooveZ * .046);
+      if (showChannels) {
+        return .018 + edge * (height * .43 + bump * .045 - grooveX * .052 - grooveZ * .046);
+      }
+      const softFold = Math.cos((x / length) * Math.PI * 2) * Math.cos((z / width) * Math.PI) * .008;
+      return .018 + edge * (height * .43 + softFold);
     }
-    return -.018 - edge * (.105 + bump * .018);
+    return -.018 - edge * (height * .38 + (showChannels ? bump * .018 : .006));
   }
 
   function buildSurface(isTop) {
@@ -244,23 +249,32 @@ function createCushion(THREE, options) {
     group.add(seam);
   };
 
-  for (let column = 1; column < columns; column += 1) {
-    const x = -length / 2 + (column / columns) * length;
-    const points = [];
-    for (let i = 0; i <= 42; i += 1) {
-      const z = -width / 2 + .07 + (i / 42) * (width - .14);
-      points.push(new THREE.Vector3(x, surfaceHeight(x, z, true) + .006, z));
+  if (showChannels) {
+    for (let column = 1; column < columns; column += 1) {
+      const x = -length / 2 + (column / columns) * length;
+      const points = [];
+      for (let i = 0; i <= 42; i += 1) {
+        const z = -width / 2 + .07 + (i / 42) * (width - .14);
+        points.push(new THREE.Vector3(x, surfaceHeight(x, z, true) + .006, z));
+      }
+      addSeam(points);
     }
-    addSeam(points);
-  }
-  for (let row = 1; row < rows; row += 1) {
-    const z = -width / 2 + (row / rows) * width;
-    const points = [];
-    for (let i = 0; i <= 120; i += 1) {
-      const x = -length / 2 + .10 + (i / 120) * (length - .20);
-      points.push(new THREE.Vector3(x, surfaceHeight(x, z, true) + .006, z));
+    for (let row = 1; row < rows; row += 1) {
+      const z = -width / 2 + (row / rows) * width;
+      const points = [];
+      for (let i = 0; i <= 120; i += 1) {
+        const x = -length / 2 + .10 + (i / 120) * (length - .20);
+        points.push(new THREE.Vector3(x, surfaceHeight(x, z, true) + .006, z));
+      }
+      addSeam(points);
     }
-    addSeam(points);
+  } else {
+    const edgeSeam = perimeterPoints.map(([x,z]) => {
+      const insetX = x * .985;
+      const insetZ = z * .91;
+      return new THREE.Vector3(insetX, surfaceHeight(insetX,insetZ,true) + .004, insetZ);
+    });
+    addSeam(edgeSeam);
   }
 
   return { group, surfaceHeight, length, width, columns, rows };
@@ -533,7 +547,8 @@ function createScene(THREE, stage) {
     height: .28,
     fabric: outerFabric,
     threadColor: 0xc8bdac,
-    seamRadius: .006
+    seamRadius: .004,
+    channels: false
   });
   outerGroup.add(outer.group);
 
@@ -545,7 +560,7 @@ function createScene(THREE, stage) {
   const cameraState = {
     yaw: .45,
     pitch: .76,
-    radius: 8.15,
+    radius: 10.0,
     target: new THREE.Vector3(0, -.01, 0)
   };
   const raycaster = new THREE.Raycaster();
@@ -612,6 +627,8 @@ function startViewer(root, THREE) {
   let pinchStartMidpoint = { x: 0, y: 0 };
   let pinchStartTarget = { x: 0, y: 0 };
   let resizeObserver = null;
+  let visibilityObserver = null;
+  let resizeFallback = false;
   let destroyed = false;
 
   function setStatus(message) {
@@ -738,7 +755,7 @@ function startViewer(root, THREE) {
   function resetView() {
     cameraState.yaw = .45;
     cameraState.pitch = .76;
-    cameraState.radius = 8.15;
+    cameraState.radius = 10.0;
     cameraState.target.set(0, -.01, 0);
     velocityYaw = 0;
     velocityPitch = 0;
@@ -945,6 +962,26 @@ function startViewer(root, THREE) {
   renderer.domElement.addEventListener("keydown", onKeyDown);
   renderer.domElement.addEventListener("contextmenu", onContextMenu);
 
+  function onContextLost(event) {
+    event.preventDefault();
+    spinning = false;
+    activePointer = null;
+    tug = null;
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    renderer.domElement.style.visibility = "hidden";
+    if (poster) {
+      poster.hidden = false;
+      poster.classList.remove("is-poster-hidden");
+    }
+    root.dataset.vr3dState = "fallback";
+    [insideButton, resetButton, spinButton].forEach(button => {
+      if (button) button.disabled = true;
+    });
+    setStatus("3D-visningen pausades av webbläsaren. Produktbilden visas i stället.");
+  }
+  renderer.domElement.addEventListener("webglcontextlost", onContextLost, false);
+
   function setVisible(next) {
     visible = next;
     if (!visible && raf) {
@@ -956,10 +993,14 @@ function startViewer(root, THREE) {
     }
   }
 
-  const intersectionObserver = new IntersectionObserver(entries => {
-    setVisible(Boolean(entries[0]?.isIntersecting));
-  }, { rootMargin: "160px 0px", threshold: .01 });
-  intersectionObserver.observe(root);
+  if ("IntersectionObserver" in window) {
+    visibilityObserver = new IntersectionObserver(entries => {
+      setVisible(Boolean(entries[0]?.isIntersecting));
+    }, { rootMargin: "160px 0px", threshold: .01 });
+    visibilityObserver.observe(root);
+  } else {
+    visible = true;
+  }
 
   const visibilityListener = () => {
     pageVisible = !document.hidden;
@@ -972,8 +1013,13 @@ function startViewer(root, THREE) {
   };
   document.addEventListener("visibilitychange", visibilityListener);
 
-  resizeObserver = new ResizeObserver(resize);
-  resizeObserver.observe(stage);
+  if ("ResizeObserver" in window) {
+    resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(stage);
+  } else {
+    window.addEventListener("resize", resize);
+    resizeFallback = true;
+  }
   resize();
 
   if (poster) {
@@ -1005,8 +1051,9 @@ function startViewer(root, THREE) {
     if (destroyed) return;
     destroyed = true;
     if (raf) cancelAnimationFrame(raf);
-    intersectionObserver.disconnect();
+    visibilityObserver?.disconnect();
     resizeObserver?.disconnect();
+    if (resizeFallback) window.removeEventListener("resize", resize);
     document.removeEventListener("visibilitychange", visibilityListener);
     renderer.domElement.removeEventListener("pointerdown", onPointerDown);
     renderer.domElement.removeEventListener("pointermove", onPointerMove);
@@ -1015,19 +1062,26 @@ function startViewer(root, THREE) {
     renderer.domElement.removeEventListener("wheel", onWheel);
     renderer.domElement.removeEventListener("keydown", onKeyDown);
     renderer.domElement.removeEventListener("contextmenu", onContextMenu);
+    renderer.domElement.removeEventListener("webglcontextlost", onContextLost);
+
+    const geometries = new Set();
+    const materials = new Set();
+    const textures = new Set();
     scene.traverse(object => {
-      if (object.geometry) object.geometry.dispose();
+      if (object.geometry) geometries.add(object.geometry);
       if (object.material) {
-        const materials = Array.isArray(object.material) ? object.material : [object.material];
-        materials.forEach(material => {
-          Object.keys(material).forEach(key => {
-            const value = material[key];
-            if (value && value.isTexture) value.dispose();
+        const objectMaterials = Array.isArray(object.material) ? object.material : [object.material];
+        objectMaterials.forEach(material => {
+          materials.add(material);
+          Object.values(material).forEach(value => {
+            if (value && value.isTexture) textures.add(value);
           });
-          material.dispose();
         });
       }
     });
+    textures.forEach(texture => texture.dispose());
+    geometries.forEach(geometry => geometry.dispose());
+    materials.forEach(material => material.dispose());
     renderer.dispose();
     renderer.domElement.remove();
   }

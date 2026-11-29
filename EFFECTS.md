@@ -23,7 +23,7 @@
 - Respekt för `prefers-reduced-motion`; animationer och övergångar reduceras.
 
 ## Medvetet inte implementerat
-- Ingen skannad 1:1-modell. Geometrin är en digital rekonstruktion utifrån produktens mått och kända konstruktion.
+- Ingen skannad 1:1-modell. Geometrin är en digital rekonstruktion utifrån produktens mått och kända konstruktion. Örngottet visas slätt och innerkuddens fack visas när insidan öppnas.
 - Ingen full tygfysik eller verifierad simulering av vetekornens fysik. Kornen i insynsläget rör sig endast lätt inom sina fack för att förklara konstruktionen.
 - Ingen AR ännu. Det kräver en kvalitetssäkrad modellfil i GLB/GLTF och separat test av AR-stöd.
 - Ingen pinned scrollscen, sensorstyrning eller scrolllås.

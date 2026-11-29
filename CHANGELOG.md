@@ -135,3 +135,12 @@
 - Lagt till lazy loading, poster/reservbild, WebGL-fallback och reducerad rörelse.
 - Behållit den statiska webbplatsen; ingen React/Next-migrering eller byggkedja införs.
 - Modellen är en digital rekonstruktion, inte en skanning. Full tygfysik och AR ingår inte i denna version.
+
+
+## 29 november 2026 – finjusterad 3D-konstruktion
+
+- Gjort örngottets yta slät i den digitala modellen; de sydda facken visas på innerkudden.
+- Lagt till en diskret kantstickning på örngottet i stället för innerkuddens rutmönster.
+- Ändrat start- och återställningszoom så att hela kudden och knytbanden ryms bättre i produktvisningen.
+- Lagt till reservläge om WebGL-kontexten försvinner och stöd för webbläsare som saknar observer-API:er.
+- Förbättrat städning av Three.js-material, texturer och geometrier så att delade resurser bara frigörs en gång.
