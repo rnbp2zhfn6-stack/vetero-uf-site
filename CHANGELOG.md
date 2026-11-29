@@ -123,3 +123,15 @@
 - Behållit en riktig produktbild med varm hemmiljö i produktberättelsen och på produktsidan.
 - Behållit de tre produktdelarna som text i stället för separata konkurrerande renderbilder.
 - Lagt till gruppfotot i bildsajtkartan för startsidan.
+
+
+## 29 november 2026 – interaktiv produktmodell
+
+- Lagt till en proceduralt modellerad VeteRo-kudde i Three.js.
+- Modellen har proportionerna 15 × 60 cm, två kanaler på bredden och ungefär åtta fack längs längden.
+- Lagt till rotation, zoom, panorering, tangentbordsstyrning och långsam automatisk rotation.
+- Lagt till ett insynsläge där örngottet lyfts undan och innerkudden visas.
+- Lagt till dragbara knytband med återgång.
+- Lagt till lazy loading, poster/reservbild, WebGL-fallback och reducerad rörelse.
+- Behållit den statiska webbplatsen; ingen React/Next-migrering eller byggkedja införs.
+- Modellen är en digital rekonstruktion, inte en skanning. Full tygfysik och AR ingår inte i denna version.

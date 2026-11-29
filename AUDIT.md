@@ -1,6 +1,6 @@
 # Granskning av VeteRo UF:s webbplats
 
-**Datum:** 27 november 2026  
+**Datum:** 29 november 2026  
 **Omfattning:** Startsida, produktsida, informationssidor, HTML, CSS, JavaScript, GitHub-branches, SEO och publicering.
 
 ## Bedömning
@@ -16,14 +16,22 @@ Den statiska lösningen med HTML, CSS och lätt JavaScript är fortfarande rätt
 | SEO | Unika titlar, beskrivningar, canonical, sitemap, robots och strukturerad data finns. Produktbenämningar och bildmetadata har nu städats. |
 | Tillgänglighet | Hoppa-länk, knappstyrda markörer, tangentbordsstöd och reducerad rörelse finns. Riktiga skärmläsartester återstår. |
 | Prestanda | Bilder levereras från extern bildtjänst. Nya egna produktbilder bör optimeras innan de läggs till. Lighthouse-baslinje ska köras. |
-| Underhåll | Ingen npm-/byggkedja behövs för webbplatsen. Ett äldre, oanvänt lagerutforskar-skript har tagits bort från huvudgrenen. |
+| Underhåll | Webbplatsen är fortsatt statisk. En avgränsad Three.js-visare laddas från CDN först när den närmar sig skärmen. |
 
 ## Upptäckt i GitHub
 
 - `main` är den aktiva publiceringsgrenen.
 - `feature/del2-safe-enhancements` är en äldre, avvikande experimentgren. Den ligger både före och efter `main` i historiken och ska inte slås ihop rakt av.
 - `js/vetero-layer-explorer.js` var inte längre inläst av någon aktiv sida och har tagits bort från `main`.
-- Den aktuella sidan behöver inte installera React, Vue, Three.js, GSAP eller andra tunga klientramverk för att fungera bra.
+- Startsidan behöver inte migreras till React eller Next.js. Three.js används endast i den avgränsade produktvisaren, och hämtas först när den kommer nära skärmen.
+
+## Interaktiv produktupplevelse
+
+- Lagt till en proceduralt modellerad 3D-kudde med proportionerna 15 × 60 cm, två kanaler på bredden och ungefär åtta fack längs längden.
+- Lagt till rotation, zoom, panorering, tangentbordskontroller, dragbara knytband och ett insynsläge.
+- Automatisk rotation pausas vid användarinteraktion och stängs av vid reducerad rörelse.
+- Modellen är en programskapad rekonstruktion, inte en fysisk skanning. Full tygsimulering och AR är inte implementerade.
+- Three.js 0.187.0 laddas först när visaren närmar sig viewporten. Produktfotot finns kvar som poster och reservläge.
 
 ## Tekniska förbättringar i denna genomgång
 
@@ -51,6 +59,9 @@ Den statiska lösningen med HTML, CSS och lätt JavaScript är fortfarande rätt
 - [x] JavaScript-filer för aktuella interaktioner kontrollerade.
 - [x] Lighthouse CI-flöde konfigurerat för mobil och desktop.
 - [ ] Första Lighthouse-körningen och resultatgranskning.
+- [ ] FPS- och WebGL-test på fysiska mobiltelefoner.
+- [ ] Kontrollera att drag i knytbanden och insynsläget känns naturliga på touchskärm.
+- [ ] Testa WebGL-fallback och CDN-blockering i en riktig webbläsare.
 - [ ] Riktiga tester på 360, 390, 768 och 1280 px.
 - [ ] Skärmläsar- och tangentbordstest på riktiga enheter.
 - [ ] Bekräfta alla uppgifter i `TODO-FYLL-I.md`.

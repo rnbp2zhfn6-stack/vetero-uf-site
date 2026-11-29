@@ -1,6 +1,6 @@
 # VeteRo – webbplatsens interaktioner
 
-**Uppdaterad:** 27 november 2026  
+**Uppdaterad:** 29 november 2026  
 **Aktiv version:** `main`.
 
 ## Startsidan
@@ -9,8 +9,11 @@
 - Kornreglaget visar en förenklad SVG-illustration av hur fyllning kan röra sig i en kudde med respektive utan fack. Den är inte en exakt simulering eller mätning.
 
 ## Produktsidan
-- Bildminiatyrer byter huvudbild.
-- Huvudbilden öppnas i en lightbox som kan stängas med Escape och som hanterar tangentbordsfokus.
+- En proceduralt byggd 3D-modell kan roteras och zoomas med mus, pekskärm och tangentbord.
+- Användaren kan lyfta undan örngottet för att se innerkuddens två kanaler och ungefär åtta fack längs längden.
+- Knytbanden kan dras försiktigt och fjädrar tillbaka.
+- Automatisk långsam rotation pausar vid interaktion och stängs av vid `prefers-reduced-motion`.
+- Den riktiga produktbilden är poster och reservläge. Three.js hämtas först när visaren närmar sig skärmen.
 - Ett snabbt beställningsfält kan visas på mobil när huvudknappen har passerats. Det döljs när ordinarie köpknapp eller sidfot är synlig.
 
 ## Gemensamt
@@ -20,10 +23,10 @@
 - Respekt för `prefers-reduced-motion`; animationer och övergångar reduceras.
 
 ## Medvetet inte implementerat
-- Ingen falsk 3D-modell eller påstådd tygsimulering.
-- Ingen pinned scrollscen eller sensorstyrning.
-- Ingen extra animation som låser, fångar eller ändrar sidans scroll.
-- En riktig 360-gradersvisning kräver fler verkliga produktvinklar eller ett separat 3D-underlag.
+- Ingen skannad 1:1-modell. Geometrin är en digital rekonstruktion utifrån produktens mått och kända konstruktion.
+- Ingen full tygfysik eller verifierad simulering av vetekornens fysik. Kornen i insynsläget rör sig endast lätt inom sina fack för att förklara konstruktionen.
+- Ingen AR ännu. Det kräver en kvalitetssäkrad modellfil i GLB/GLTF och separat test av AR-stöd.
+- Ingen pinned scrollscen, sensorstyrning eller scrolllås.
 
 ## Kvalitetskontroll
 Lighthouse CI kör startsidan och produktsidan i mobil- och desktopläge. Rapporterna sparas som GitHub Actions-artifacts och är tillgängliga i 14 dagar. Kontrollen samlar mätvärden; den sätter ännu inga hårda poänggränser innan en första baslinje har mätts.

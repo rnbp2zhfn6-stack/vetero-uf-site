@@ -13,12 +13,13 @@ Officiell webbplats för VeteRo UF i Ulricehamn.
 - `site.css` – grund- och komponentstilar
 - `site-refresh.css` – gemensamt visuellt designlager
 - `js/site-config.js` – gemensamma värden för pris, e-post och storlek
-- `js/vetero-storefront.js` – navigation, bildgalleri, lightbox och kopiera e-post
+- `js/vetero-storefront.js` – navigation, lightbox och kopiera e-post
+- `js/vetero-3d-viewer.js` – lazy-loaded, proceduralt byggd 3D-modell av VeteRo
 - `js/vetero-pillow-hotspots.js` – klickbara detaljer på VeteRos originalfoto
 - `js/vetero-effects-config.js` – reglage för valbara effekter
 - `js/vetero-effects.js` – korndemo, läsprogress, mobilköpfält och övriga lättviktsfunktioner
 
-Produktfotona hämtas från VeteRos befintliga bildbibliotek. De ska inte bytas ut mot genererade bilder.
+Produktfotona hämtas från VeteRos befintliga bildbibliotek. De byts inte ut mot genererade produktfoton. 3D-visaren bygger en separat, programskapad geometri utifrån kuddens mått och kända konstruktion.
 
 ## Beställning
 
@@ -45,5 +46,7 @@ Konfiguration:
 - `TODO-FYLL-I.md` – uppgifter som företaget behöver bekräfta
 
 ## Publicering
+
+3D-visaren använder Three.js 0.187.0 från jsDelivr och laddar biblioteket först när visaren närmar sig skärmen. Den använder ingen separat GLB-modell ännu.
 
 Webbplatsen publiceras med GitHub Pages på https://veterouf.com.
