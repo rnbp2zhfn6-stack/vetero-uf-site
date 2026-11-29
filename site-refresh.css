@@ -1322,11 +1322,11 @@ html.no-js .vr3d-loader{display:none!important}
 }
 .grain-demo .grain-svg{
   display:block;
-  width:108%;
+  width:116%;
   max-width:none;
   height:auto;
   overflow:visible;
-  transform:rotate(var(--grain-angle,0deg)) scale(1.02);
+  transform:rotate(var(--grain-angle,0deg)) scale(1.04);
   transform-origin:50% 50%;
   transition:transform .2s cubic-bezier(.2,.7,.25,1);
   filter:drop-shadow(0 8px 8px rgba(44,49,39,.10));
