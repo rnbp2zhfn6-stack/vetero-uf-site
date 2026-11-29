@@ -1403,3 +1403,50 @@ html.no-js .vr3d-loader{display:none!important}
 @media(prefers-reduced-motion:reduce){
  .grain-demo .grain-svg{transition:none}
 }
+
+
+/* Product page: show the real VeteRo photograph instead of the procedural 3D viewer. */
+.product-photo-gallery{width:100%;min-width:0}
+.product-real-photo{
+  display:grid;
+  place-items:center;
+  width:100%;
+  min-height:420px;
+  max-height:min(78vh,720px);
+  margin:0;
+  padding:12px;
+  overflow:hidden;
+  border:1px solid rgba(53,70,56,.14);
+  background:
+    radial-gradient(ellipse at 50% 35%,rgba(255,255,255,.92),transparent 58%),
+    linear-gradient(145deg,#F7F4EC 0%,#E9E3D7 58%,#F5F2E9 100%);
+}
+.product-real-photo img{
+  display:block;
+  width:auto;
+  height:auto;
+  max-width:100%;
+  max-height:min(76vh,690px);
+  object-fit:contain;
+  filter:drop-shadow(0 16px 22px rgba(47,54,43,.13));
+}
+.product-photo-gallery .vr3d-photo-link{
+  display:inline-block;
+  margin-top:12px;
+  color:var(--green);
+  font-size:11px;
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+@media(max-width:850px){
+  .product-real-photo{
+    min-height:0;
+    max-height:none;
+    padding:10px;
+  }
+  .product-real-photo img{max-height:72vh}
+}
+@media(max-width:650px){
+  .product-real-photo{padding:8px}
+  .product-real-photo img{max-height:68vh}
+}
