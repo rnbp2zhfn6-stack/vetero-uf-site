@@ -183,7 +183,8 @@ if (isEnabled("grainDemo")) {
       const middle = 90;
       const bottom = 162;
       const columns = 8;
-      const count = columns * 2 * 8;
+      const grainsPerCompartment = 8;
+      const count = columns * 2 * grainsPerCompartment;
 
       for (let i = 0; i < count; i += 1) {
         const seedA = ((i * 37 + 17) % 97) / 97;
@@ -196,15 +197,18 @@ if (isEnabled("grainDemo")) {
         let maxY;
 
         if (type === "divided") {
-          const column = Math.floor(i / 6);
-          const row = Math.floor((i % 6) / 3);
+          // Eight lengthwise compartments, each split into two channels.
+          // Keep every grain inside one of the 16 separate cells.
+          const compartment = Math.floor(i / grainsPerCompartment);
+          const column = Math.floor(compartment / 2);
+          const row = compartment % 2;
           const cellWidth = (right - left) / columns;
-          minX = left + column * cellWidth + 10;
-          maxX = left + (column + 1) * cellWidth - 10;
+          minX = left + column * cellWidth + 9;
+          maxX = left + (column + 1) * cellWidth - 9;
           minY = row === 0 ? top + 10 : middle + 8;
           maxY = row === 0 ? middle - 8 : bottom - 10;
-          baseX = minX + 8 + seedA * Math.max(6, maxX - minX - 16);
-          baseY = minY + 6 + seedB * Math.max(6, maxY - minY - 12);
+          baseX = minX + 6 + seedA * Math.max(6, maxX - minX - 12);
+          baseY = minY + 5 + seedB * Math.max(6, maxY - minY - 10);
         } else {
           minX = left + 10;
           maxX = right - 10;
@@ -266,7 +270,7 @@ if (isEnabled("grainDemo")) {
 
       if (plainSvg) plainSvg.style.setProperty("--grain-angle", angle + "deg");
       if (dividedSvg) dividedSvg.style.setProperty("--grain-angle", angle + "deg");
-      if (angleOutput) angleOutput.textContent = Math.abs(Math.round(angle)) + "°";
+      if (angleOutput) angleOutput.textContent = (angle > 0 ? "+" : "") + Math.round(angle) + "°";
       if (slider) slider.setAttribute("aria-valuetext", value === 0
         ? "Kuddarna ligger plant."
         : "Båda kuddarna lutar " + Math.abs(Math.round(angle)) + " grader åt " + (toRight ? "höger" : "vänster") + ".");
