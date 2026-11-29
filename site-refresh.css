@@ -1202,3 +1202,31 @@ body { background: var(--paper); color: var(--ink); }
   .team-section .team-list { gap: 20px 16px; }
   .team-section .team-person strong { font-size: 17px; }
 }
+
+
+/* Team portrait: show the complete four-person photo without cropping, at a restrained size. */
+.team-photo {
+  width: min(100%, 430px);
+  max-width: 430px;
+  margin: 22px 0 0;
+  overflow: visible;
+  background: transparent;
+}
+.team-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center;
+}
+.team-photo figcaption {
+  max-width: 430px;
+}
+@media (max-width: 850px) {
+  .team-photo {
+    width: min(100%, 430px);
+    margin: 22px auto 0;
+  }
+}
