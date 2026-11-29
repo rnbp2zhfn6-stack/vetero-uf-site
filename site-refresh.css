@@ -1276,3 +1276,80 @@ body { background: var(--paper); color: var(--ink); }
 @media(max-width:760px){.vr3d-section{padding:52px 0 58px}.vr3d-heading{grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:20px}.vr3d-heading h2{font-size:clamp(30px,8vw,39px)}.vr3d-heading>p{font-size:12px}.vr3d-stage{aspect-ratio:1.15/1;min-height:280px;max-height:390px}.vr3d-toolbar{align-items:stretch}.vr3d-control-group{flex:1 1 100%}.vr3d-control-group .vr3d-button{flex:1 1 auto}.vr3d-spin-button{width:100%}.vr3d-side-note{grid-template-columns:minmax(0,1fr)}.vr3d-side-item{grid-template-columns:26px minmax(0,1fr);padding:13px 0}.product-3d-gallery .vr3d-stage{aspect-ratio:1.1/1;min-height:270px}}
 @media(prefers-reduced-motion:reduce){.vr3d-poster,.vr3d-button,.vr3d-loader-ring{transition:none!important;animation:none!important}}
 html.no-js .vr3d-loader{display:none!important}
+
+
+/* November comparison refresh: two long cushions stacked, not side-by-side */
+.grain-demo .grain-cards{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:20px!important;
+  max-width:900px;
+  margin-inline:auto;
+}
+.grain-demo .grain-card{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:9px;
+  padding:clamp(16px,2.4vw,25px);
+  background:#fffefa;
+  border:1px solid rgba(53,70,56,.14);
+}
+.grain-demo .grain-card-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.grain-demo .grain-card-heading h3{margin:0;font-size:clamp(17px,2vw,21px)}
+.grain-demo .grain-visual-frame{
+  overflow:visible;
+  padding:9px 14px;
+  border-radius:3px;
+  background:linear-gradient(180deg,#f7f4ec,#ece8dd);
+}
+.grain-demo .grain-svg{
+  display:block;
+  width:100%;
+  height:auto;
+  transform:rotate(var(--grain-angle,0deg));
+  transform-origin:50% 50%;
+  transition:transform .2s cubic-bezier(.2,.7,.25,1);
+  filter:drop-shadow(0 8px 8px rgba(44,49,39,.10));
+}
+.grain-demo .grain-controls{
+  max-width:900px;
+  margin:20px auto 0;
+  padding:22px clamp(16px,2.5vw,26px);
+  border:1px solid rgba(53,70,56,.15);
+  background:#f3f1e9;
+}
+.grain-demo .grain-slider-label{
+  display:flex;justify-content:space-between;align-items:center;
+  color:#354638;font-size:14px;font-weight:650;
+}
+.grain-demo .grain-slider-label output{font:500 24px Georgia,serif}
+.grain-demo input[data-grain-tilt]{
+  display:block;width:100%;height:34px;margin:12px 0;
+  accent-color:#53694c;cursor:grab;
+}
+.grain-demo input[data-grain-tilt]:focus-visible{
+  outline:3px solid #87977d;outline-offset:3px;border-radius:4px;
+}
+.grain-live-readout{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  max-width:900px;margin:16px auto 0;padding:14px 18px;
+  border:1px solid rgba(53,70,56,.14);background:#fffefa;
+}
+.grain-live-readout p{display:flex;flex-direction:column;gap:5px;margin:0;color:#354638;font-size:11px}
+.grain-live-readout strong{font-size:12px}
+.grain-live-instruction{max-width:900px;margin:10px auto 0;color:#53634d;font-size:11px}
+.grain-demo .grain-disclaimer{max-width:900px;margin:13px auto 0}
+@media(max-width:760px){
+ .grain-demo .grain-cards{gap:13px!important}
+ .grain-demo .grain-card{padding:14px}
+ .grain-demo .grain-visual-frame{padding:4px 8px}
+ .grain-live-readout{grid-template-columns:1fr;gap:10px;padding:13px 15px}
+}
+@media(prefers-reduced-motion:reduce){
+ .grain-demo .grain-svg{transition:none}
+}

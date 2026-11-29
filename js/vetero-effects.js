@@ -183,7 +183,7 @@ if (isEnabled("grainDemo")) {
       const middle = 90;
       const bottom = 162;
       const columns = 8;
-      const count = columns * 2 * 3;
+      const count = columns * 2 * 8;
 
       for (let i = 0; i < count; i += 1) {
         const seedA = ((i * 37 + 17) % 97) / 97;
@@ -243,7 +243,7 @@ if (isEnabled("grainDemo")) {
     function setTilt(rawValue) {
       const value = clamp(Number(rawValue) || 0, -100, 100);
       const progress = Math.abs(value) / 100;
-      const angle = value * 0.22;
+      const angle = value * 0.30;
       const toRight = value >= 0;
       const targetX = toRight ? 586 : 54;
 
@@ -267,6 +267,17 @@ if (isEnabled("grainDemo")) {
       if (plainSvg) plainSvg.style.setProperty("--grain-angle", angle + "deg");
       if (dividedSvg) dividedSvg.style.setProperty("--grain-angle", angle + "deg");
       if (angleOutput) angleOutput.textContent = Math.abs(Math.round(angle)) + "°";
+      if (slider) slider.setAttribute("aria-valuetext", value === 0
+        ? "Kuddarna ligger plant."
+        : "Båda kuddarna lutar " + Math.abs(Math.round(angle)) + " grader åt " + (toRight ? "höger" : "vänster") + ".");
+      const countSide = type => {
+        const grains = particles[type];
+        const left = grains.filter(particle => Number(particle.node.getAttribute("cx")) < 320).length;
+        const percent = Math.round(left / Math.max(1, grains.length) * 100);
+        return "Vänster " + percent + "% · Höger " + (100 - percent) + "%";
+      };
+      demo.querySelector('[data-grain-meter="plain"]')?.replaceChildren(document.createTextNode(countSide("plain")));
+      demo.querySelector('[data-grain-meter="divided"]')?.replaceChildren(document.createTextNode(countSide("divided")));
       if (status) {
         status.textContent = value === 0
           ? "Kuddarna ligger plant. Dra reglaget åt vänster eller höger för att jämföra."
