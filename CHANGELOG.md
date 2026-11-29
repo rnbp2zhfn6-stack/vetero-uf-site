@@ -144,3 +144,12 @@
 - Ändrat start- och återställningszoom så att hela kudden och knytbanden ryms bättre i produktvisningen.
 - Lagt till reservläge om WebGL-kontexten försvinner och stöd för webbläsare som saknar observer-API:er.
 - Förbättrat städning av Three.js-material, texturer och geometrier så att delade resurser bara frigörs en gång.
+
+
+## 29 november 2026 – navigering och bildstabilitet
+
+- Lagt till en direktlänk till den interaktiva kudden i huvudmenyn.
+- Länkat startsidans huvudknapp till köpförfrågeformuläret på produktsidan.
+- Bytt den upprepade informationsraden under heron mot fyra tydligare produkt- och ursprungsfakta.
+- Satt fasta bildmått på produktens lightbox-bild och QR-bilden för att minska layoutskift.
+- Samordnat cacheversionen för det gemensamma designlagret på alla sidor.
