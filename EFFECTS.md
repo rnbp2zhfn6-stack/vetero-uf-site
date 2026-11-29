@@ -11,7 +11,7 @@
 ## Produktsidan
 - En proceduralt byggd 3D-modell kan roteras och zoomas med mus, pekskärm och tangentbord.
 - Användaren kan lyfta undan örngottet för att se innerkuddens två kanaler och ungefär åtta fack längs längden.
-- Knytbanden kan dras försiktigt och fjädrar tillbaka.
+- Knytpartiet kan dras försiktigt och fjädrar tillbaka.
 - Automatisk långsam rotation pausar vid interaktion och stängs av vid `prefers-reduced-motion`.
 - Den riktiga produktbilden är poster och reservläge. Three.js hämtas först när visaren närmar sig skärmen.
 - Ett snabbt beställningsfält kan visas på mobil när huvudknappen har passerats. Det döljs när ordinarie köpknapp eller sidfot är synlig.

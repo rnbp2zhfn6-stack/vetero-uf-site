@@ -153,3 +153,6 @@
 - Bytt den upprepade informationsraden under heron mot fyra tydligare produkt- och ursprungsfakta.
 - Satt fasta bildmått på produktens lightbox-bild och QR-bilden för att minska layoutskift.
 - Samordnat cacheversionen för det gemensamma designlagret på alla sidor.
+
+
+- Förstorad träffytan för knytpartiet i 3D-modellen och justerat instruktionerna så att de beskriver den faktiska interaktionen.

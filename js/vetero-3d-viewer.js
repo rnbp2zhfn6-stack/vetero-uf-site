@@ -360,7 +360,7 @@ function createBow(THREE, side, material, parent) {
   root.add(knot);
 
   const hit = new THREE.Mesh(
-    new THREE.SphereGeometry(.38, 12, 8),
+    new THREE.SphereGeometry(.54, 16, 10),
     new THREE.MeshBasicMaterial({
       color: 0xffffff,
       transparent: true,
@@ -1036,7 +1036,7 @@ function startViewer(root, THREE) {
   }
   setStatus(reducedMotion
     ? "Dra för att vrida. Använd piltangenterna när visningen har fokus."
-    : "Dra för att vrida, nyp eller scrolla för att zooma. Prova att dra i knytbanden.");
+    : "Dra för att vrida, nyp eller scrolla för att zooma. Prova att dra i knytpartiet.");
   if (insideButton) insideButton.disabled = false;
   if (resetButton) resetButton.disabled = false;
   if (spinButton) {
