@@ -1138,3 +1138,67 @@ body { background: var(--paper); color: var(--ink); }
   }
   .product-lifestyle-main { width: min(100%,450px); margin-inline: auto; }
 }
+
+
+/* Team section: real group portrait with the member roles kept clear and readable. */
+.team-section { background: #F5F2E9; }
+.team-section .about-grid {
+  grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr);
+  gap: clamp(30px,5.5vw,76px);
+  align-items: start;
+}
+.team-section .about-intro .section-heading { margin-bottom: 20px; }
+.team-section .about-intro .section-heading h2 { max-width: 470px; }
+.team-photo {
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #E8E1D5;
+}
+.team-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: center center;
+}
+.team-photo figcaption {
+  padding: 9px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .04em;
+}
+.team-section .team-list {
+  padding-top: 2px;
+  align-self: stretch;
+  align-content: start;
+  gap: 25px clamp(18px,3vw,34px);
+}
+.team-section .team-person {
+  padding: 16px 0 2px;
+  border-top: 1px solid rgba(53,70,56,.2);
+}
+.team-section .team-person strong {
+  color: var(--green);
+  font-family: Georgia,"Times New Roman",serif;
+  font-size: 19px;
+  font-weight: 500;
+}
+.team-section .team-person span {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 11px;
+}
+@media (max-width: 850px) {
+  .team-section .about-grid {
+    grid-template-columns: minmax(0,1fr);
+    gap: 30px;
+  }
+  .team-section .about-intro .section-heading { margin-bottom: 20px; }
+  .team-photo { max-width: 720px; }
+}
+@media (max-width: 520px) {
+  .team-section .team-list { gap: 20px 16px; }
+  .team-section .team-person strong { font-size: 17px; }
+}

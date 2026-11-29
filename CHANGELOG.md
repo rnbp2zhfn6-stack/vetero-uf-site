@@ -114,3 +114,12 @@
 - Förenklat produktsidans galleri till samma riktiga produktfoto.
 - Tagit bort rendergalleriet och perspektivreglagen från produktsidan.
 - Uppdaterat produktens sociala förhandsvisning, strukturerade bilddata och bildsitemap till den riktiga produktbilden.
+
+
+## 29 november 2026 – teamfoto och bildmässig förenkling
+
+- Lagt in VeteRo UFs riktiga gruppfoto i sektionen Människorna bakom VeteRo.
+- Gjort teamsektionen till en tydlig bild- och medlemslayout med namn och roller.
+- Behållit en riktig produktbild med varm hemmiljö i produktberättelsen och på produktsidan.
+- Behållit de tre produktdelarna som text i stället för separata konkurrerande renderbilder.
+- Lagt till gruppfotot i bildsajtkartan för startsidan.
