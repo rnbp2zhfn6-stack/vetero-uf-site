@@ -35,6 +35,16 @@ for (const file of sourceFiles) {
 for (const page of pages) {
   if (!fs.existsSync(page)) continue;
   const html = fs.readFileSync(page, "utf8");
+  const unfinishedCustomerCopy = [
+    /TODO-FYLL-I/i,
+    /fylls i när/i,
+    /plats och villkor fylls/i,
+    /kontrollera med UF-rådgivare/i,
+    /ännu inte fastställd/i
+  ];
+  for (const pattern of unfinishedCustomerCopy) {
+    if (pattern.test(html)) fail(page + " contains unfinished internal copy: " + pattern);
+  }
   const images = [...html.matchAll(/<img\b[^>]*>/gi)].map(match => match[0]);
 
   for (const [index, tag] of images.entries()) {
@@ -84,6 +94,12 @@ for (const file of [
 
 const sitemap = fs.readFileSync("sitemap.xml", "utf8");
 if (/static\.wixstatic\.com/i.test(sitemap)) fail("Sitemap still contains Wix images.");
+const sitemapEntries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/gi)].map(match => match[1]);
+for (const [index, entry] of sitemapEntries.entries()) {
+  if (!/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(entry)) {
+    fail("Sitemap entry #" + (index + 1) + " is missing a valid lastmod date.");
+  }
+}
 
 if (process.exitCode) process.exit(1);
 console.log("Local assets, image dimensions, alt text, and 1200x630 social preview passed.");
