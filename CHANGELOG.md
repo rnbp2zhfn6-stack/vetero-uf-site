@@ -170,3 +170,11 @@
 - Lagt till automatisk kontroll av lokala bilder, bildmått, alt-text, delningsbildens format, Schema.org, axe, Playwright, Lighthouse och domänrubriker.
 - Lagt till tyst komprimering av framtida bildändringar i pull requests. Inga kommentarer eller marknadsföringsmeddelanden skickas.
 - Dokumenterat att HTTP på huvuddomänen ännu inte omdirigeras till HTTPS i den observerade CI-körningen. Enforce HTTPS kräver kontroll i GitHub Pages-inställningarna och har inte ändrats här.
+
+
+## 30 november 2026 – bortstädning av gammal interaktionskod
+
+- Tagit bort oanvända CSS-regler för den tidigare roterbara kudden, 2.5D-ytan, banddemot och hotspot-modulen.
+- Döp om återställningsknappen under jämförelsen till `grain-reset-button` för att skilja den från den borttagna kuddeinteraktionen.
+- Utökat asset-testet så att återkomst av de gamla selektorerna och attributen stoppar CI.
+- Tagit bort den oanvända JavaScript-filen `js/vetero-pillow-hotspots.js` i tidigare commit.

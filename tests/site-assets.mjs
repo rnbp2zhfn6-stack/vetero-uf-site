@@ -27,6 +27,9 @@ for (const file of sourceFiles) {
   if (/@import\s+url\(["']?https?:/i.test(content)) {
     fail("External CSS import found in " + file);
   }
+  if (/pillow-[\w-]*|data-pillow-stage|band-demo[\w-]*|band-knot|band-line|band-strap|band-toggle|hero-visual|hotspot-pulse/i.test(content)) {
+    fail("Retired pillow or hotspot code remains in " + file);
+  }
 }
 
 for (const page of pages) {
