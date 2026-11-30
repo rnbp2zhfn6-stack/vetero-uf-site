@@ -121,7 +121,7 @@ for (const required of [
 ]) {
   if (!simulatorScript.includes(required)) fail("Interactive comparison script is missing " + required);
 }
-if (!homepage.includes('href="./js/vetero-compare.js')) {
+if (!homepage.includes('src="./js/vetero-compare.js')) {
   fail("Interactive comparison script is not loaded by the homepage.");
 }
 

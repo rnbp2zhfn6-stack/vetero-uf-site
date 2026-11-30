@@ -178,3 +178,16 @@
 - Döp om återställningsknappen under jämförelsen till `grain-reset-button` för att skilja den från den borttagna kuddeinteraktionen.
 - Utökat asset-testet så att återkomst av de gamla selektorerna och attributen stoppar CI.
 - Tagit bort den oanvända JavaScript-filen `js/vetero-pillow-hotspots.js` i tidigare commit.
+
+
+## 30 november 2026 – interaktiv jämförelse och scenarioväljare
+
+- Byggt ut startsidans jämförelse till en responsiv "Jämför & testa VeteRo"-sektion.
+- Lagt till SVG-principbilder med 256 individuella korn i vardera kudden, lutning −40° till +40°, skakning och återställning.
+- Lagt till symbolisk varm/kall-färgvisning och placeringsval för plant läge, nacke/axlar och rörelse.
+- Lagt till en schematisk lagerbild med valbara örngott, innerkudde och vetefyllning.
+- Lagt till fyra scenarier som förifyller meddelandet i köpförfrågan.
+- Lagt till jämförelsetabell för desktop och väljbar tvåkolumnsjämförelse på mobil. Andra produktkategorier anges som varierande där det saknas en namngiven modell.
+- Lagt till köpförfrågegenerator för 1, 2 eller 3+ kuddar, prisindikation, färdig mailto-länk och kopiering av mejladress/ämne/meddelande.
+- Utökat CI med webbläsartester för reglage, scenarier, materiallager, prisräkning, mejllänk och kopiering.
+- Alla kundmejl startas av besökaren själv. Ingen automatisk beställning, sändning eller extern formulärtjänst används.

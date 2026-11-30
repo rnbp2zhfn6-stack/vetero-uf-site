@@ -53,6 +53,12 @@ GitHub Pages ger begränsad kontroll över egna response headers för en vanlig 
 
 En GitHub Actions-runner representerar bara en nätverksmiljö. Den kan inte garantera åtkomst på skolans wifi, alla mobilnät eller andra nätverk.
 
+## Interaktiv jämförelse – uppdaterad 30 november 2026
+
+- CI kontrollerar att jämförelseskriptet faktiskt laddas från startsidan och att alla relevanta interaktioner testas i Playwright.
+- Browser-testet verifierar nu lutningsreglage med tangentbord, temperatur, placering, materiallager, scenarioförifyllning, antal/pris, mailto-mottagare och kopiera-funktionen.
+- VeteRos knytbandsbåge visas i den schematiska nack-/axelplaceringen. Ingen fysisk passform eller rörelsemätning påstås.
+
 ## Kvar före publicering
 
 - Bekräfta företagsuppgifter, personuppgiftsansvar, e-posthantering och juridiska villkor med grupp/handledare/UF-rådgivare.
