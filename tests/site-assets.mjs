@@ -4,6 +4,7 @@ import path from "node:path";
 const pages = ["index.html", "product.html", "villkor.html", "integritet.html"];
 const sourceFiles = [
   ...pages,
+  ...fs.readdirSync("js").filter(file => file.endsWith(".js")).map(file => path.join("js", file)),
   "site.css",
   "site-refresh.css",
   "sitemap.xml"
