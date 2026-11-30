@@ -1699,3 +1699,62 @@ html.no-js .vr3d-loader{display:none!important}
   .product-event-photo figcaption { padding: 12px 13px; }
   .product-event-photo figcaption strong { font-size: 16px; }
 }
+
+
+/* 30 Nov 2026 – simpler copy and fewer repeated sections. */
+.hero-price {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.vr3d-feature-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+.vr3d-home-viewer {
+  width: min(100%, 900px);
+}
+.vr3d-model-note {
+  max-width: 900px;
+  margin: 12px 0 0;
+}
+.contact-section .contact-grid {
+  display: block;
+}
+.contact-section .contact-grid>div {
+  max-width: 620px;
+}
+.contact-section .contact-grid>div p {
+  margin-bottom: 20px;
+}
+.product-story-heading {
+  margin-bottom: 10px;
+}
+.product-story-points-grid .product-story-point {
+  padding-top: 16px;
+  padding-bottom: 14px;
+}
+.product-story-points-grid .product-story-point h3 {
+  font-size: 22px;
+}
+.product-story-points-grid .product-story-point p {
+  max-width: 340px;
+  font-size: 12px;
+}
+@media (max-width: 760px) {
+  .hero-product-photo {
+    width: min(100%, 390px);
+    max-height: 340px;
+  }
+  .hero {
+    padding-top: 28px;
+    padding-bottom: 35px;
+  }
+  .product-story-section {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+  .vr3d-section {
+    padding-top: 42px;
+    padding-bottom: 42px;
+  }
+}
