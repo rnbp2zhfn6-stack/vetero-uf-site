@@ -6,6 +6,7 @@ on:
       - review/public-site-review-2026-11-30
     paths:
       - .github/workflows/retrieve-wix-assets.yml
+      - scripts/render-social-card.py
   workflow_dispatch:
 
 permissions:
@@ -64,6 +65,7 @@ jobs:
           logo.save(output / "vetero-logo.png", "PNG", optimize=True)
           print(f"vetero-logo.png: {logo.width}x{logo.height}, {(output / 'vetero-logo.png').stat().st_size} bytes")
           PY
+          python scripts/render-social-card.py
 
       - name: Verify image files
         run: |
