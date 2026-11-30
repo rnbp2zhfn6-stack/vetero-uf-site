@@ -1682,3 +1682,8 @@ body { background: var(--paper); color: var(--ink); }
 .footer-bottom > span {
   color: #A7B3A9;
 }
+
+/* Higher-specificity hero accent override, verified by axe. */
+.hero h1.hero-logo-title em {
+  color: #4F5B4D !important;
+}
