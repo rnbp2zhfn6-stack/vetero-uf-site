@@ -1,3 +1,9 @@
+## 30 november 2026 – jämför & testa VeteRo
+- Lagt till interaktiv jämförelse av vetekornens rörelse i en kudde utan fack och i VeteRos indelade innerkudde.
+- Lagt till val för temperaturvisning och placering, materiallager, vardagsscenarier och en jämförelsetabell.
+- Lagt till mejlförfrågan med antal, automatisk prissummering och kopieringsfunktion. Ingen beställning skickas automatiskt.
+- Förbättrat kontrasten i sektionens stegmarkeringar och rättat bildflödets filurval så att det fungerar när vissa bildformat saknas.
+
 ## 27 november 2026 – vetekorn synliga vid lutning
 - Gjort kornskapandet säkrare så att de tidigare synliga kornen finns kvar tills ersättningen är färdig.
 - Satt startposition för varje korn direkt i SVG-elementet.
