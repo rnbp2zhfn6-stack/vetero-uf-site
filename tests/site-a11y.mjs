@@ -43,7 +43,10 @@ try {
       });
       await page.locator("main").waitFor({ state: "visible" });
       const imageResults = await page.locator("img").evaluateAll(async images => {
-        return await Promise.all(images.map(async img => {
+        const requestedImages = images.filter(img =>
+          Boolean(img.getAttribute("src") || img.currentSrc)
+        );
+        return await Promise.all(requestedImages.map(async img => {
           img.loading = "eager";
           try {
             await img.decode();
@@ -51,7 +54,7 @@ try {
             // A failed decode is reported below with the image URL.
           }
           return {
-            src: img.currentSrc || img.src,
+            src: img.currentSrc || img.getAttribute("src"),
             ok: img.complete && img.naturalWidth > 0 && img.naturalHeight > 0
           };
         }));
