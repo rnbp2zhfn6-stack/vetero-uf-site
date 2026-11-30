@@ -1788,3 +1788,18 @@ html.no-js .vr3d-loader{display:none!important}
     padding: 16px 0;
   }
 }
+
+
+/* 30 Nov 2026 – comparison replaces the homepage 3D viewer. */
+.grain-section { padding: clamp(42px, 5vw, 64px) 0; }
+.grain-heading { max-width: 760px; margin-bottom: 22px; }
+.grain-heading h2 { margin-bottom: 10px; }
+.grain-heading p { max-width: 650px; margin: 0; }
+.grain-card p { min-height: 0; }
+.grain-demo .grain-controls { margin-top: 16px; }
+.grain-demo .grain-controls [data-grain-status] { margin: 0; }
+.grain-demo .grain-disclaimer { font-size: 10px; color: #777b70; }
+@media (max-width: 760px) {
+  .grain-section { padding: 38px 0; }
+  .grain-heading { margin-bottom: 16px; }
+}
