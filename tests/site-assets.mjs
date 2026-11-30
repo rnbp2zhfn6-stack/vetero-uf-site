@@ -132,7 +132,7 @@ for (const required of [
 }
 
 for (const type of ["plain", "divided"]) {
-  const match = homepage.match(new RegExp('<svg\\\\b(?=[^>]*data-vr-svg="' + type + '")[\\\\s\\\\S]*?<\\\\/svg>', "i"));
+  const match = homepage.match(new RegExp('<svg\\b(?=[^>]*data-vr-svg="' + type + '")[\\s\\S]*?<\\/svg>', "i"));
   if (!match) {
     fail("Missing " + type + " comparison cushion illustration.");
     continue;
