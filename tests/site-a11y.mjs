@@ -158,6 +158,16 @@ try {
     console.error("Neck/shoulder placement did not activate.");
     failures++;
   }
+  const svgNeck = home.locator('[data-vr-svg="divided"]');
+  await home.locator("#vr-angle").evaluate(el => {
+    el.value = "28";
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  const tilt = await svgNeck.evaluate(el => el.style.getPropertyValue("--vr-tilt"));
+  if (tilt !== "28deg") {
+    console.error("Tilt slider stopped affecting the curved placement.");
+    failures++;
+  }
   await home.locator('[data-vr-layer="inner"]').click();
   if (!(await home.locator("[data-vr-layer-title]").textContent()).includes("innerkudde")) {
     console.error("Inner cushion layer details did not update.");
