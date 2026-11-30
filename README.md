@@ -2,51 +2,60 @@
 
 Officiell webbplats för VeteRo UF i Ulricehamn.
 
-## Webbplatsen
+## Webbplatsens filer
 
-- `index.html` – startsida med produktpresentation och klickbara detaljer
-- `product.html` – produktinformation, bildgalleri, FAQ och köpförfrågan
-- `villkor.html` – köp- och leveransvillkor
-- `integritet.html` – integritet och personuppgifter
-- `qr-kod.html` – utskriftsvänlig QR-kod
-- `404.html` – felsida
-- `site.css` – grund- och komponentstilar
-- `site-refresh.css` – gemensamt visuellt designlager
-- `js/site-config.js` – gemensamma värden för pris, e-post och storlek
-- `js/vetero-storefront.js` – navigation, lightbox och kopiera e-post
-- `js/vetero-3d-viewer.js` – lazy-loaded, proceduralt byggd 3D-modell av VeteRo
-- `js/vetero-pillow-hotspots.js` – klickbara detaljer på VeteRos originalfoto
-- `js/vetero-effects-config.js` – reglage för valbara effekter
-- `js/vetero-effects.js` – korndemo, läsprogress, mobilköpfält och övriga lättviktsfunktioner
+- `index.html` – startsida, produktinformation och jämförelse av konstruktionen.
+- `product.html` – produktinformation, lokalt bildgalleri, FAQ och köpförfrågan.
+- `villkor.html` – köp- och leveransvillkor.
+- `integritet.html` – information om personuppgifter.
+- `qr-kod.html` – utskriftsvänlig QR-kod.
+- `404.html` – felsida.
+- `assets/` – lokala produkt-, team-, julmarknads- och delningsbilder.
+- `site.css` och `site-refresh.css` – grundstilar och visuellt designsystem.
+- `js/site-config.js` – gemensamma värden för pris, e-post och storlek.
+- `js/vetero-storefront.js` – mobilmeny, produktbildens lightbox och kopiera e-post.
+- `js/vetero-effects-config.js` och `js/vetero-effects.js` – lätta effekter, läsprogress och jämförelsereglage.
 
-Produktfotona hämtas från VeteRos befintliga bildbibliotek. De byts inte ut mot genererade produktfoton. 3D-visaren bygger en separat, programskapad geometri utifrån kuddens mått och kända konstruktion.
+## Konstruktion och produktbilder
+
+Startsidan visar två schematiska principbilder: utan fack och VeteRo med fack. Reglaget lutar båda bilderna samtidigt och kan styras med tangentbord. Illustrationen är inte en fysiksimulering eller ett mätresultat.
+
+De riktiga produktfotona ligger lokalt i `assets/`. Delningsbilden är en separat, förenklad illustration i formatet 1200 × 630 px. Produktbild och delningsbild ska inte blandas ihop.
+
+Ingen 3D-visare, AR-modell eller extern bild-/typsnittstjänst laddas av huvudsidorna.
 
 ## Beställning
 
-Beställningsförfrågningar hanteras via e-post: [vetero.uf@gmail.com](mailto:vetero.uf@gmail.com). Ett mejl är en förfrågan. Köpet bekräftas separat när kunden och VeteRo UF har kommit överens.
+Beställningsförfrågningar hanteras via e-post: [vetero.uf@gmail.com](mailto:vetero.uf@gmail.com). Formuläret öppnar besökarens eget e-postprogram. Webbplatsen skickar inte mejlet automatiskt. En köpförfrågan är inte bindande; köpet bekräftas separat när kunden och VeteRo UF har kommit överens.
 
 ## Kvalitetskontroll
 
-GitHub Actions innehåller ett Lighthouse-flöde för startsidan och produktsidan, i både mobil- och desktopläge.
+GitHub Actions kör automatiskt:
 
-- Kör manuellt under **Actions → Website performance checks → Run workflow**.
-- En kontroll körs också automatiskt varje vecka.
-- Rapporterna sparas som GitHub Actions-artifacts i 14 dagar. De laddas inte upp till en publik rapporttjänst.
+- Lychee för länkar i sidor och dokumentation.
+- Schema.org-validering för Organization, WebSite, Product och Offer.
+- Playwright/axe för mobilvy, tangentbord och tillgänglighet.
+- Bildkontroll för lokala resurser, alt-text, bildmått och delningsbildens 1200 × 630-format.
+- Lighthouse för mobil och desktop på alla fyra huvudsidor.
+- Domänkontroll för HTTPS, www-omdirigering och tillgängliga response headers.
+
+Rapporter sparas som GitHub Actions-artifacts och publiceras inte på en extern rapporttjänst.
 
 Konfiguration:
-- `.lighthouserc.json` – mobil
-- `.lighthouserc.desktop.json` – desktop
-- `.github/workflows/lighthouse.yml` – körning och rapportartefakter
+- `.lighthouserc.json` – mobil.
+- `.lighthouserc.desktop.json` – desktop.
+- `.github/workflows/lighthouse.yml` – kvalitetskontroller.
+- `.github/workflows/image-optimization.yml` – tyst bildkomprimering i same-repository pull requests.
 
 ## Dokumentation
 
-- `AUDIT.md` – granskning av innehåll och kod
-- `EFFECTS.md` – dokumentation av interaktioner
-- `CHANGELOG.md` – ändringslogg
-- `TODO-FYLL-I.md` – uppgifter som företaget behöver bekräfta
+- `AUDIT.md` – aktuell granskning av kod, design och teststatus.
+- `EFFECTS.md` – interaktioner och tillgänglighet.
+- `CHANGELOG.md` – ändringshistorik.
+- `TODO-FYLL-I.md` – beslut och tester som VeteRo-gruppen behöver slutföra.
+- `SECURITY-AUDIT.md` – domän, HTTPS och säkerhetsrubriker.
+- `SKILLS-REVIEW.md` – granskning av föreslagna Claude Code-skills.
 
 ## Publicering
 
-3D-visaren använder Three.js 0.187.0 från jsDelivr och laddar biblioteket först när visaren närmar sig skärmen. Den använder ingen separat GLB-modell ännu.
-
-Webbplatsen publiceras med GitHub Pages på https://veterouf.com.
+Webbplatsen använder GitHub Pages med domänen https://veterouf.com. Ändringar i granskningsgrenen `review/public-site-review-2026-11-30` är inte publicerade på `main`.
