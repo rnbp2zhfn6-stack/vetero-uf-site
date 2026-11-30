@@ -76,6 +76,8 @@ jobs:
           done
           cat /tmp/vetero-http.log
           exit 1
+      - name: Verify local assets, image dimensions and metadata
+        run: node tests/site-assets.mjs
       - name: Capture responsive screenshots and run axe
         run: node tests/site-a11y.mjs
       - name: Lighthouse mobile
