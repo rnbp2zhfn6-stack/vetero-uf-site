@@ -1517,7 +1517,7 @@ body { background: var(--paper); color: var(--ink); }
   letter-spacing: -.04em;
 }
 .vr-lab-heading>p:last-child,.vr-subheading>p { max-width: 650px; margin: 0; color: var(--vr-muted); font-size: 14px; line-height: 1.7; }
-.vr-step-label { color: #8A7659; font-size: 9px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+.vr-step-label { color: #73562E; font-size: 9px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
 .vr-simulator,.vr-layers,.vr-scenarios,.vr-comparison,.vr-quote { margin-top: 42px; }
 .vr-simulator { padding: clamp(16px,3vw,30px); border: 1px solid var(--vr-line); background: #fffdf9; box-shadow: 0 14px 42px rgba(58,47,31,.045); }
 .vr-simulator-top { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; margin-bottom:20px; }
