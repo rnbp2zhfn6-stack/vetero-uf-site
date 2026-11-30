@@ -56,7 +56,7 @@ En GitHub Actions-runner representerar bara en nätverksmiljö. Den kan inte gar
 ## Interaktiv jämförelse – uppdaterad 30 november 2026
 
 - CI kontrollerar att jämförelseskriptet faktiskt laddas från startsidan och att alla relevanta interaktioner testas i Playwright.
-- Browser-testet verifierar nu lutningsreglage med tangentbord, temperatur, placering, materiallager, scenarioförifyllning, antal/pris, mailto-mottagare och kopiera-funktionen.
+- Browser-testet verifierar nu lutningsreglage med tangentbord, skakning/återställning, varm/kall, placering, materiallager, scenarioförifyllning, mobilens alternativväljare, antal/pris, mailto-mottagare och kopiera-funktionen.
 - VeteRos knytbandsbåge visas i den schematiska nack-/axelplaceringen. Ingen fysisk passform eller rörelsemätning påstås.
 
 ## Kvar före publicering

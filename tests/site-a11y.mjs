@@ -158,6 +158,26 @@ try {
     console.error("Neck/shoulder placement did not activate.");
     failures++;
   }
+  await home.locator("[data-vr-shake]").click();
+  if (!(await lab.evaluate(el => el.classList.contains("is-shaking")))) {
+    console.error("Shake action did not activate the movement state.");
+    failures++;
+  }
+  await home.locator("[data-vr-reset]").click();
+  if (await home.locator("#vr-angle").inputValue() !== "0") {
+    console.error("Reset button did not return the angle to zero.");
+    failures++;
+  }
+  await home.locator('[data-vr-temp="warm"]').click();
+  if (await lab.getAttribute("data-temperature") !== "warm") {
+    console.error("Warm temperature view did not activate.");
+    failures++;
+  }
+  await home.locator("[data-vr-compare-choice]").selectOption("heat");
+  if (!(await home.locator("[data-vr-mobile-alt-name]").textContent()).includes("Värmeflaska")) {
+    console.error("Mobile comparison selector did not update the alternative.");
+    failures++;
+  }
   const svgNeck = home.locator('[data-vr-svg="divided"]');
   await home.locator("#vr-angle").evaluate(el => {
     el.value = "28";
