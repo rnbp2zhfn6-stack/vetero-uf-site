@@ -1,133 +1,14 @@
 /* VeteRo – små, fristående förbättringar utan externa bibliotek. */
 const effects = window.VETERO_EFFECTS || {};
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 const isEnabled = name => effects[name] !== false;
 
-if (!isEnabled("heroPillow")) {
-  document.querySelectorAll("[data-pillow-press], [data-pillow-reset], [data-band-toggle]").forEach(control => {
-    control.hidden = true;
-  });
-}
 if (!isEnabled("grainDemo")) {
   document.querySelector("[data-grain-demo]")?.classList.add("is-static");
 }
 
 if (isEnabled("stickyGallery")) document.documentElement.classList.add("effects-sticky-gallery");
 if (isEnabled("faqMotion") && !reduceMotion) document.documentElement.classList.add("effects-faq-motion");
-
-/* 1. Diskret, tillgänglig rörelse på den riktiga produktbilden.
-   Bilden vrids svagt med pekaren eller vid svep. Den byter inte vinkel eller innehåll. */
-if (isEnabled("heroPillow")) {
-  const stage = document.querySelector("[data-pillow-stage]");
-  const resetButton = document.querySelector("[data-pillow-reset]");
-
-  if (stage) {
-    let activePointer = null;
-    let pointerStart = null;
-    let keyboardRotation = { x: 0, y: 0 };
-
-    const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
-
-    const setRotation = (x, y, translateX = 0, translateY = 0) => {
-      stage.style.setProperty("--pillow-x", translateX + "px");
-      stage.style.setProperty("--pillow-y", translateY + "px");
-      stage.style.setProperty("--pillow-rotate-x", x + "deg");
-      stage.style.setProperty("--pillow-rotate-y", y + "deg");
-    };
-
-    const resetStage = () => {
-      activePointer = null;
-      pointerStart = null;
-      keyboardRotation = { x: 0, y: 0 };
-      stage.classList.remove("is-pressed", "is-dragging");
-      setRotation(0, 0);
-    };
-
-    stage.addEventListener("pointerdown", event => {
-      if (reduceMotion || !event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
-      activePointer = event.pointerId;
-      pointerStart = { x: event.clientX, y: event.clientY };
-      stage.classList.add("is-pressed", "is-dragging");
-      try { stage.setPointerCapture(event.pointerId); } catch {}
-    });
-
-    stage.addEventListener("pointermove", event => {
-      if (reduceMotion) return;
-      const rect = stage.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-
-      if (activePointer === event.pointerId && pointerStart) {
-        const dx = event.clientX - pointerStart.x;
-        const dy = event.clientY - pointerStart.y;
-        const rotateY = clamp((dx / rect.width) * 9, -4.5, 4.5);
-        const rotateX = clamp((-dy / rect.height) * 7, -3.5, 3.5);
-        setRotation(rotateX, rotateY, clamp(dx * 0.035, -3, 3), clamp(dy * 0.025, -2, 2));
-        return;
-      }
-
-      if (finePointer && activePointer === null) {
-        const x = (event.clientX - rect.left) / rect.width - 0.5;
-        const y = (event.clientY - rect.top) / rect.height - 0.5;
-        setRotation(-y * 2.2, x * 2.4);
-      }
-    });
-
-    const finishPointer = event => {
-      if (activePointer === null || (event && event.pointerId !== activePointer)) return;
-      activePointer = null;
-      pointerStart = null;
-      stage.classList.remove("is-pressed", "is-dragging");
-      setRotation(0, 0);
-    };
-
-    stage.addEventListener("pointerup", finishPointer);
-    stage.addEventListener("pointercancel", finishPointer);
-    stage.addEventListener("lostpointercapture", finishPointer);
-    stage.addEventListener("pointerleave", event => {
-      if (activePointer !== null) return;
-      if (finePointer) setRotation(0, 0);
-    });
-
-    stage.addEventListener("keydown", event => {
-      if (reduceMotion) return;
-      const step = event.shiftKey ? 2 : 1;
-      if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home"].includes(event.key)) return;
-      event.preventDefault();
-      if (event.key === "Home") {
-        keyboardRotation = { x: 0, y: 0 };
-      } else {
-        if (event.key === "ArrowLeft") keyboardRotation.y = clamp(keyboardRotation.y - step, -5, 5);
-        if (event.key === "ArrowRight") keyboardRotation.y = clamp(keyboardRotation.y + step, -5, 5);
-        if (event.key === "ArrowUp") keyboardRotation.x = clamp(keyboardRotation.x - step, -4, 4);
-        if (event.key === "ArrowDown") keyboardRotation.x = clamp(keyboardRotation.x + step, -4, 4);
-      }
-      setRotation(keyboardRotation.x, keyboardRotation.y);
-    });
-
-    resetButton?.addEventListener("click", resetStage);
-    stage.addEventListener("blur", () => {
-      if (activePointer === null) resetStage();
-    });
-  }
-}
-
-/* Knytbanden visas i en ren illustration av den långa kudden. */
-const bandToggle = document.querySelector("[data-band-toggle]");
-const bandDemo = document.querySelector("[data-band-demo]");
-const bandStatus = document.querySelector("[data-band-status]");
-
-bandToggle?.addEventListener("click", () => {
-  const knotted = bandToggle.getAttribute("aria-pressed") !== "true";
-  bandToggle.setAttribute("aria-pressed", String(knotted));
-  bandToggle.textContent = knotted ? "Visa utan knut" : "Visa knytningen";
-  bandDemo?.classList.toggle("is-knotted", knotted);
-  if (bandStatus) {
-    bandStatus.textContent = knotted
-      ? "Så kan banden mötas och knytas ihop för att hålla kudden på plats."
-      : "Banden från båda kortsidorna kan knytas ihop för att hålla kudden på plats.";
-  }
-});
 
 /* 2. Scroll-historien använder vanliga dokumentflödet.
    Ingen pinning, snap eller låst scroll. */
@@ -361,13 +242,3 @@ if (isEnabled("scrollProgress")) {
   }
 }
 
-/* Med reducerad rörelse behålls alla kontroller och allt innehåll,
-   men de rörliga delarna lämnas i ett statiskt läge. */
-if (reduceMotion) {
-  document.querySelectorAll("[data-pillow-stage]").forEach(stage => {
-    stage.style.setProperty("--pillow-x", "0px");
-    stage.style.setProperty("--pillow-y", "0px");
-    stage.style.setProperty("--pillow-rotate-x", "0deg");
-    stage.style.setProperty("--pillow-rotate-y", "0deg");
-  });
-}
