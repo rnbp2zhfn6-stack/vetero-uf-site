@@ -74,9 +74,8 @@ Okända uppgifter har inte fyllts i på chans. Uppdatera dem när ni har kontrol
 ### Produktdata och bildmaterial
 - [ ] Testa och dokumentera tvättråd för örngottet och hur innerkudden ska hanteras.
 - [ ] Mät värmehållning under en upprepad och dokumenterad metod innan ni anger någon tid offentligt.
-- [ ] Ladda upp originalfilerna för produkt-, team- och marknadsbilder till repot. Nuvarande HTML använder fortfarande Wix-hostade fotografier.
-- [ ] Optimera de lokala originalbilderna till WebP/JPEG och ändra därefter sidornas bildsökvägar och integritetstext.
-- [ ] Skapa en riktig delningsbild i liggande format 1200 × 630 px. Nuvarande delningsbild är fortfarande stående.
+- [x] Ladda upp och optimera produkt-, team- och julmarknadsbilder lokalt i repot. HTML, produktdata, metadata och sitemap använder nu samma-origin-filer.
+- [x] Skapa och koppla in en liggande delningsbild i formatet 1200 × 630 px.
 - [ ] Bekräfta lagerstatus innan ni lägger till `availability` i Product/Offer-JSON-LD. Pris och Offer finns redan; ange inte lagerstatus på chans.
 
 ### Åtkomst och domän
@@ -87,9 +86,9 @@ Okända uppgifter har inte fyllts i på chans. Uppdatera dem när ni har kontrol
 - [ ] Ingen webbplats kan garantera åtkomst genom alla wifi-nätverk; nätägare kan blockera en domän, värd eller kategori.
 
 ### Automatiska tester och publicering
-- [ ] Granska GitHub Actions-resultaten för länkar, axe och Lighthouse efter första körningen.
-- [ ] Kontrollera mobilskärmbilder vid 390 px, surfplatta vid 768 px och dator vid 1440 px.
-- [ ] Flytta återstående Wix-bilder lokalt innan ni kan säga att sidan saknar tredjepartsberoenden.
+- [x] Granska GitHub Actions: länkkontroll, axe, Playwright och Lighthouse för mobil och desktop passerade på granskningsgrenen.
+- [x] Automatisk skärmbildskontroll körs vid 390 px, 768 px och 1440 px för alla fyra huvudsidor.
+- [x] Wix-bilderna är ersatta med lokala filer. Externa länkar till sociala medier och UF-profil finns kvar som vanliga länkar och hämtas inte förrän besökaren klickar.
 - [ ] Välj inte statistikverktyg eller formulärtjänst innan ni har jämfört villkor och uppdaterat integritetstexten.
 - [ ] Publicera inga inlägg, annonser, DMs eller utskick utan gruppens uttryckliga godkännande.
 

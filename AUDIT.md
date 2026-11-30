@@ -96,3 +96,16 @@ Webbplatsen är en publik statisk GitHub Pages-sida utan inloggningskrav. Det g�
 - [ ] GitHub Actions: första körning och rapportgranskning.
 - [ ] Manuell kontroll på riktiga wifi-nät, mobil och webbläsare.
 - [ ] Flytta Wix-bilder och skapa liggande delningsbild.
+
+
+## Uppdatering – 30 november 2026, lokala bilder och delningsbild
+
+- Alla bildfiler som används av startsidan och produktsidan finns nu i `assets/` på samma domän: produktfoto, julmarknadsfoto, teamfoto och varumärkeslogotyp.
+- Fotografierna är optimerade som WebP. Logotypen är PNG.
+- Open Graph och Twitter använder nu `assets/vetero-social-1200x630.png`, exakt 1200 × 630 px.
+- `Product.image`, `Organization.logo` och bildposterna i sitemap pekar på lokala bilder.
+- Integritetstexten uppdaterades så att den inte längre påstår att Wix CDN eller Google Fonts laddas automatiskt.
+- Google Fonts är borttaget; sidornas typsnitt är systemtypsnitt.
+- Lighthouse, Playwright, axe, Schema.org-validatorn och länkkontrollen har passerat på granskningsgrenen i körning `46476515607`.
+- Sociala länkar till Instagram och TikTok finns kvar som vanliga länkar. Lychee undantar Instagram eftersom tjänsten gav 429 på automatiska kontrollförfrågningar; det är inte en indikation på att användarlänken är trasig.
+- Inget av detta har ännu slagits samman till `main` eller publicerats.
