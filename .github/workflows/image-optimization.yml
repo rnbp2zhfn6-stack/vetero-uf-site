@@ -39,7 +39,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          git add -- '*.jpg' '*.jpeg' '*.png' '*.webp' '*.avif'
+          git add -A -- assets/
           if git diff --cached --quiet; then
             echo "No further compression savings found."
             exit 0
