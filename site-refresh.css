@@ -1758,3 +1758,33 @@ html.no-js .vr3d-loader{display:none!important}
     padding-bottom: 42px;
   }
 }
+
+
+/* 30 Nov 2026 – fit the shorter two-part homepage layout. */
+.product-story-heading {
+  display: block;
+}
+.product-story-points-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.product-story-points-grid .product-story-point {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 18px 22px 16px;
+}
+.product-story-points-grid .product-story-point:first-child {
+  padding-left: 0;
+}
+.product-story-points-grid .product-story-point:last-child {
+  padding-right: 0;
+}
+@media (max-width: 760px) {
+  .product-story-points-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .product-story-points-grid .product-story-point,
+  .product-story-points-grid .product-story-point:first-child,
+  .product-story-points-grid .product-story-point:last-child {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px 0;
+  }
+}
