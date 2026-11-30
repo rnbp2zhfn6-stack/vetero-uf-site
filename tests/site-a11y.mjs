@@ -42,6 +42,26 @@ try {
         timeout: 45000
       });
       await page.locator("main").waitFor({ state: "visible" });
+      const imageResults = await page.locator("img").evaluateAll(async images => {
+        return await Promise.all(images.map(async img => {
+          img.loading = "eager";
+          try {
+            await img.decode();
+          } catch {
+            // A failed decode is reported below with the image URL.
+          }
+          return {
+            src: img.currentSrc || img.src,
+            ok: img.complete && img.naturalWidth > 0 && img.naturalHeight > 0
+          };
+        }));
+      });
+      const failedImages = imageResults.filter(item => !item.ok);
+      if (failedImages.length) {
+        console.error(`Image loading failed on ${pageInfo.path} at ${viewport.name}:`);
+        for (const item of failedImages) console.error(`- ${item.src}`);
+        failures++;
+      }
       await page.addStyleTag({ content: `
         .reveal, .reveal.is-visible {
           opacity: 1 !important;
