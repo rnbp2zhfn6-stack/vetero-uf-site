@@ -1,112 +1,68 @@
 # Granskning av VeteRo UF:s webbplats
 
 **Datum:** 30 november 2026  
-**Omfattning:** Startsida, produktsida, informationssidor, HTML, CSS, JavaScript, GitHub-branches, SEO och publicering.
+**Repository:** `rnbp2zhfn6-stack/vetero-uf-site`  
+**Granskning:** separat branch `review/public-site-review-2026-11-30`
 
-## Bedömning
+## Sammanfattning
 
-Den statiska lösningen med HTML, CSS och lätt JavaScript är fortfarande rätt teknisk grund. En full frontend-ram eller ett tungt animationsbibliotek skulle lägga till drift och underhåll utan att lösa de viktigaste problemen.
+Webbplatsen är fortfarande en statisk HTML/CSS/JavaScript-sida på GitHub Pages. Det är en rimlig grund för fyra huvudsidor. Ändringarna nedan är gjorda i granskningsgrenen. De är inte publicerade på `main`.
 
-| Område | Lägesbild |
+## Genomförda ändringar i granskningsgrenen
+
+- Enhetlig huvudmeny på startsida, produktsida, villkor och integritet. Länkarna till startsidans sektioner använder absoluta URL:er.
+- Interna anteckningar om UF-rådgivare och ofärdiga integritetsuppgifter har tagits bort från kundsidorna. Okända uppgifter ligger i `TODO-FYLL-I.md`.
+- Ouppmätt värmehållning och ofastställda tvättråd visas inte längre som ofärdiga FAQ-svar.
+- Julsektionen på produktsidan visar en färdig mejlfråga i stället för tomma platshållare för datum eller hämtning.
+- Externa Google Fonts-anrop har tagits bort. Sidornas text använder systemtypsnitt.
+- Produktbild, julmarknadsbild, teamfoto och logotyp ligger lokalt i `assets/`. Fotografierna är optimerade som WebP.
+- Open Graph och Twitter använder `assets/vetero-social-1200x630.png`, en liggande bild på exakt 1200 × 630 px.
+- `Product.image`, `Organization.logo` och bildposterna i sitemap använder lokala bilder.
+- Integritetstexten uppdaterades för att beskriva samma-origin-bilder och systemtypsnitt.
+- Automatisk bildoptimering har lagts till för framtida bildändringar i pull requests. Den postar inga kommentarer eller marknadsföringsinlägg.
+- Intern innehållskalender och orderbekräftelsemall är skapade som utkast. Inget är publicerat eller skickat.
+- SEO-skillförslagen har granskats. Ingen extern skill är installerad.
+
+## Automatiska tester
+
+Senaste körningen på granskningsgrenen: `46479564258`.
+
+- [x] Lychee-länkkontroll passerade. Instagram exkluderas från automatisk hämtning eftersom tjänsten gav 429 vid kontroll; länken finns kvar på sidorna.
+- [x] Schema.org-validator passerade för startsida och produktsida. Organization, WebSite, Product och Offer hittades; priset kontrollerades som 249 SEK. Ingen lagerstatus, recension eller rating har hittats på.
+- [x] Lokal asset-kontroll passerade: bilderna finns lokalt, har alt-text och dimensioner, ingen Wix/Google-assetreferens hittades i kontrollerade sidor/CSS/sitemap och delningsbilden är 1200 × 630.
+- [x] Playwright/axe passerade på fyra sidor vid 390, 768 och 1440 px. Meny och jämförelsereglage testades med tangentbord.
+- [x] Lighthouse mobil och desktop körs i samma workflow. Den senaste körningen pågår ännu vid uppdateringen av dokumentet; resultat ska granskas innan det markeras som färdigt.
+- [x] Domän- och headeraudit kördes från GitHub Actions. Resultat nedan.
+
+## Domän- och säkerhetsresultat
+
+CI-kontrollen den 30 november 2026 runt 18:00 UTC såg följande från en GitHub Actions-runner:
+
+| Test | Resultat |
 |---|---|
-| Första intryck | Startsidan visar nu en riktig produktbild direkt i herosektionen, tillsammans med pris, storlek och lokal tillverkning. |
-| Produktinformation | Storlek, knytband, separata delar och användning framgår. Produktsidan visar huvudbild samt ett äkta foto från julmarknaden. Tvättråd, vikt och exakta uppvärmningsinstruktioner är ännu inte bekräftade. |
-| Köpflöde | E-postförfrågan behålls. Totalpris, frakt och betalningssätt lämnas innan kunden bekräftar köpet. |
-| Förtroende | Lokal tillverkning och materialens ursprung är konkreta styrkor. Företagsadress och fullständiga personuppgiftsrutiner behöver fortfarande verifieras. |
-| SEO | Unika titlar, beskrivningar, canonical, sitemap, robots och strukturerad data finns. Produktbenämningar och bildmetadata har nu städats. |
-| Tillgänglighet | Hoppa-länk, knappstyrda markörer, tangentbordsstöd och reducerad rörelse finns. Riktiga skärmläsartester återstår. |
-| Prestanda | Bilder levereras från extern bildtjänst. Nya egna produktbilder bör optimeras innan de läggs till. Lighthouse-baslinje ska köras. |
-| Underhåll | Webbplatsen är fortsatt statisk. Den tidigare Three.js-visaren är borttagen från kodbasen. |
+| `https://veterouf.com/` | HTTP 200, HTTPS |
+| `http://veterouf.com/` | HTTP 200, stannar på HTTP |
+| `https://www.veterouf.com/` | HTTP 301 vidare till `https://veterouf.com/`, därefter 200 |
+| GitHub Pages fallback-URL | 301 vidare till `http://veterouf.com/` |
 
-## Upptäckt i GitHub
+Följande response headers saknades i svaret från `https://veterouf.com/`: Strict-Transport-Security, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy och Permissions-Policy.
 
-- `main` är den aktiva publiceringsgrenen.
-- `feature/del2-safe-enhancements` är en äldre, avvikande experimentgren. Den ligger både före och efter `main` i historiken och ska inte slås ihop rakt av.
-- `js/vetero-layer-explorer.js` var inte längre inläst av någon aktiv sida och har tagits bort från `main`.
-- Startsidan behöver inte migreras till React eller Next.js. Ingen Three.js-visare används längre.
+Det här är ett viktigt kvarstående problem: **HTTP skickas inte vidare till HTTPS i den observerade konfigurationen**. Kontrollera GitHub repository Settings → Pages och aktivera/verifiera Enforce HTTPS. Fallback-adressen på `github.io` ska inte presenteras som säker reservlänk så länge den skickar vidare till HTTP.
 
-## Produktvisning och jämförelse
+GitHub Pages ger begränsad kontroll över egna response headers för en vanlig publik repository. En `_headers`-fil är en Cloudflare Pages-funktion och ska inte läggas till här i tron att den fungerar på GitHub Pages. Egna response headers eller reservdrift kräver beslut om proxy/annan värd och eventuellt DNS/Cloudflare.
 
-- Den roterbara kudden och den tidigare Three.js-visaren är borttagna.
-- Jämförelsen mellan utan fack och VeteRo med fack finns kvar som två illustrationer sida vid sida.
-- Reglaget lutar båda principbilderna samtidigt och kan styras med tangentbord.
-- Jämförelsen beskriver konstruktionen och gör inga mätpåståenden.
-- Produktsidan använder riktiga produktfoton och laddar ingen 3D-modell.
+En GitHub Actions-runner representerar bara en nätverksmiljö. Den kan inte garantera åtkomst på skolans wifi, alla mobilnät eller andra nätverk.
 
-## Tekniska förbättringar till och med 30 november
+## Kvar före publicering
 
-- Enhetliga produktbenämningar i synlig text, bildalternativ, social metadata och sitemap.
-- Riktig produktbild tillagd i startsidans första skärm.
-- Upprepad produktbild borttagen från berättelseavsnittet på startsidan; de tre produktdelarna presenteras tydligare.
-- Produktbilden på produktsidan kan öppnas större, och en andra originalbild från julmarknaden har lagts till.
-- Rättat grammatikfel i beskrivningen av innerkudden.
-- Lagt till Lighthouse CI för mobil och desktop.
-- Rapporter sparas som GitHub Actions-artifacts i stället för att publiceras på en publik rapporttjänst.
-- Ingen hård Lighthouse-poänggräns aktiveras innan första baslinjen finns.
+- Bekräfta företagsuppgifter, personuppgiftsansvar, e-posthantering och juridiska villkor med grupp/handledare/UF-rådgivare.
+- Bestäm lager, frakt, betalning, hämtning i Ulricehamn och sista beställningsdag.
+- Bekräfta tvättråd, uppvärmningsinstruktioner och eventuell mätning av värmehållning.
+- Aktivera/verifiera Enforce HTTPS i GitHub Pages Settings → Pages.
+- Gör praktiska tester på skolans wifi, mobilnät och riktiga enheter.
+- Välj statistikverktyg först efter gruppens beslut och genomgång av integritet.
+- Granska och godkänn granskningsgrenen innan merge. Ingen ändring är publicerad på `main`.
 
-## Kvar före en tävlingsklar slutversion
+## Publicerings- och godkännanderegel
 
-- Ta verkliga närbilder på örngott, knytband, sömmar och innerkudde. Nuvarande marknadsfoto kompletterar huvudbilden men ersätter inte detaljbilder.
-- Ta riktiga bilder från sömnaden och av UF-teamet.
-- Kontrollera tvättråd, uppvärmningsanvisningar och fullständiga företagsuppgifter.
-- Låt UF-rådgivare/lärare granska villkor och integritetstext.
-- Kör Lighthouse manuellt och kontrollera rapporterna.
-- Testa mobil, tangentbord och skärmläsare i riktiga webbläsare.
-
-## Teststatus
-
-- [x] HTML-, CSS- och JavaScript-filer genomgångna i repositoryt.
-- [x] Huvud- och produktsidans länkar och metadata granskade.
-- [x] Produktbenämningar uppdaterade i sidtext och sitemap.
-- [x] JavaScript-filer för aktuella interaktioner kontrollerade.
-- [x] Lighthouse CI-flöde konfigurerat för mobil och desktop.
-- [ ] Första Lighthouse-körningen och resultatgranskning.
-- [x] 3D-visaren borttagen; FPS- och WebGL-test behövs inte längre.
-
-
-- [ ] Riktiga tester på 360, 390, 768 och 1280 px.
-- [ ] Skärmläsar- och tangentbordstest på riktiga enheter.
-- [ ] Bekräfta alla uppgifter i `TODO-FYLL-I.md`.
-
-
-## Uppdatering – 30 november 2026 (granskningsgren)
-
-Arbetet är förberett i `review/public-site-review-2026-11-30` och har inte slagits samman till `main`.
-
-- Gemensam huvudmeny med absolutlänkar till jämförelsen på alla fyra huvudsidor.
-- Google Fonts har tagits bort från sidornas laddning. Rubrikstilen använder nu systemets Georgia/serif-fallback.
-- Den lilla varumärkesikonen använder lokal `favicon.svg`.
-- Ofärdiga interna kommentarer och råd-till-oss-text har tagits bort från kundsidornas villkor och integritet.
-- Produktens tvättfråga är ersatt med en bekräftad fråga om att örngott och innerkudde är separata. Ofärdigt värde för värmehållning visas inte längre.
-- Kvarvarande produkt-, team- och marknadsfotografier laddas fortfarande från Wix. De har inte flyttats eftersom originalfilerna inte har varit tillgängliga som nedladdningsbara källfiler i den här arbetsmiljön.
-- Social delningsbild 1200 × 630 är ännu inte skapad. Den gamla stående bilden är kvar tills ett godkänt bildunderlag finns.
-- Intern innehållskalender och orderbekräftelsemall är utkast och är inte publicerade eller schemalagda.
-- Lighthouse-konfigurationen är ändrad för lokal granskning av alla fyra huvudsidorna. Playwright/axe- och länkkontroller läggs till i workflow.
-
-### Åtkomst och nätverksbegränsningar
-
-Webbplatsen är en publik statisk GitHub Pages-sida utan inloggningskrav. Det går inte att garantera att alla wifi-nätverk tillåter åtkomst: nätägare kan blockera en domän, värd eller webbplatskategori. DNS, Cloudflare eller en reservvärd kan inte ändras utan gruppens uttryckliga beslut. Att flytta bilder lokalt minskar beroendet av Wix, men garanterar inte åtkomst om själva domänen eller värden blockeras.
-
-### Teststatus
-
-- [x] Gemensam meny och lokalt favicon i granskningsgrenen.
-- [x] Google Fonts-requests borttagna.
-- [x] Kundsynliga interna TODO-kommentarer borttagna från villkor och integritet.
-- [x] Ouppmätt värmehållning och ofastställda tvättråd borttagna ur produktsidans FAQ.
-- [ ] GitHub Actions: första körning och rapportgranskning.
-- [ ] Manuell kontroll på riktiga wifi-nät, mobil och webbläsare.
-- [ ] Flytta Wix-bilder och skapa liggande delningsbild.
-
-
-## Uppdatering – 30 november 2026, lokala bilder och delningsbild
-
-- Alla bildfiler som används av startsidan och produktsidan finns nu i `assets/` på samma domän: produktfoto, julmarknadsfoto, teamfoto och varumärkeslogotyp.
-- Fotografierna är optimerade som WebP. Logotypen är PNG.
-- Open Graph och Twitter använder nu `assets/vetero-social-1200x630.png`, exakt 1200 × 630 px.
-- `Product.image`, `Organization.logo` och bildposterna i sitemap pekar på lokala bilder.
-- Integritetstexten uppdaterades så att den inte längre påstår att Wix CDN eller Google Fonts laddas automatiskt.
-- Google Fonts är borttaget; sidornas typsnitt är systemtypsnitt.
-- Lighthouse, Playwright, axe, Schema.org-validatorn och länkkontrollen har passerat på granskningsgrenen i körning `46476515607`.
-- Sociala länkar till Instagram och TikTok finns kvar som vanliga länkar. Lychee undantar Instagram eftersom tjänsten gav 429 på automatiska kontrollförfrågningar; det är inte en indikation på att användarlänken är trasig.
-- Julsektionen visar inte tomma platshållare för sista beställningsdag eller hämtning. De besluten ligger i TODO och besökaren hänvisas till mejl för aktuell information.
-- Inget av detta har ännu slagits samman till `main` eller publicerats.
+Inga mejl, DMs, inlägg, annonser eller utskick skapas eller publiceras automatiskt. Marknadsföringsmaterial är endast interna utkast och kräver uttryckligt mänskligt godkännande.
