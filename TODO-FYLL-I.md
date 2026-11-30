@@ -59,3 +59,40 @@ Okända uppgifter har inte fyllts i på chans. Uppdatera dem när ni har kontrol
 - [ ] Testa reducerad rörelse, JavaScript avstängt och webbläsare utan IntersectionObserver.
 - [ ] Mät scrollprestanda på en vanlig mellanklasstelefon innan fler effekter läggs till.
 - [ ] Besluta om pinned scrollscen och Three.js behövs efter bildmaterial och prestandatester. De är avstängda i nuvarande version.
+
+
+## Nya beslut och tester – 30 november 2026
+
+### Kundinformation som måste bekräftas
+- [ ] Bekräfta vem som är personuppgiftsansvarig för VeteRo UF och vilken kontaktinformation som ska stå i integritetspolicyn.
+- [ ] Bekräfta e-postleverantör, lagringsplats, eventuella personuppgiftsbiträden och en konkret rutin för gallring av mejl.
+- [ ] Be UF-rådgivare granska ångerinformation och hur köpet bekräftas via mejl.
+- [ ] Bekräfta om organisationsnummer ska anges och vilken officiell post-/reklamationsadress som ska publiceras.
+- [ ] Bekräfta lagerstatus, fraktalternativ, fraktpris, leveranstid, betalningssätt och om hämtning i Ulricehamn erbjuds.
+- [ ] Bestäm sista beställningsdag för leverans före jul 2026. Lägg inte ut datum eller löften innan beslutet är taget.
+
+### Produktdata och bildmaterial
+- [ ] Testa och dokumentera tvättråd för örngottet och hur innerkudden ska hanteras.
+- [ ] Mät värmehållning under en upprepad och dokumenterad metod innan ni anger någon tid offentligt.
+- [ ] Ladda upp originalfilerna för produkt-, team- och marknadsbilder till repot. Nuvarande HTML använder fortfarande Wix-hostade fotografier.
+- [ ] Optimera de lokala originalbilderna till WebP/JPEG och ändra därefter sidornas bildsökvägar och integritetstext.
+- [ ] Skapa en riktig delningsbild i liggande format 1200 × 630 px. Nuvarande delningsbild är fortfarande stående.
+- [ ] Bekräfta lagerstatus innan ni lägger till `availability` i Product/Offer-JSON-LD. Pris och Offer finns redan; ange inte lagerstatus på chans.
+
+### Åtkomst och domän
+- [ ] Testa veterouf.com på skolans wifi, mobilnät och minst en annan extern anslutning.
+- [ ] Kontrollera hos domänleverantören om `www.veterouf.com` är konfigurerad och om GitHub Pages HTTPS är aktivt.
+- [ ] Utred en separat reservvärd om ni vill ha en adress som inte är beroende av GitHub Pages. Det kräver ett värdkonto och DNS-beslut.
+- [ ] Ändra inte nameservers, DNS, Cloudflare eller andra konton utan uttryckligt godkännande.
+- [ ] Ingen webbplats kan garantera åtkomst genom alla wifi-nätverk; nätägare kan blockera en domän, värd eller kategori.
+
+### Automatiska tester och publicering
+- [ ] Granska GitHub Actions-resultaten för länkar, axe och Lighthouse efter första körningen.
+- [ ] Kontrollera mobilskärmbilder vid 390 px, surfplatta vid 768 px och dator vid 1440 px.
+- [ ] Flytta återstående Wix-bilder lokalt innan ni kan säga att sidan saknar tredjepartsberoenden.
+- [ ] Välj inte statistikverktyg eller formulärtjänst innan ni har jämfört villkor och uppdaterat integritetstexten.
+- [ ] Publicera inga inlägg, annonser, DMs eller utskick utan gruppens uttryckliga godkännande.
+
+### Internt innehåll
+- [ ] Granska `marknadsforing/innehallskalender.md` innan något publiceras.
+- [ ] Fyll i och godkänn `marknadsforing/orderbekraftelse-mall.md` innan den används.
