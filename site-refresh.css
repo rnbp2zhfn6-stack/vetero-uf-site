@@ -1873,7 +1873,7 @@ body { background: var(--paper); color: var(--ink); }
 }
 .customer-reviews-grid {
   display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
+  grid-template-columns: repeat(3,minmax(0,1fr));
   gap: 14px;
 }
 .customer-review {
@@ -1920,8 +1920,12 @@ body { background: var(--paper); color: var(--ink); }
   font-size: 10px;
   line-height: 1.65;
 }
+@media (max-width:980px) {
+  .customer-reviews-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
 @media (max-width:760px) {
   .customer-reviews-section { padding: 42px 0; }
+  .customer-reviews-grid { grid-template-columns: minmax(0,1fr); }
   .customer-reviews-heading { margin-bottom: 17px; }
   .customer-reviews-grid { grid-template-columns: minmax(0,1fr); gap: 10px; }
   .customer-review { padding: 19px; }
