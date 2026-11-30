@@ -1954,3 +1954,25 @@ body { background: var(--paper); color: var(--ink); }
 @media (max-width:760px) {
   .product-material-block { margin-top: 32px; padding-top: 28px; }
 }
+
+
+/* Product page: explain the product before the purchase form */
+.product-intro-explainer {
+  display: grid;
+  gap: 15px;
+  margin: 20px 0 17px;
+  padding: 17px 0 15px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.product-intro-explainer h2 {
+  margin: 0 0 5px;
+  color: var(--green);
+  font: 600 13px/1.35 var(--sans);
+}
+.product-intro-explainer p {
+  margin: 0;
+  color: var(--text, #45483f);
+  font-size: 12px;
+  line-height: 1.65;
+}
