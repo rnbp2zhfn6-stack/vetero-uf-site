@@ -1,6 +1,8 @@
-name: Website performance checks
+name: Website quality checks
 
 on:
+  push:
+  pull_request:
   workflow_dispatch:
   schedule:
     - cron: "15 5 * * 1"
@@ -9,39 +11,109 @@ permissions:
   contents: read
 
 concurrency:
-  group: website-lighthouse
+  group: website-quality-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  lighthouse:
-    name: Lighthouse mobile and desktop
+  links:
+    name: Check links in HTML and Markdown
     runs-on: ubuntu-latest
-    timeout-minutes: 30
     steps:
       - name: Check out site
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Check links
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
+        with:
+          args: --verbose --no-progress --include-fragments --exclude "https://www.instagram.com/**" .
+          fail: true
+          failIfEmpty: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+  structured-data:
+    name: Validate Schema.org structured data
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out site
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 22
+      - name: Install pinned offline validator
+        run: |
+          npm init -y
+          npm install --no-save @schemaorg-rs/wasm@0.3.0
+      - name: Validate homepage and product structured data
+        run: node tests/schemaorg-validate.mjs
 
-      - name: Install Lighthouse CI
-        run: npm install --global @lhci/cli@0.16.x
-
-      - name: Audit mobile pages
-        run: lhci autorun --config=.lighthouserc.json
-
-      - name: Audit desktop pages
-        run: lhci autorun --config=.lighthouserc.desktop.json
-
-      - name: Save Lighthouse reports
+  live-domain-security:
+    name: Audit live domain and response headers
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out site
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Capture public domain status and headers
+        run: bash tests/live-domain-audit.sh
+      - name: Upload domain and header report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: lighthouse-reports-${{ github.run_number }}
+          name: domain-security-${{ github.run_number }}
+          path: test-results/security/
+          if-no-files-found: warn
+          retention-days: 14
+
+  browser-and-performance:
+    name: Playwright, axe and Lighthouse
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out site
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22
+      - name: Cache Playwright browsers
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-1.65.1-chromium
+      - name: Install browser test tools
+        run: |
+          npm init -y
+          npm install --no-save playwright@1.65.1 @axe-core/playwright@4.14.1 @lhci/cli@0.16.1
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Start local preview server
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/vetero-http.log 2>&1 &
+          echo $! > /tmp/vetero-http.pid
+      - name: Wait for local preview
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/vetero-http.log
+          exit 1
+      - name: Verify local assets, image dimensions and metadata
+        run: node tests/site-assets.mjs
+      - name: Capture responsive screenshots and run axe
+        run: node tests/site-a11y.mjs
+      - name: Lighthouse mobile
+        run: npx lhci autorun --config=.lighthouserc.json
+      - name: Lighthouse desktop
+        run: npx lhci autorun --config=.lighthouserc.desktop.json
+      - name: Save browser and Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: website-quality-${{ github.run_number }}
           path: |
-            lhci-reports/mobile/
-            lhci-reports/desktop/
+            test-results/
+            lhci-reports/
           if-no-files-found: warn
           retention-days: 14

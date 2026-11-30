@@ -1,0 +1,50 @@
+name: Optimize changed image assets
+
+on:
+  pull_request:
+    paths:
+      - "**/*.jpg"
+      - "**/*.jpeg"
+      - "**/*.png"
+      - "**/*.webp"
+      - "**/*.avif"
+
+permissions:
+  contents: write
+
+jobs:
+  optimize-images:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    name: Compress images without posting comments
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the pull request branch
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          fetch-depth: 0
+
+      - name: Compress changed images
+        uses: calibreapp/image-actions@761ca74da1e23f79c4892b4311e153f2d93780eb # pinned 2026-11-25
+        with:
+          compressOnly: true
+          jpegQuality: "84"
+          pngQuality: "80"
+          webpQuality: "84"
+          avifQuality: "72"
+
+      - name: Commit compressed images to the pull request branch
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git add -A -- assets/
+          if git diff --cached --quiet; then
+            echo "No further compression savings found."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Optimize changed image assets"
+          git push origin HEAD:"${{ github.event.pull_request.head.ref }}"

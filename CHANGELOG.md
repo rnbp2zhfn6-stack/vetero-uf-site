@@ -1,3 +1,9 @@
+## 30 november 2026 – jämför & testa VeteRo
+- Lagt till interaktiv jämförelse av vetekornens rörelse i en kudde utan fack och i VeteRos indelade innerkudde.
+- Lagt till val för temperaturvisning och placering, materiallager, vardagsscenarier och en jämförelsetabell.
+- Lagt till mejlförfrågan med antal, automatisk prissummering och kopieringsfunktion. Ingen beställning skickas automatiskt.
+- Förbättrat kontrasten i sektionens stegmarkeringar och rättat bildflödets filurval så att det fungerar när vissa bildformat saknas.
+
 ## 27 november 2026 – vetekorn synliga vid lutning
 - Gjort kornskapandet säkrare så att de tidigare synliga kornen finns kvar tills ersättningen är färdig.
 - Satt startposition för varje korn direkt i SVG-elementet.
@@ -156,3 +162,38 @@
 
 
 - Förstorad träffytan för knytpartiet i 3D-modellen och justerat instruktionerna så att de beskriver den faktiska interaktionen.
+
+
+## 30 november 2026 – lokal media, jämförelse och QA
+
+- Flyttat huvudbild, julmarknadsbild, teamfoto och logotyp från Wix till lokala filer i `assets/`.
+- Optimerat fotografierna till WebP och behållit logotypen som optimerad PNG.
+- Skapat och kopplat en liggande social delningsbild på 1200 × 630 px.
+- Bytt produktbildsreferenser i HTML, Product/Offer-data, Organization.logo, Open Graph/Twitter och sitemap till lokala tillgångar.
+- Tagit bort Google Fonts-anrop och uppdaterat integritetssidan.
+- Tagit bort gamla kundsynliga arbetsanteckningar, ofärdiga produkt-FAQ-svar och tomma julklappsplatshållare.
+- Skapat intern innehållskalender och orderbekräftelsemall. De är inte publicerade eller skickade.
+- Lagt till automatisk kontroll av lokala bilder, bildmått, alt-text, delningsbildens format, Schema.org, axe, Playwright, Lighthouse och domänrubriker.
+- Lagt till tyst komprimering av framtida bildändringar i pull requests. Inga kommentarer eller marknadsföringsmeddelanden skickas.
+- Dokumenterat att HTTP på huvuddomänen ännu inte omdirigeras till HTTPS i den observerade CI-körningen. Enforce HTTPS kräver kontroll i GitHub Pages-inställningarna och har inte ändrats här.
+
+
+## 30 november 2026 – bortstädning av gammal interaktionskod
+
+- Tagit bort oanvända CSS-regler för den tidigare roterbara kudden, 2.5D-ytan, banddemot och hotspot-modulen.
+- Döp om återställningsknappen under jämförelsen till `grain-reset-button` för att skilja den från den borttagna kuddeinteraktionen.
+- Utökat asset-testet så att återkomst av de gamla selektorerna och attributen stoppar CI.
+- Tagit bort den oanvända JavaScript-filen `js/vetero-pillow-hotspots.js` i tidigare commit.
+
+
+## 30 november 2026 – interaktiv jämförelse och scenarioväljare
+
+- Byggt ut startsidans jämförelse till en responsiv "Jämför & testa VeteRo"-sektion.
+- Lagt till SVG-principbilder med 256 individuella korn i vardera kudden, lutning −40° till +40°, skakning och återställning.
+- Lagt till symbolisk varm/kall-färgvisning och placeringsval för plant läge, nacke/axlar och rörelse.
+- Lagt till en schematisk lagerbild med valbara örngott, innerkudde och vetefyllning.
+- Lagt till fyra scenarier som förifyller meddelandet i köpförfrågan.
+- Lagt till jämförelsetabell för desktop och väljbar tvåkolumnsjämförelse på mobil. Andra produktkategorier anges som varierande där det saknas en namngiven modell.
+- Lagt till köpförfrågegenerator för 1, 2 eller 3+ kuddar, prisindikation, färdig mailto-länk och kopiering av mejladress/ämne/meddelande.
+- Utökat CI med webbläsartester för reglage, scenarier, materiallager, prisräkning, mejllänk och kopiering.
+- Alla kundmejl startas av besökaren själv. Ingen automatisk beställning, sändning eller extern formulärtjänst används.
