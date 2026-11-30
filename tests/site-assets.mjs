@@ -159,6 +159,11 @@ if (!homepage.includes('src="./js/vetero-compare.js')) {
   fail("Interactive comparison script is not loaded by the homepage.");
 }
 
+if (!homepage.includes('<h2 id="vr-lab-title">Vetet på rymmen?</h2>') ||
+    !homepage.includes('data-vr-shake>Kör kornkaos!</button>')) {
+  fail("The comparison's Kornkaos interaction is missing its playful heading or test button.");
+}
+
 const sitemap = fs.readFileSync("sitemap.xml", "utf8");
 if (/static\.wixstatic\.com/i.test(sitemap)) fail("Sitemap still contains Wix images.");
 const sitemapEntries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/gi)].map(match => match[1]);
