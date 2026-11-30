@@ -4,7 +4,7 @@ import { validateHtml, schemaVersion } from "@schemaorg-rs/wasm";
 function readJsonLd(html, file) {
   const pattern = /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
   const scripts = [...html.matchAll(pattern)];
-  if (!scripts.length) throw new Error(\`No JSON-LD scripts found in \${file}\`);
+  if (!scripts.length) throw new Error("No JSON-LD scripts found in " + file);
   return scripts.map(match => JSON.parse(match[1]));
 }
 
@@ -29,19 +29,19 @@ function assert(condition, message) {
 }
 
 const version = await schemaVersion();
-console.log(\`Schema.org vocabulary v\${version}\`);
+console.log("Schema.org vocabulary v" + version);
 
 for (const file of ["index.html", "product.html"]) {
   const html = await readFile(file, "utf8");
   const validation = await validateHtml(html, "baseline");
 
-  if (validation.error) throw new Error(\`\${file}: \${validation.error}\`);
+  if (validation.error) throw new Error(file + ": " + validation.error);
   if (validation.validation?.has_errors) {
     const details = (validation.validation.diagnostics || [])
       .filter(item => item.severity === "Error")
-      .map(item => \`\${item.path}: \${item.message}\`)
-      .join("\\n");
-    throw new Error(\`Schema.org errors in \${file}:\\n\${details}\`);
+      .map(item => item.path + ": " + item.message)
+      .join("\n");
+    throw new Error("Schema.org errors in " + file + ":\n" + details);
   }
 
   const objects = collectTypedObjects(readJsonLd(html, file).flat());
@@ -66,8 +66,8 @@ for (const file of ["index.html", "product.html"]) {
   }
 
   const nodeCount = validation.extraction?.nodes?.length ?? 0;
-  console.log(\`\${file}: Schema.org validation passed; \${nodeCount} extracted node(s).\`);
+  console.log(file + ": Schema.org validation passed; " + nodeCount + " extracted node(s).");
   for (const warning of validation.extraction?.warnings ?? []) {
-    console.warn(\`\${file}: extraction warning: \${warning.message}\`);
+    console.warn(file + ": extraction warning: " + warning.message);
   }
 }
