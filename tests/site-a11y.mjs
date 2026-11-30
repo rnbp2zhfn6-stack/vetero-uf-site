@@ -131,7 +131,7 @@ try {
     failures++;
   }
 
-  const slider = home.locator("#grain-tilt");
+  const slider = home.locator("#vr-angle");
   if (await slider.count()) {
     await slider.focus();
     const before = await slider.inputValue();
@@ -143,6 +143,59 @@ try {
     }
   } else {
     console.error("Comparison slider was not found on the homepage.");
+    failures++;
+  }
+
+  // Verify the live controls that drive the interactive comparison.
+  const lab = home.locator("[data-vr-lab]");
+  await home.locator('[data-vr-temp="cold"]').click();
+  if (await lab.getAttribute("data-temperature") !== "cold") {
+    console.error("Cold temperature view did not activate.");
+    failures++;
+  }
+  await home.locator('[data-vr-fit="neck"]').click();
+  if (await lab.getAttribute("data-fit") !== "neck") {
+    console.error("Neck/shoulder placement did not activate.");
+    failures++;
+  }
+  await home.locator('[data-vr-layer="inner"]').click();
+  if (!(await home.locator("[data-vr-layer-title]").textContent()).includes("innerkudde")) {
+    console.error("Inner cushion layer details did not update.");
+    failures++;
+  }
+  await home.locator('[data-vr-scenario="local"]').click();
+  if (!(await home.locator("#vr-quote-note").inputValue()).includes("lokalt sydd")) {
+    console.error("Scenario selection did not prefill the inquiry note.");
+    failures++;
+  }
+  await home.locator("#vr-quantity").selectOption("2");
+  if (!(await home.locator("[data-vr-total]").textContent()).includes("498")) {
+    console.error("Two-item price total is incorrect.");
+    failures++;
+  }
+  await home.locator("#vr-quantity").selectOption("3");
+  const extra = home.locator("[data-vr-quantity-extra]");
+  await extra.fill("5");
+  if (!(await home.locator("[data-vr-total]").textContent()).includes("1 245") &&
+      !(await home.locator("[data-vr-total]").textContent()).includes("1 245")) {
+    console.error("Custom 3+ quantity total is incorrect.");
+    failures++;
+  }
+  const mailto = await home.locator("[data-vr-mailto]").getAttribute("href");
+  if (!mailto?.startsWith("mailto:vetero.uf@gmail.com") || !decodeURIComponent(mailto).includes("Antal: 5")) {
+    console.error("Generated email link does not include the recipient and selected quantity.");
+    failures++;
+  }
+  try {
+    await homeContext.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await home.locator("[data-vr-copy]").click();
+    const copied = await home.evaluate(() => navigator.clipboard.readText());
+    if (!copied.includes("vetero.uf@gmail.com") || !copied.includes("Antal: 5")) {
+      console.error("Copy button did not copy the full inquiry.");
+      failures++;
+    }
+  } catch (error) {
+    console.error("Copy inquiry browser test failed: " + error.message);
     failures++;
   }
   await homeContext.close();
