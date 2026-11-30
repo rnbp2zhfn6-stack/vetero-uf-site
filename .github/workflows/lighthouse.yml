@@ -1,6 +1,8 @@
-name: Website performance checks
+name: Website quality checks
 
 on:
+  push:
+  pull_request:
   workflow_dispatch:
   schedule:
     - cron: "15 5 * * 1"
@@ -9,39 +11,67 @@ permissions:
   contents: read
 
 concurrency:
-  group: website-lighthouse
+  group: website-quality-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  lighthouse:
-    name: Lighthouse mobile and desktop
+  links:
+    name: Check links in HTML and Markdown
     runs-on: ubuntu-latest
-    timeout-minutes: 30
     steps:
       - name: Check out site
         uses: actions/checkout@v6
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --verbose --no-progress --include-fragments --exclude-mail .
+          fail: true
+          failIfEmpty: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+  browser-and-performance:
+    name: Playwright, axe and Lighthouse
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v6
       - name: Set up Node.js
         uses: actions/setup-node@v6
         with:
           node-version: 22
-
-      - name: Install Lighthouse CI
-        run: npm install --global @lhci/cli@0.16.x
-
-      - name: Audit mobile pages
-        run: lhci autorun --config=.lighthouserc.json
-
-      - name: Audit desktop pages
-        run: lhci autorun --config=.lighthouserc.desktop.json
-
-      - name: Save Lighthouse reports
+      - name: Install browser test tools
+        run: |
+          npm init -y
+          npm install --no-save playwright @axe-core/playwright @lhci/cli@0.16.x
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Start local preview server
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/vetero-http.log 2>&1 &
+          echo $! > /tmp/vetero-http.pid
+      - name: Wait for local preview
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/vetero-http.log
+          exit 1
+      - name: Capture responsive screenshots and run axe
+        run: node tests/site-a11y.mjs
+      - name: Lighthouse mobile
+        run: npx lhci autorun --config=.lighthouserc.json
+      - name: Lighthouse desktop
+        run: npx lhci autorun --config=.lighthouserc.desktop.json
+      - name: Save browser and Lighthouse reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: lighthouse-reports-${{ github.run_number }}
+          name: website-quality-${{ github.run_number }}
           path: |
-            lhci-reports/mobile/
-            lhci-reports/desktop/
+            test-results/
+            lhci-reports/
           if-no-files-found: warn
           retention-days: 14
