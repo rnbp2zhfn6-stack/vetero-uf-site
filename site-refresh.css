@@ -1656,3 +1656,29 @@ body { background: var(--paper); color: var(--ink); }
 @media(max-width:760px) {
   .product-christmas-inner { grid-template-columns: minmax(0,1fr); gap: 22px; }
 }
+
+
+/* WCAG AA text contrast corrections. Keep the warm palette; darken small text only. */
+.eyebrow,
+.hero h1 em,
+.section-heading h2 em,
+.hero-copy > p:not(.eyebrow),
+.hero-price,
+.grain-demo .grain-disclaimer,
+.section-heading > p,
+.material-point > span,
+.product-spec,
+.buy-description,
+.order-request-heading > p,
+.form-field label span,
+.form-privacy-note,
+.buy-help,
+.product-christmas-details dd,
+.safety-note > p,
+.safety-note li,
+.product-benefit p {
+  color: #4F5B4D;
+}
+.footer-bottom > span {
+  color: #A7B3A9;
+}
