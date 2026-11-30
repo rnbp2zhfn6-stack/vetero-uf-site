@@ -9,14 +9,20 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   fetch-assets:
-    name: Download existing Wix-hosted image files
+    name: Download, optimize and add local image assets
     runs-on: ubuntu-latest
     steps:
-      - name: Download publicly referenced site images
+      - name: Check out review branch
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: review/public-site-review-2026-11-30
+          fetch-depth: 0
+
+      - name: Download original Wix image files
         shell: bash
         run: |
           set -euo pipefail
@@ -33,12 +39,60 @@ jobs:
           curl --fail --location --retry 3 --retry-all-errors --connect-timeout 20 --max-time 120 \
             'https://static.wixstatic.com/media/f8d78f_a87e5917834d45ba95a5126012712a28~mv2.png' \
             --output original-assets/vetero-logo-source.png
-          file original-assets/*
-          sha256sum original-assets/*
-      - name: Upload source images as private review artifact
+
+      - name: Create optimized local web images
+        run: |
+          python -m pip install --no-input Pillow==11.3.0
+          mkdir -p assets
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+
+          source = Path("original-assets")
+          output = Path("assets")
+          jobs = [
+              ("vetero-product-main.jpg", "vetero-product-main.webp", 84),
+              ("vetero-julmarknad.jpg", "vetero-julmarknad.webp", 82),
+              ("vetero-team.jpg", "vetero-team.webp", 82),
+          ]
+          for original, optimized, quality in jobs:
+              image = Image.open(source / original).convert("RGB")
+              image.save(output / optimized, "WEBP", quality=quality, method=6)
+              print(f"{optimized}: {image.width}x{image.height}, {(output / optimized).stat().st_size} bytes")
+
+          logo = Image.open(source / "vetero-logo-source.png").convert("RGBA")
+          logo.save(output / "vetero-logo.png", "PNG", optimize=True)
+          print(f"vetero-logo.png: {logo.width}x{logo.height}, {(output / 'vetero-logo.png').stat().st_size} bytes")
+          PY
+
+      - name: Verify image files
+        run: |
+          file assets/*
+          sha256sum assets/*
+
+      - name: Commit only optimized assets to review branch
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/
+          if git diff --cached --quiet; then
+            echo "No asset changes to commit."
+            exit 0
+          fi
+          git commit -m "Add optimized local image assets for review"
+          git push origin HEAD:review/public-site-review-2026-11-30
+
+      - name: Upload original and optimized images for inspection
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: vetero-original-image-sources
-          path: original-assets/
-          if-no-files-found: error
+          name: vetero-image-source-and-optimized
+          path: |
+            original-assets/
+            assets/
+          if-no-files-found: warn
           retention-days: 7
