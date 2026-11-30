@@ -1547,11 +1547,11 @@ body { background: var(--paper); color: var(--ink); }
 .vr-stitch { fill:none; stroke:#74836A; stroke-width:3; stroke-dasharray:3 5; stroke-linecap:round; opacity:.9; }
 .vr-tie { fill:none; stroke:#829276; stroke-width:10; stroke-linecap:round; stroke-linejoin:round; }
 .vr-tie-knot { fill:none; stroke:#65745C; stroke-width:6; stroke-linecap:round; }
-.vr-lab-section[data-fit="neck"] .vr-sim-card-vetero .vr-sim-svg { transform:rotate(-4deg) scale(.96); }
-.vr-lab-section[data-fit="move"] .vr-sim-card-vetero .vr-sim-svg { transform:rotate(2deg) scale(.97); }
+.vr-lab-section[data-fit="neck"] .vr-sim-card-vetero .vr-sim-svg { transform:rotate(calc(var(--vr-tilt,0deg) - 4deg)) scale(.96); }
+.vr-lab-section[data-fit="move"] .vr-sim-card-vetero .vr-sim-svg { transform:rotate(calc(var(--vr-tilt,0deg) + 2deg)) scale(.97); }
 .vr-lab-section.is-shaking .vr-sim-card-vetero .vr-sim-svg { animation:vr-shake .5s ease-in-out; }
-.vr-lab-section[data-fit="neck"] .vr-sim-card:not(.vr-sim-card-vetero) .vr-sim-svg { transform:rotate(-4deg) scale(.96); }
-.vr-lab-section[data-fit="move"] .vr-sim-card:not(.vr-sim-card-vetero) .vr-sim-svg { transform:rotate(2deg) scale(.97); }
+.vr-lab-section[data-fit="neck"] .vr-sim-card:not(.vr-sim-card-vetero) .vr-sim-svg { transform:rotate(calc(var(--vr-tilt,0deg) - 4deg)) scale(.96); }
+.vr-lab-section[data-fit="move"] .vr-sim-card:not(.vr-sim-card-vetero) .vr-sim-svg { transform:rotate(calc(var(--vr-tilt,0deg) + 2deg)) scale(.97); }
 @keyframes vr-shake { 0%,100%{translate:0 0} 20%{translate:-4px 1px} 45%{translate:4px -1px} 70%{translate:-2px 1px} }
 .vr-sim-caption { margin:10px 0 0; color:var(--vr-ink); font-size:11px; }
 .vr-sim-meter { margin:4px 0 0; color:var(--vr-muted); font-size:10px; line-height:1.5; }
