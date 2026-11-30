@@ -4,16 +4,15 @@
 **Aktiv version:** `main`.
 
 ## Startsidan
-- Huvudbild, kort produkttext och köpförfrågan visas direkt.
-- En 3D-visare låter besökaren vrida kudden och se innerkudden.
-- Modellen är en förenklad digital återgivning, inte en fysisk skanning.
-- Besökaren kan dra i knytbanden och använda insynsläget.
-- Visaren startar först när den närmar sig skärmen.
+- Huvudbild, kort produkttext, pris och köpförfrågan visas direkt.
+- Jämförelsen visar principen bakom en kudde utan fack och VeteRos sydda fack.
+- Reglaget lutar båda illustrationerna samtidigt och fungerar med tangentbord.
+- Illustrationerna är principbilder, inte en fysisk simulering.
+- Ingen 3D-visare eller roterbar kudde laddas.
 
 ## Produktsidan
 - Den riktiga produktbilden kan öppnas i större storlek.
 - Ett foto från julmarknaden i Ulricehamn visas som en kompletterande bild.
-- Produktsidan använder ingen 3D-visare.
 - Köpförfrågan öppnar ett mejlutkast i besökarens e-postprogram. Webbplatsen skickar inget automatiskt.
 - Mobilens snabba beställningslänk leder till köpförfrågan.
 
@@ -23,15 +22,15 @@
 - Reducerad rörelse respekteras.
 
 ## Medvetet inte implementerat
-- Ingen skannad 1:1-modell. Geometrin är en digital rekonstruktion.
-- Ingen full tygfysik eller verifierad simulering av vetekornens fysik.
-- Ingen AR.
-- Ingen pinned scrollscen, sensorstyrning eller scrolllås.
+- Ingen 3D-modell, AR eller fysiksimulering.
+- Ingen automatisk beställnings- eller betalningshantering.
+- Ingen extern spårning eller analys utan godkännande.
 
 ## Kvalitetskontroll
 Lighthouse CI är konfigurerat för startsidan och produktsidan i mobil- och desktopläge. Rapporterna sparas som GitHub Actions-artifacts. Någon poäng eller prestandanivå anges inte förrän en riktig körning har granskats.
 
 ## Tillgänglighet
 - Grundinformation och bilder är synliga även utan JavaScript.
+- Jämförelsens reglage har etikett, hjälpinformation och tangentbordsstöd.
 - Produktbildens större visning har knappstyrning och tangentbordsstängning.
 - Reducerad rörelse respekteras.
