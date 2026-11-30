@@ -1,36 +1,42 @@
 # VeteRo – webbplatsens interaktioner
 
 **Uppdaterad:** 30 november 2026  
-**Aktiv version:** `main`.
+**Granskad version:** `review/public-site-review-2026-11-30`  
+**Publicering:** ändringarna ligger i en separat granskningsgren och är ännu inte mergade till `main`.
 
 ## Startsidan
 - Huvudbild, kort produkttext, pris och köpförfrågan visas direkt.
 - Jämförelsen visar principen bakom en kudde utan fack och VeteRos sydda fack.
 - Reglaget lutar båda illustrationerna samtidigt och fungerar med tangentbord.
 - Illustrationerna är principbilder, inte en fysisk simulering.
-- Ingen 3D-visare eller roterbar kudde laddas.
+- Ingen 3D-visare, klickbar hotspot-modul eller roterbar kudde laddas.
+- Produkt- och teamfotografierna hämtas från lokala WebP-filer i `assets/`.
 
 ## Produktsidan
-- Den riktiga produktbilden kan öppnas i större storlek.
-- Ett foto från julmarknaden i Ulricehamn visas som en kompletterande bild.
+- Den lokala produktbilden kan öppnas i större storlek.
+- Ett lokalt foto från julmarknaden i Ulricehamn visas som en kompletterande bild.
 - Köpförfrågan öppnar ett mejlutkast i besökarens e-postprogram. Webbplatsen skickar inget automatiskt.
 - Mobilens snabba beställningslänk leder till köpförfrågan.
+- Julsektionen hänvisar till mejl för aktuell tillgänglighet och leverans. Datum och upphämtningsvillkor visas inte innan gruppen har bestämt dem.
 
 ## Gemensamt
-- Mobilmenyn kan öppnas och stängas med knappen, Escape eller genom att trycka utanför menyn.
+- Mobilmenyn kan öppnas och stängas med knappen och Escape.
 - Läsprogress och diskret headerförminskning används när effekterna är aktiverade.
 - Reducerad rörelse respekteras.
+- Huvudsidorna laddar inte bilder eller typsnitt från Wix eller Google.
 
 ## Medvetet inte implementerat
 - Ingen 3D-modell, AR eller fysiksimulering.
 - Ingen automatisk beställnings- eller betalningshantering.
 - Ingen extern spårning eller analys utan godkännande.
+- Ingen automatisk publicering, annonsering, e-postutskick eller direktmeddelanden.
 
 ## Kvalitetskontroll
-Lighthouse CI är konfigurerat för startsidan och produktsidan i mobil- och desktopläge. Rapporterna sparas som GitHub Actions-artifacts. Någon poäng eller prestandanivå anges inte förrän en riktig körning har granskats.
+GitHub Actions kör länk-, Schema.org-, asset-, Playwright/axe- och Lighthouse-kontroller. Den kontrollerar även domänens HTTP/HTTPS-omdirigering och response headers. Rapporter sparas som GitHub Actions-artifacts.
 
 ## Tillgänglighet
 - Grundinformation och bilder är synliga även utan JavaScript.
 - Jämförelsens reglage har etikett, hjälpinformation och tangentbordsstöd.
 - Produktbildens större visning har knappstyrning och tangentbordsstängning.
 - Reducerad rörelse respekteras.
+- Automatiska axe- och tangentbordstester körs i CI. Manuell skärmläsartestning på riktiga enheter återstår.
