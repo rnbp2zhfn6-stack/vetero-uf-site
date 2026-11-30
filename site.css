@@ -363,7 +363,7 @@
 
 /* VeteRo logotype lettering, based on the script wordmark on the UF profile */
 .brand>span{
-  font-family:"Allura",cursive;
+  font-family:Georgia,"Times New Roman",serif;
   font-size:29px;
   font-weight:400;
   line-height:.9;
@@ -378,7 +378,7 @@
   letter-spacing:.13em;
 }
 .hero h1.hero-logo-title{
-  font-family:"Allura",cursive;
+  font-family:Georgia,"Times New Roman",serif;
   font-size:clamp(82px,9.3vw,116px);
   font-weight:400;
   line-height:.82;
@@ -386,7 +386,7 @@
 }
 .hero h1.hero-logo-title span{
   display:block;
-  font-family:"Allura",cursive;
+  font-family:Georgia,"Times New Roman",serif;
   font-weight:400;
   letter-spacing:0;
 }
