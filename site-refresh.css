@@ -1768,3 +1768,25 @@ body { background: var(--paper); color: var(--ink); }
   .vr-sim-controls { width: 100%; }
   .vr-angle-control input { min-height: 34px; }
 }
+
+
+/* Comparison stage: keep the pillow large and readable on every screen. */
+.vr-sim-stage {
+  aspect-ratio: 8 / 5;
+  background: #F7F4EC;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  contain: layout paint;
+}
+.vr-sim-svg {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 8 / 5;
+  display: block;
+  overflow: hidden;
+}
+@media (max-width: 760px) {
+  .vr-sim-stage { aspect-ratio: 8 / 5; }
+  .vr-sim-svg { width: 100%; height: 100%; }
+}
