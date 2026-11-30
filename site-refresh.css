@@ -1646,6 +1646,17 @@ body { background: var(--paper); color: var(--ink); }
   cursor: pointer;
 }
 .vr-quiet-button:hover { border-color: #87947B; background: #EDF0E8; }
+
+.vr-quiet-button[data-vr-shake] {
+  border-color: #354638;
+  background: #354638;
+  color: #fff;
+}
+.vr-quiet-button[data-vr-shake]:hover {
+  border-color: #26372a;
+  background: #26372a;
+  color: #fff;
+}
 .vr-live-status {
   grid-column: 1 / -1;
   min-height: 18px;
