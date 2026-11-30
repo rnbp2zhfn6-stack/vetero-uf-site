@@ -109,17 +109,51 @@ if (!/data-order-request/.test(productHtml) ||
 const simulatorScript = fs.readFileSync("js/vetero-compare.js", "utf8");
 const homepage = fs.readFileSync("index.html", "utf8");
 for (const required of [
-  "data-vr-simulator", "data-vr-angle", "data-vr-shake", "data-vr-reset",
-  "data-vr-temp", "data-vr-fit", "data-vr-layer", "data-vr-scenario",
-  "data-vr-compare-choice", "data-vr-quantity", "data-vr-mailto", "data-vr-copy"
+  'data-vr-lab',
+  'data-vr-svg="plain"',
+  'data-vr-svg="divided"',
+  'data-vr-angle',
+  'data-vr-shake',
+  'data-vr-reset',
+  'clip-path="url(#vr-plain-clip)"',
+  'clip-path="url(#vr-vetero-clip)"'
 ]) {
   if (!homepage.includes(required)) fail("Interactive comparison is missing " + required);
 }
 for (const required of [
-  "createGrains", "data-vr-grains", "mailto:", "navigator.clipboard",
-  "data-vr-quantity-extra", "aria-pressed"
+  "createGrains",
+  "movePlain",
+  "moveDivided",
+  "rotateSvg",
+  'svg.setAttribute("viewBox"',
+  'querySelector("[data-vr-lab]")'
 ]) {
   if (!simulatorScript.includes(required)) fail("Interactive comparison script is missing " + required);
+}
+
+for (const type of ["plain", "divided"]) {
+  const match = homepage.match(new RegExp('<svg\\\\b(?=[^>]*data-vr-svg="' + type + '")[\\\\s\\\\S]*?<\\\\/svg>', "i"));
+  if (!match) {
+    fail("Missing " + type + " comparison cushion illustration.");
+    continue;
+  }
+  const ties = (match[0].match(/class="vr-tie"/g) || []).length;
+  const knots = (match[0].match(/class="vr-tie-knot"/g) || []).length;
+  if (ties !== 2 || knots !== 2) {
+    fail(type + " comparison cushion must show matching ties at both short ends.");
+  }
+}
+
+for (const retired of [
+  "data-vr-temp",
+  "data-vr-fit",
+  "data-vr-layer",
+  "data-vr-scenario",
+  "data-vr-compare-choice",
+  "data-vr-quantity",
+  "data-vr-copy"
+]) {
+  if (homepage.includes(retired)) fail("Unneeded old comparison feature remains: " + retired);
 }
 if (!homepage.includes('src="./js/vetero-compare.js')) {
   fail("Interactive comparison script is not loaded by the homepage.");
