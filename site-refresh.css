@@ -1501,7 +1501,7 @@ body { background: var(--paper); color: var(--ink); }
   --vr-paper: #FAF7F2;
   --vr-linen: #F2ECE1;
   --vr-ink: #1E1C19;
-  --vr-muted: #71695D;
+  --vr-muted: #62594F;
   --vr-amber: #C89B54;
   --vr-line: #DED4C4;
   --vr-sage: #65745C;
@@ -1590,7 +1590,7 @@ body { background: var(--paper); color: var(--ink); }
 .vr-lab-section[data-active-layer="inner"] .vr-layer-inner { transform:translateY(-8px) scale(1.03); box-shadow:0 15px 26px rgba(69,91,60,.13); }
 .vr-lab-section[data-active-layer="wheat"] .vr-layer-wheat { transform:translateY(-8px) scale(1.02); box-shadow:0 15px 26px rgba(145,102,43,.13); }
 .vr-layer-info { padding:20px 0; }
-.vr-layer-eyebrow { margin:0 0 8px; color:#8A7659; font-size:9px; font-weight:750; letter-spacing:.13em; text-transform:uppercase; }
+.vr-layer-eyebrow { margin:0 0 8px; color:#705A3D; font-size:9px; font-weight:750; letter-spacing:.13em; text-transform:uppercase; }
 .vr-layer-info h4,.vr-scenario-result h4 { margin:0 0 8px; font:500 clamp(23px,2.6vw,30px)/1.2 Georgia,"Times New Roman",serif; }
 .vr-layer-info>p:last-child,.vr-scenario-result>p:not(.vr-layer-eyebrow) { margin:0; color:var(--vr-muted); font-size:13px; line-height:1.75; }
 .vr-schematic-note { margin-top:9px; text-align:right; }
@@ -1598,7 +1598,7 @@ body { background: var(--paper); color: var(--ink); }
 .vr-scenario { display:flex; flex-direction:column; align-items:flex-start; min-height:132px; padding:15px; border:1px solid var(--vr-line); background:#fffdf9; color:var(--vr-ink); text-align:left; cursor:pointer; transition:border-color .2s ease,background .2s ease,transform .2s ease; }
 .vr-scenario:hover { transform:translateY(-2px); }
 .vr-scenario.is-active { border-color:#8D9A81; background:#EEF0E8; box-shadow:inset 0 0 0 1px #AAB69E; }
-.vr-scenario>span { margin-bottom:14px; color:#9C7D52; font-size:9px; font-weight:750; letter-spacing:.12em; }
+.vr-scenario>span { margin-bottom:14px; color:#73562E; font-size:9px; font-weight:750; letter-spacing:.12em; }
 .vr-scenario strong { font-size:12px; line-height:1.45; }
 .vr-scenario small { margin-top:8px; color:var(--vr-muted); font-size:9px; line-height:1.45; }
 .vr-scenario-result { margin-top:12px; padding:20px 22px; background:#F1EBDD; }
