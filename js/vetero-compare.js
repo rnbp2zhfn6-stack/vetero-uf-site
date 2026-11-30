@@ -177,10 +177,10 @@
       if (angle === 0) {
         status.textContent = "Redo? Dra reglaget eller kör kornkaos.";
       } else {
-        const lowerEnd = angle > 0 ? "höger" : "vänster";
+        const lowerEnd = angle > 0 ? "högra" : "vänstra";
         status.textContent = Math.abs(angle) >= 30
-          ? "Kornkaos! Den " + lowerEnd + "a änden är lägst. Utan fack samlas vetet där, medan VeteRos håller fyllningen uppdelad."
-          : "Den " + lowerEnd + "a änden är lägst. Se hur vetet rör sig i de två kuddarna.";
+          ? "Kornkaos! Den " + lowerEnd + " änden är lägst. Utan fack samlas vetet där, medan VeteRo håller fyllningen uppdelad."
+          : "Den " + lowerEnd + " änden är lägst. Se hur vetet rör sig i de två kuddarna.";
       }
     }
   }
