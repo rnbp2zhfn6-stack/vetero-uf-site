@@ -108,4 +108,5 @@ Webbplatsen är en publik statisk GitHub Pages-sida utan inloggningskrav. Det g�
 - Google Fonts är borttaget; sidornas typsnitt är systemtypsnitt.
 - Lighthouse, Playwright, axe, Schema.org-validatorn och länkkontrollen har passerat på granskningsgrenen i körning `46476515607`.
 - Sociala länkar till Instagram och TikTok finns kvar som vanliga länkar. Lychee undantar Instagram eftersom tjänsten gav 429 på automatiska kontrollförfrågningar; det är inte en indikation på att användarlänken är trasig.
+- Julsektionen visar inte tomma platshållare för sista beställningsdag eller hämtning. De besluten ligger i TODO och besökaren hänvisas till mejl för aktuell information.
 - Inget av detta har ännu slagits samman till `main` eller publicerats.
