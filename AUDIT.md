@@ -16,22 +16,22 @@ Den statiska lösningen med HTML, CSS och lätt JavaScript är fortfarande rätt
 | SEO | Unika titlar, beskrivningar, canonical, sitemap, robots och strukturerad data finns. Produktbenämningar och bildmetadata har nu städats. |
 | Tillgänglighet | Hoppa-länk, knappstyrda markörer, tangentbordsstöd och reducerad rörelse finns. Riktiga skärmläsartester återstår. |
 | Prestanda | Bilder levereras från extern bildtjänst. Nya egna produktbilder bör optimeras innan de läggs till. Lighthouse-baslinje ska köras. |
-| Underhåll | Webbplatsen är fortsatt statisk. En avgränsad Three.js-visare laddas från CDN först när den närmar sig skärmen. |
+| Underhåll | Webbplatsen är fortsatt statisk. Den tidigare Three.js-visaren är borttagen från kodbasen. |
 
 ## Upptäckt i GitHub
 
 - `main` är den aktiva publiceringsgrenen.
 - `feature/del2-safe-enhancements` är en äldre, avvikande experimentgren. Den ligger både före och efter `main` i historiken och ska inte slås ihop rakt av.
 - `js/vetero-layer-explorer.js` var inte längre inläst av någon aktiv sida och har tagits bort från `main`.
-- Startsidan behöver inte migreras till React eller Next.js. Three.js används endast i den avgränsade produktvisaren, och hämtas först när den kommer nära skärmen.
+- Startsidan behöver inte migreras till React eller Next.js. Ingen Three.js-visare används längre.
 
-## Interaktiv produktupplevelse på startsidan
+## Produktvisning och jämförelse
 
-- Lagt till en proceduralt modellerad 3D-kudde med proportionerna 15 × 60 cm, två kanaler på bredden och ungefär åtta fack längs längden.
-- Lagt till rotation, zoom, panorering, tangentbordskontroller, dragbara knytband och ett insynsläge.
-- Automatisk rotation pausas vid användarinteraktion och stängs av vid reducerad rörelse.
-- Modellen är en programskapad rekonstruktion, inte en fysisk skanning. Full tygsimulering och AR är inte implementerade.
-- Three.js 0.187.0 laddas först när visaren på startsidan närmar sig viewporten. Produktsidan använder riktiga produktfoton och laddar ingen 3D-modell.
+- Den roterbara kudden och den tidigare Three.js-visaren är borttagna.
+- Jämförelsen mellan utan fack och VeteRo med fack finns kvar som två illustrationer sida vid sida.
+- Reglaget lutar båda principbilderna samtidigt och kan styras med tangentbord.
+- Jämförelsen beskriver konstruktionen och gör inga mätpåståenden.
+- Produktsidan använder riktiga produktfoton och laddar ingen 3D-modell.
 
 ## Tekniska förbättringar till och med 30 november
 
@@ -61,9 +61,9 @@ Den statiska lösningen med HTML, CSS och lätt JavaScript är fortfarande rätt
 - [x] JavaScript-filer för aktuella interaktioner kontrollerade.
 - [x] Lighthouse CI-flöde konfigurerat för mobil och desktop.
 - [ ] Första Lighthouse-körningen och resultatgranskning.
-- [ ] FPS- och WebGL-test på fysiska mobiltelefoner.
-- [ ] Kontrollera att drag i knytbanden och insynsläget i startsidans 3D-visare känns naturliga på touchskärm.
-- [ ] Testa WebGL-fallback och CDN-blockering i en riktig webbläsare.
+- [x] 3D-visaren borttagen; FPS- och WebGL-test behövs inte längre.
+
+
 - [ ] Riktiga tester på 360, 390, 768 och 1280 px.
 - [ ] Skärmläsar- och tangentbordstest på riktiga enheter.
 - [ ] Bekräfta alla uppgifter i `TODO-FYLL-I.md`.
