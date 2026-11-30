@@ -1685,3 +1685,6 @@ body { background: var(--paper); color: var(--ink); }
   .vr-sim-svg,.vr-kernel,.vr-temp-switch button,.vr-fit-options button,.vr-scenario,.vr-layer-cover,.vr-layer-inner,.vr-layer-wheat,.vr-layer-illustration button { transition:none !important; }
   .vr-lab-section.is-shaking .vr-sim-card-vetero .vr-sim-svg { animation:none !important; }
 }
+
+.vr-neck-loop { display:none; fill:none; stroke:#78866D; stroke-width:7; stroke-linecap:round; stroke-dasharray:11 7; opacity:.9; }
+.vr-lab-section[data-fit="neck"] .vr-neck-loop { display:block; }
