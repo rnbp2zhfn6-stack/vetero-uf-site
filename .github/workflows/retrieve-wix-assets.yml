@@ -1,0 +1,44 @@
+name: Retrieve original site images for review
+
+on:
+  push:
+    branches:
+      - review/public-site-review-2026-11-30
+    paths:
+      - .github/workflows/retrieve-wix-assets.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fetch-assets:
+    name: Download existing Wix-hosted image files
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download publicly referenced site images
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p original-assets
+          curl --fail --location --retry 3 --retry-all-errors --connect-timeout 20 --max-time 120 \
+            'https://static.wixstatic.com/media/f8d78f_767a1e3387184f65a38828afa776ba60~mv2.jpg' \
+            --output original-assets/vetero-product-main.jpg
+          curl --fail --location --retry 3 --retry-all-errors --connect-timeout 20 --max-time 120 \
+            'https://static.wixstatic.com/media/f8d78f_bb26fcbd46ca4b969fac8f398685d534~mv2.jpg' \
+            --output original-assets/vetero-julmarknad.jpg
+          curl --fail --location --retry 3 --retry-all-errors --connect-timeout 20 --max-time 120 \
+            'https://static.wixstatic.com/media/f8d78f_ecb67691139c4a239d232d528e26440e~mv2.jpg' \
+            --output original-assets/vetero-team.jpg
+          curl --fail --location --retry 3 --retry-all-errors --connect-timeout 20 --max-time 120 \
+            'https://static.wixstatic.com/media/f8d78f_a87e5917834d45ba95a5126012712a28~mv2.png' \
+            --output original-assets/vetero-logo-source.png
+          file original-assets/*
+          sha256sum original-assets/*
+      - name: Upload source images as private review artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vetero-original-image-sources
+          path: original-assets/
+          if-no-files-found: error
+          retention-days: 7
