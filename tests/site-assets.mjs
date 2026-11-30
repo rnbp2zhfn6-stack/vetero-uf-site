@@ -1,0 +1,85 @@
+import fs from "node:fs";
+import path from "node:path";
+
+const pages = ["index.html", "product.html", "villkor.html", "integritet.html"];
+const sourceFiles = [
+  ...pages,
+  "site.css",
+  "site-refresh.css",
+  "sitemap.xml"
+];
+
+function fail(message) {
+  console.error("ASSET CHECK FAILED: " + message);
+  process.exitCode = 1;
+}
+
+for (const file of sourceFiles) {
+  if (!fs.existsSync(file)) {
+    fail("Missing file " + file);
+    continue;
+  }
+  const content = fs.readFileSync(file, "utf8");
+  if (/static\.wixstatic\.com|fonts\.googleapis\.com|fonts\.gstatic\.com/i.test(content)) {
+    fail("External Wix or Google asset reference found in " + file);
+  }
+  if (/@import\s+url\(["']?https?:/i.test(content)) {
+    fail("External CSS import found in " + file);
+  }
+}
+
+for (const page of pages) {
+  if (!fs.existsSync(page)) continue;
+  const html = fs.readFileSync(page, "utf8");
+  const images = [...html.matchAll(/<img\b[^>]*>/gi)].map(match => match[0]);
+
+  for (const [index, tag] of images.entries()) {
+    if (!/\balt\s*=\s*["'][^"']*["']/i.test(tag)) {
+      fail(page + " img #" + (index + 1) + " is missing alt text.");
+    }
+    if (!/\bwidth\s*=\s*["']\d+["']/i.test(tag) ||
+        !/\bheight\s*=\s*["']\d+["']/i.test(tag)) {
+      fail(page + " img #" + (index + 1) + " is missing width/height.");
+    }
+    const src = tag.match(/\bsrc\s*=\s*["']([^"']+)["']/i)?.[1];
+    if (src && !/^(?:https?:|data:|\/\/)/i.test(src)) {
+      const resolved = path.resolve(path.dirname(page), src);
+      if (!fs.existsSync(resolved)) fail(page + " references missing image " + src);
+    } else if (src && /^https?:/i.test(src)) {
+      fail(page + " still loads an external image: " + src);
+    }
+  }
+}
+
+const socialPath = "assets/vetero-social-1200x630.png";
+if (!fs.existsSync(socialPath)) {
+  fail("Missing " + socialPath);
+} else {
+  const data = fs.readFileSync(socialPath);
+  const isPng = data.length > 24 &&
+    data.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10]));
+  if (!isPng) {
+    fail("Social preview is not a PNG.");
+  } else {
+    const width = data.readUInt32BE(16);
+    const height = data.readUInt32BE(20);
+    if (width !== 1200 || height !== 630) {
+      fail("Social preview must be 1200x630, found " + width + "x" + height + ".");
+    }
+  }
+}
+
+for (const file of [
+  "assets/vetero-product-main.webp",
+  "assets/vetero-julmarknad.webp",
+  "assets/vetero-team.webp",
+  "assets/vetero-logo.png"
+]) {
+  if (!fs.existsSync(file)) fail("Missing local asset " + file);
+}
+
+const sitemap = fs.readFileSync("sitemap.xml", "utf8");
+if (/static\.wixstatic\.com/i.test(sitemap)) fail("Sitemap still contains Wix images.");
+
+if (process.exitCode) process.exit(1);
+console.log("Local assets, image dimensions, alt text, and 1200x630 social preview passed.");
