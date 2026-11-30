@@ -1687,3 +1687,22 @@ body { background: var(--paper); color: var(--ink); }
 .hero h1.hero-logo-title em {
   color: #4F5B4D !important;
 }
+
+
+/* Christmas section: no unconfirmed date or collection terms shown to visitors. */
+.product-christmas-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  border-top: 0;
+}
+.product-christmas-details .product-christmas-note {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  max-width: 390px;
+  color: #4F5B4D;
+  font-size: 13px;
+  line-height: 1.65;
+}
