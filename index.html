@@ -115,12 +115,13 @@
         </article>
       </div>
       <div class="grain-controls">
-        <label class="grain-slider-label" for="grain-tilt">Luta kuddarna <output data-grain-angle for="grain-tilt">0°</output></label>
-        <input id="grain-tilt" type="range" min="-100" max="100" step="1" value="0" data-grain-tilt aria-label="Luta båda kuddarna samtidigt">
+        <label class="grain-slider-label" for="grain-tilt">Ändra lutning <output data-grain-angle for="grain-tilt">0°</output></label>
+        <input id="grain-tilt" type="range" min="-100" max="100" step="1" value="0" data-grain-tilt aria-label="Ändra lutning på båda principbilderna" aria-describedby="grain-help">
         <button class="pillow-control-button pillow-control-secondary" type="button" data-grain-reset>Återställ</button>
-        <p data-grain-status aria-live="polite">Dra reglaget för att luta båda kuddarna.</p>
+        <p id="grain-help" data-grain-status aria-live="polite">Dra reglaget eller använd piltangenterna.</p>
       </div>
       <p class="grain-disclaimer">Förenklad principbild, inte en exakt simulering.</p>
+      <p class="grain-cta"><a class="button" href="./product.html#order-request">Se kudden · 249 kr</a></p>
     </div>
   </div>
 </section>
