@@ -67,6 +67,10 @@ try {
           console.error(`axe found serious/critical violations on ${pageInfo.path}:`);
           for (const issue of serious) {
             console.error(`- ${issue.id}: ${issue.help} (${issue.nodes.length} nodes)`);
+            for (const node of issue.nodes.slice(0, 30)) {
+              console.error(`  target: ${node.target.join(", ")}`);
+              if (node.failureSummary) console.error(`  reason: ${node.failureSummary.replace(/\\s+/g, " ").slice(0, 600)}`);
+            }
           }
           failures++;
         }
