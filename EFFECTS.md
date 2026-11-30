@@ -40,3 +40,15 @@ GitHub Actions kör länk-, Schema.org-, asset-, Playwright/axe- och Lighthouse-
 - Produktbildens större visning har knappstyrning och tangentbordsstängning.
 - Reducerad rörelse respekteras.
 - Automatiska axe- och tangentbordstester körs i CI. Manuell skärmläsartestning på riktiga enheter återstår.
+
+
+## Interaktiv jämförelse (30 november 2026)
+
+Startsidan innehåller nu en sammanhängande "Jämför & testa VeteRo"-sektion:
+- Förenklad SVG-principanimation med 256 korn per kudde, lutning −40° till +40°, skakning och återställning.
+- Symbolisk varm/kall-färgvisning som inte påstår sig mäta temperatur.
+- Väljare för plant läge, nacke/axlar och rörelse/sittande.
+- Tre klickbara konstruktionslager och fyra scenarier.
+- Responsiv jämförelsetabell med en alternativkategori i taget på mobil.
+- Köpförfrågegenerator med antal, prisindikation, scenarioanteckning, mailto och kopiera.
+- Alla köpförfrågningar kräver att besökaren själv skickar mejlet.

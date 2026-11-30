@@ -106,6 +106,25 @@ if (!/data-order-request/.test(productHtml) ||
   fail("Product order inquiry must retain required name and email fields.");
 }
 
+const simulatorScript = fs.readFileSync("js/vetero-compare.js", "utf8");
+const homepage = fs.readFileSync("index.html", "utf8");
+for (const required of [
+  "data-vr-simulator", "data-vr-angle", "data-vr-shake", "data-vr-reset",
+  "data-vr-temp", "data-vr-fit", "data-vr-layer", "data-vr-scenario",
+  "data-vr-compare-choice", "data-vr-quantity", "data-vr-mailto", "data-vr-copy"
+]) {
+  if (!homepage.includes(required)) fail("Interactive comparison is missing " + required);
+}
+for (const required of [
+  "createGrains", "data-vr-grains", "mailto:", "navigator.clipboard",
+  "data-vr-quantity-extra", "aria-pressed"
+]) {
+  if (!simulatorScript.includes(required)) fail("Interactive comparison script is missing " + required);
+}
+if (!homepage.includes('href="./js/vetero-compare.js')) {
+  fail("Interactive comparison script is not loaded by the homepage.");
+}
+
 const sitemap = fs.readFileSync("sitemap.xml", "utf8");
 if (/static\.wixstatic\.com/i.test(sitemap)) fail("Sitemap still contains Wix images.");
 const sitemapEntries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/gi)].map(match => match[1]);

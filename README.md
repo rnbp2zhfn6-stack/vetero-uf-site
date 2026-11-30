@@ -4,7 +4,7 @@ Officiell webbplats för VeteRo UF i Ulricehamn.
 
 ## Webbplatsens filer
 
-- `index.html` – startsida, produktinformation och jämförelse av konstruktionen.
+- `index.html` – startsida med den interaktiva sektionen Jämför & testa VeteRo.
 - `product.html` – produktinformation, lokalt bildgalleri, FAQ och köpförfrågan.
 - `villkor.html` – köp- och leveransvillkor.
 - `integritet.html` – information om personuppgifter.
@@ -14,7 +14,8 @@ Officiell webbplats för VeteRo UF i Ulricehamn.
 - `site.css` och `site-refresh.css` – grundstilar och visuellt designsystem.
 - `js/site-config.js` – gemensamma värden för pris, e-post och storlek.
 - `js/vetero-storefront.js` – mobilmeny, produktbildens lightbox och kopiera e-post.
-- `js/vetero-effects-config.js` och `js/vetero-effects.js` – lätta effekter, läsprogress och jämförelsereglage.
+- `js/vetero-effects-config.js` och `js/vetero-effects.js` – lätta effekter och läsprogress.
+- `js/vetero-compare.js` – interaktiv konstruktionstestare, scenarier, jämförelse och köpförfrågegenerator.
 
 ## Konstruktion och produktbilder
 

@@ -66,3 +66,15 @@ En GitHub Actions-runner representerar bara en nätverksmiljö. Den kan inte gar
 ## Publicerings- och godkännanderegel
 
 Inga mejl, DMs, inlägg, annonser eller utskick skapas eller publiceras automatiskt. Marknadsföringsmaterial är endast interna utkast och kräver uttryckligt mänskligt godkännande.
+
+
+## Uppdatering – interaktiv jämförelse och köpflöde
+
+- Startsidan har byggts ut med en responsiv sektion "Jämför & testa VeteRo".
+- Principanimationen visar två kuddar med 256 individuella SVG-korn vardera. Lutning styrs från −40° till +40°; skakning, återställning, varm/kall färgvisning och placeringsval finns.
+- Animationen är uttryckligen en förenklad principmodell. Den gör inga påståenden om verklig temperatur, värmehållning, laboratoriemätning eller medicinsk effekt.
+- Tre konstruktionslager kan väljas med klickbara, tangentbordstillgängliga knappar.
+- Fyra vardagsscenarier uppdaterar text och kan föras vidare till köpförfrågan.
+- Jämförelsetabellen har full tabellvy på desktop och väljbar tvåkolumnsjämförelse på mobil. Generiska kategorier markeras som varierande; inga konkurrentpriser eller obestyrkta egenskaper anges.
+- Köpförfrågegeneratorn räknar antal × 249 kr, hanterar 3+ antal, skapar mailto och kopierar adress, ämne och meddelande. Den skickar inget automatiskt.
+- CI har kompletterats med kontroll av de nya interaktiva delarna.
