@@ -32,9 +32,10 @@ let failures = 0;
 try {
   for (const pageInfo of pages) {
     for (const viewport of viewports) {
-      const page = await browser.newPage({
+      const context = await browser.newContext({
         viewport: { width: viewport.width, height: viewport.height }
       });
+      const page = await context.newPage();
       await page.goto(baseUrl + pageInfo.path, {
         waitUntil: "domcontentloaded",
         timeout: 45000
@@ -70,11 +71,12 @@ try {
           failures++;
         }
       }
-      await page.close();
+      await context.close();
     }
   }
 
-  const home = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const homeContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const home = await homeContext.newPage();
   await home.goto(baseUrl + "/", { waitUntil: "domcontentloaded" });
   const menu = home.locator("#menu-toggle");
   await menu.focus();
@@ -103,7 +105,7 @@ try {
     console.error("Comparison slider was not found on the homepage.");
     failures++;
   }
-  await home.close();
+  await homeContext.close();
 } finally {
   await browser.close();
 }
