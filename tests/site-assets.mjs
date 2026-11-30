@@ -92,6 +92,20 @@ for (const file of [
   if (!fs.existsSync(file)) fail("Missing local asset " + file);
 }
 
+const orderScript = fs.readFileSync("js/site-config.js", "utf8");
+const productHtml = fs.readFileSync("product.html", "utf8");
+if (!/window\.location\.href\s*=\s*"mailto:"\s*\+\s*config\.email/i.test(orderScript)) {
+  fail("Order inquiry must open the visitor's own email app through mailto.");
+}
+if (/\bfetch\s*\(|XMLHttpRequest|navigator\.sendBeacon/i.test(orderScript)) {
+  fail("Order inquiry must not send customer data automatically to an external service.");
+}
+if (!/data-order-request/.test(productHtml) ||
+    !/id="order-name"[^>]*required/.test(productHtml) ||
+    !/id="order-email"[^>]*required/.test(productHtml)) {
+  fail("Product order inquiry must retain required name and email fields.");
+}
+
 const sitemap = fs.readFileSync("sitemap.xml", "utf8");
 if (/static\.wixstatic\.com/i.test(sitemap)) fail("Sitemap still contains Wix images.");
 const sitemapEntries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/gi)].map(match => match[1]);
