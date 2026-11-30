@@ -67,3 +67,32 @@ Den statiska lösningen med HTML, CSS och lätt JavaScript är fortfarande rätt
 - [ ] Riktiga tester på 360, 390, 768 och 1280 px.
 - [ ] Skärmläsar- och tangentbordstest på riktiga enheter.
 - [ ] Bekräfta alla uppgifter i `TODO-FYLL-I.md`.
+
+
+## Uppdatering – 30 november 2026 (granskningsgren)
+
+Arbetet är förberett i `review/public-site-review-2026-11-30` och har inte slagits samman till `main`.
+
+- Gemensam huvudmeny med absolutlänkar till jämförelsen på alla fyra huvudsidor.
+- Google Fonts har tagits bort från sidornas laddning. Rubrikstilen använder nu systemets Georgia/serif-fallback.
+- Den lilla varumärkesikonen använder lokal `favicon.svg`.
+- Ofärdiga interna kommentarer och råd-till-oss-text har tagits bort från kundsidornas villkor och integritet.
+- Produktens tvättfråga är ersatt med en bekräftad fråga om att örngott och innerkudde är separata. Ofärdigt värde för värmehållning visas inte längre.
+- Kvarvarande produkt-, team- och marknadsfotografier laddas fortfarande från Wix. De har inte flyttats eftersom originalfilerna inte har varit tillgängliga som nedladdningsbara källfiler i den här arbetsmiljön.
+- Social delningsbild 1200 × 630 är ännu inte skapad. Den gamla stående bilden är kvar tills ett godkänt bildunderlag finns.
+- Intern innehållskalender och orderbekräftelsemall är utkast och är inte publicerade eller schemalagda.
+- Lighthouse-konfigurationen är ändrad för lokal granskning av alla fyra huvudsidorna. Playwright/axe- och länkkontroller läggs till i workflow.
+
+### Åtkomst och nätverksbegränsningar
+
+Webbplatsen är en publik statisk GitHub Pages-sida utan inloggningskrav. Det går inte att garantera att alla wifi-nätverk tillåter åtkomst: nätägare kan blockera en domän, värd eller webbplatskategori. DNS, Cloudflare eller en reservvärd kan inte ändras utan gruppens uttryckliga beslut. Att flytta bilder lokalt minskar beroendet av Wix, men garanterar inte åtkomst om själva domänen eller värden blockeras.
+
+### Teststatus
+
+- [x] Gemensam meny och lokalt favicon i granskningsgrenen.
+- [x] Google Fonts-requests borttagna.
+- [x] Kundsynliga interna TODO-kommentarer borttagna från villkor och integritet.
+- [x] Ouppmätt värmehållning och ofastställda tvättråd borttagna ur produktsidans FAQ.
+- [ ] GitHub Actions: första körning och rapportgranskning.
+- [ ] Manuell kontroll på riktiga wifi-nät, mobil och webbläsare.
+- [ ] Flytta Wix-bilder och skapa liggande delningsbild.
