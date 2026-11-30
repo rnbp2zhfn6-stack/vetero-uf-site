@@ -1604,3 +1604,55 @@ body { background: var(--paper); color: var(--ink); }
 /* Comparison CTA */
 .grain-cta{margin:18px 0 0;text-align:center}
 .grain-cta .button{display:inline-flex;justify-content:center;min-width:190px}
+
+
+/* Christmas gift section – draft content pending team decisions. */
+.product-christmas-section {
+  padding: clamp(36px, 5vw, 58px) 0;
+  background: #e9e4d9;
+  border-top: 1px solid rgba(53,70,56,.12);
+  border-bottom: 1px solid rgba(53,70,56,.12);
+}
+.product-christmas-inner {
+  display: grid;
+  grid-template-columns: minmax(0,1.1fr) minmax(260px,.9fr);
+  gap: clamp(28px,5vw,64px);
+  align-items: center;
+}
+.product-christmas-copy .eyebrow { margin-bottom: 10px; }
+.product-christmas-copy h2 {
+  margin: 0 0 12px;
+  color: #354638;
+  font: 500 clamp(30px,4vw,42px)/1.12 Georgia,"Times New Roman",serif;
+}
+.product-christmas-copy p:last-child {
+  max-width: 470px;
+  margin: 0;
+  color: #50584d;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.product-christmas-details {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  border-top: 1px solid rgba(53,70,56,.2);
+}
+.product-christmas-details div {
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(53,70,56,.2);
+}
+.product-christmas-details dt {
+  margin-bottom: 4px;
+  color: #354638;
+  font-size: 11px;
+  font-weight: 700;
+}
+.product-christmas-details dd {
+  margin: 0;
+  color: #687064;
+  font-size: 12px;
+}
+@media(max-width:760px) {
+  .product-christmas-inner { grid-template-columns: minmax(0,1fr); gap: 22px; }
+}
