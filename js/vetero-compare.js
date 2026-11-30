@@ -20,8 +20,8 @@
     });
     svg.appendChild(rotor);
     // A fixed viewBox prevents the SVG's aspect ratio changing while it tilts.
-    svg.setAttribute("viewBox","0 0 800 500");
-    rotor.setAttribute("transform","translate(0 145)");
+    svg.setAttribute("viewBox","0 0 800 340");
+    rotor.setAttribute("transform","translate(0 60)");
     rotors.push(rotor);
   }
 
@@ -49,7 +49,7 @@
   }
 
   function render(){
-    const progress=Math.abs(angle)/20, rightward=angle>=0;
+    const rawProgress=Math.abs(angle)/12, progress=1-Math.pow(1-clamp(rawProgress,0,1),1.25), rightward=angle>=0;
     for(const type of ["plain","divided"]){
       grains[type].forEach(g=>{
         let x=g.x,y=g.y;
@@ -66,7 +66,7 @@
         g.node.setAttribute("cy",clamp(y,g.minY,g.maxY).toFixed(2));
       });
     }
-    rotors.forEach(rotor=>rotor.setAttribute("transform","translate(0 145) rotate("+angle+" 400 110)"));
+    rotors.forEach(rotor=>rotor.setAttribute("transform","translate(0 60) rotate("+angle+" 400 110)"));
   }
 
   function tick(){
@@ -77,7 +77,7 @@
     else{angle=targetAngle;render();frame=0;}
   }
   function setTarget(value,instant=false){
-    targetAngle=clamp(Number(value)||0,-20,20);
+    targetAngle=clamp(Number(value)||0,-12,12);
     if(instant||reduceMotion){cancelAnimationFrame(frame);frame=0;angle=targetAngle;render();}
     else if(!frame) frame=requestAnimationFrame(tick);
     updateLabel(targetAngle);
@@ -91,20 +91,38 @@
   $$("[data-vr-svg]").forEach(prepareSvg);
   createGrains($("[data-vr-grains='plain']"),"plain");
   createGrains($("[data-vr-grains='divided']"),"divided");
+  let demoTimers=[];
+  function stopDemo(){
+    demoTimers.forEach(window.clearTimeout);
+    demoTimers=[];
+    root.classList.remove("is-shaking");
+  }
   slider?.addEventListener("input",()=>{
-    root.classList.remove("is-shaking");chaos=false;setTarget(slider.value);
+    stopDemo();chaos=false;setTarget(slider.value);
   });
   $("[data-vr-reset]")?.addEventListener("click",()=>{
+    stopDemo();
     if(slider) slider.value="0";
-    root.classList.remove("is-shaking");chaos=false;setTarget(0);
+    chaos=false;setTarget(0);
   });
   $("[data-vr-shake]")?.addEventListener("click",()=>{
-    if(slider) slider.value="35";
-    chaos=true;root.classList.remove("is-shaking");
+    stopDemo();chaos=true;
     if(!reduceMotion){void root.offsetWidth;root.classList.add("is-shaking");}
-    setTarget(35);
-    if(status) status.textContent="Se skillnaden: vetet samlas i ena änden utan fack, men hålls uppdelat i VeteRo.";
-    window.setTimeout(()=>root.classList.remove("is-shaking"),650);
+    if(slider) slider.value="12";
+    setTarget(12);
+    if(status) status.textContent="Utan fack glider vetet mot den lägre änden. VeteRos håller vetet fördelat mellan facken.";
+    if(!reduceMotion){
+      demoTimers.push(window.setTimeout(()=>{
+        if(slider) slider.value="-12";
+        setTarget(-12);
+      },1050));
+      demoTimers.push(window.setTimeout(()=>{
+        if(slider) slider.value="0";
+        setTarget(0);
+        root.classList.remove("is-shaking");
+        chaos=false;
+      },2300));
+    }
   });
   setTarget(0,true);
 })();
