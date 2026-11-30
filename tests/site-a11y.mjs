@@ -36,11 +36,24 @@ try {
         viewport: { width: viewport.width, height: viewport.height }
       });
       const page = await context.newPage();
+      await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(baseUrl + pageInfo.path, {
         waitUntil: "domcontentloaded",
         timeout: 45000
       });
       await page.locator("main").waitFor({ state: "visible" });
+      await page.addStyleTag({ content: `
+        .reveal, .reveal.is-visible {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      ` });
 
       const navLinks = await page.locator("#main-nav a").evaluateAll(
         links => links.map(link => link.href)

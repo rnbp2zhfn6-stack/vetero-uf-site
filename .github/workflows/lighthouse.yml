@@ -30,6 +30,23 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+  structured-data:
+    name: Validate Schema.org structured data
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out site
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22
+      - name: Install pinned offline validator
+        run: |
+          npm init -y
+          npm install --no-save @schemaorg-rs/wasm@0.3.0
+      - name: Validate homepage and product structured data
+        run: node tests/schemaorg-validate.mjs
+
   browser-and-performance:
     name: Playwright, axe and Lighthouse
     runs-on: ubuntu-latest
