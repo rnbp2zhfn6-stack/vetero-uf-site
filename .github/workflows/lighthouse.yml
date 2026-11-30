@@ -58,7 +58,7 @@ jobs:
         run: bash tests/live-domain-audit.sh
       - name: Upload domain and header report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: domain-security-${{ github.run_number }}
           path: test-results/security/
@@ -71,15 +71,20 @@ jobs:
     timeout-minutes: 40
     steps:
       - name: Check out site
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - name: Set up Node.js
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 22
+      - name: Cache Playwright browsers
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-1.65.1-chromium
       - name: Install browser test tools
         run: |
           npm init -y
-          npm install --no-save playwright @axe-core/playwright @lhci/cli@0.16.x
+          npm install --no-save playwright@1.65.1 @axe-core/playwright@4.14.1 @lhci/cli@0.16.1
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Start local preview server
@@ -104,7 +109,7 @@ jobs:
         run: npx lhci autorun --config=.lighthouserc.desktop.json
       - name: Save browser and Lighthouse reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: website-quality-${{ github.run_number }}
           path: |
