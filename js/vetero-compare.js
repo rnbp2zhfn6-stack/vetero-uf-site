@@ -148,7 +148,7 @@
 
     grains.divided.forEach((grain, index) => {
       const edge = towardRight ? grain.maxX : grain.minX;
-      const pull = progress * (shake ? .32 : .22);
+      const pull = progress * (shake ? .58 : .42);
       const wobble = shake && !reduceMotion ? Math.sin(index * 1.3) * .8 : 0;
       const x = grain.x + (edge - grain.x) * pull + wobble;
       const y = grain.y + (110 - grain.y) * progress * .06;
@@ -175,9 +175,12 @@
 
     if (status) {
       if (angle === 0) {
-        status.textContent = "Båda kuddarna ligger plant. Dra reglaget för att jämföra.";
+        status.textContent = "Redo? Dra reglaget eller kör kornkaos.";
       } else {
-        status.textContent = "Vid " + Math.abs(angle) + "° lutar den ena änden nedåt. I principbilden samlas löst vete där, medan VeteRos fack håller fyllningen uppdelad.";
+        const lowerEnd = angle > 0 ? "höger" : "vänster";
+        status.textContent = Math.abs(angle) >= 30
+          ? "Kornkaos! Den " + lowerEnd + "a änden är lägst. Utan fack samlas vetet där, medan VeteRos håller fyllningen uppdelad."
+          : "Den " + lowerEnd + "a änden är lägst. Se hur vetet rör sig i de två kuddarna.";
       }
     }
   }
@@ -198,15 +201,14 @@
   });
 
   $("[data-vr-shake]")?.addEventListener("click", () => {
-    const angle = Number(angleInput?.value || 18);
-    const nextAngle = angle === 0 ? 18 : angle;
-    if (angleInput) angleInput.value = String(nextAngle);
+    const testAngle = 35;
+    if (angleInput) angleInput.value = String(testAngle);
     root.classList.remove("is-shaking");
     void root.offsetWidth;
     if (!reduceMotion) root.classList.add("is-shaking");
-    applyAngle(nextAngle, true);
-    window.setTimeout(() => root.classList.remove("is-shaking"), 480);
-    if (status) status.textContent = "En liten skakning visas i båda principbilderna.";
+    applyAngle(testAngle, true);
+    if (status) status.textContent = "Kornkaos! Se hur vetet samlas utan fack och hur VeteRos håller det uppdelat.";
+    window.setTimeout(() => root.classList.remove("is-shaking"), 520);
   });
 
   applyAngle(0);
