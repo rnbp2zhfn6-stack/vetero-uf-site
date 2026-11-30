@@ -1599,3 +1599,8 @@ body { background: var(--paper); color: var(--ink); }
   .grain-section { padding: 38px 0; }
   .grain-heading { margin-bottom: 16px; }
 }
+
+
+/* Comparison CTA */
+.grain-cta{margin:18px 0 0;text-align:center}
+.grain-cta .button{display:inline-flex;justify-content:center;min-width:190px}
