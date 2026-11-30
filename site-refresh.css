@@ -1701,3 +1701,70 @@ body { background: var(--paper); color: var(--ink); }
   .vr-lab-section.is-shaking .vr-sim-svg { animation: none !important; }
 }
 
+\n\n/* VeteRo – stable comparison layout and mobile slider. */
+.vr-sim-stage {
+  width: 100%;
+  aspect-ratio: 8 / 7;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  contain: layout paint;
+  background: #F7F4EC;
+}
+.vr-sim-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 8 / 7;
+  overflow: hidden;
+  flex: none;
+}
+.vr-sim-card, .vr-sim-grid, .vr-sim-controls { min-width: 0; }
+.vr-sim-card { overflow: hidden; }
+.vr-kernel { opacity: .96; }
+.vr-angle-control input {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 28px;
+  margin: 8px 0 2px;
+  padding: 0;
+  background: transparent;
+  touch-action: pan-y;
+}
+.vr-angle-control input::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 10px;
+  background: linear-gradient(90deg,#DAD3C5 0%,#87947B 50%,#DAD3C5 100%);
+}
+.vr-angle-control input::-moz-range-track {
+  height: 5px;
+  border-radius: 10px;
+  background: linear-gradient(90deg,#DAD3C5 0%,#87947B 50%,#DAD3C5 100%);
+}
+.vr-angle-control input::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -8.5px;
+  border: 3px solid #FFFEFA;
+  border-radius: 50%;
+  background: #354638;
+  box-shadow: 0 1px 5px rgba(37,45,38,.28);
+}
+.vr-angle-control input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 3px solid #FFFEFA;
+  border-radius: 50%;
+  background: #354638;
+  box-shadow: 0 1px 5px rgba(37,45,38,.28);
+}
+.vr-angle-control input:active::-webkit-slider-thumb { transform: scale(1.08); }
+@media (max-width: 760px) {
+  .vr-sim-grid { grid-template-columns: minmax(0,1fr); }
+  .vr-sim-stage { width: 100%; max-width: none; aspect-ratio: 8 / 7; }
+  .vr-sim-svg { width: 100%; height: 100%; }
+  .vr-sim-controls { width: 100%; }
+  .vr-angle-control input { min-height: 34px; }
+}
