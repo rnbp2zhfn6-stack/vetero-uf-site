@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://veterouf.com/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <image:image>
       <image:loc>https://static.wixstatic.com/media/f8d78f_767a1e3387184f65a38828afa776ba60~mv2.jpg</image:loc>
       <image:title>VeteRo med knytband i en varm hemmiljö</image:title>
@@ -15,10 +15,14 @@
   </url>
   <url>
     <loc>https://veterouf.com/product.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <image:image>
       <image:loc>https://static.wixstatic.com/media/f8d78f_767a1e3387184f65a38828afa776ba60~mv2.jpg</image:loc>
       <image:title>VeteRo vetekudde med knytband</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://static.wixstatic.com/media/f8d78f_bb26fcbd46ca4b969fac8f398685d534~mv2.jpg</image:loc>
+      <image:title>VeteRo-produkterna på julmarknaden i Ulricehamn</image:title>
     </image:image>
   </url>
   <url><loc>https://veterouf.com/villkor.html</loc></url>
