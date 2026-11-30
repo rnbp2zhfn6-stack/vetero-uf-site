@@ -156,3 +156,17 @@
 
 
 - Förstorad träffytan för knytpartiet i 3D-modellen och justerat instruktionerna så att de beskriver den faktiska interaktionen.
+
+
+## 30 november 2026 – lokal media, jämförelse och QA
+
+- Flyttat huvudbild, julmarknadsbild, teamfoto och logotyp från Wix till lokala filer i `assets/`.
+- Optimerat fotografierna till WebP och behållit logotypen som optimerad PNG.
+- Skapat och kopplat en liggande social delningsbild på 1200 × 630 px.
+- Bytt produktbildsreferenser i HTML, Product/Offer-data, Organization.logo, Open Graph/Twitter och sitemap till lokala tillgångar.
+- Tagit bort Google Fonts-anrop och uppdaterat integritetssidan.
+- Tagit bort gamla kundsynliga arbetsanteckningar, ofärdiga produkt-FAQ-svar och tomma julklappsplatshållare.
+- Skapat intern innehållskalender och orderbekräftelsemall. De är inte publicerade eller skickade.
+- Lagt till automatisk kontroll av lokala bilder, bildmått, alt-text, delningsbildens format, Schema.org, axe, Playwright, Lighthouse och domänrubriker.
+- Lagt till tyst komprimering av framtida bildändringar i pull requests. Inga kommentarer eller marknadsföringsmeddelanden skickas.
+- Dokumenterat att HTTP på huvuddomänen ännu inte omdirigeras till HTTPS i den observerade CI-körningen. Enforce HTTPS kräver kontroll i GitHub Pages-inställningarna och har inte ändrats här.
