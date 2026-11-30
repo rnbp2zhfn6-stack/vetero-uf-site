@@ -1846,3 +1846,84 @@ body { background: var(--paper); color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   .vr-sim-card, .vr-quiet-button { transition: none !important; }
 }
+
+
+/* Customer reviews – restrained editorial cards matching the VeteRo product page. */
+.customer-reviews-section {
+  padding: clamp(48px,6vw,72px) 0;
+  background: #EEECE3;
+  border-top: 1px solid rgba(53,70,56,.10);
+  border-bottom: 1px solid rgba(53,70,56,.10);
+}
+.customer-reviews-heading {
+  max-width: 700px;
+  margin: 0 0 24px;
+}
+.customer-reviews-heading h2 {
+  margin: 7px 0 9px;
+  color: #252D26;
+  font: 500 clamp(30px,4vw,42px)/1.12 Georgia,"Times New Roman",serif;
+  letter-spacing: -.03em;
+}
+.customer-reviews-heading > p:last-child {
+  margin: 0;
+  color: #4F5B4D;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.customer-reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px;
+}
+.customer-review {
+  min-width: 0;
+  padding: clamp(20px,3vw,28px);
+  border: 1px solid #D8D4C9;
+  background: #FFFEFA;
+}
+.customer-review-rating {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #53654A;
+}
+.customer-review-rating span {
+  font-size: 15px;
+  letter-spacing: .12em;
+}
+.customer-review-rating strong {
+  color: #354638;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.customer-review blockquote {
+  margin: 16px 0 18px;
+  padding: 0;
+  border: 0;
+}
+.customer-review blockquote p {
+  margin: 0;
+  color: #29332B;
+  font: 500 clamp(17px,2vw,21px)/1.55 Georgia,"Times New Roman",serif;
+}
+.customer-review-source {
+  margin: 0;
+  color: #64715D;
+  font-size: 10px;
+  letter-spacing: .04em;
+}
+.customer-reviews-method {
+  max-width: 760px;
+  margin: 14px 0 0;
+  color: #596456;
+  font-size: 10px;
+  line-height: 1.65;
+}
+@media (max-width:760px) {
+  .customer-reviews-section { padding: 42px 0; }
+  .customer-reviews-heading { margin-bottom: 17px; }
+  .customer-reviews-grid { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  .customer-review { padding: 19px; }
+  .customer-review blockquote { margin: 12px 0 14px; }
+}
