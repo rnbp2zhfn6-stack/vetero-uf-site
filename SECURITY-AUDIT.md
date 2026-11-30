@@ -37,3 +37,16 @@ En körning från GitHub Actions testar bara en nätverksmiljö. Den kan inte be
 - [ ] Testa från skolans wifi, mobilnät och ett separat hemnät. CI kan inte simulera dessa lokala nät.
 - [ ] Välj endast en alternativ värd/proxy om ni faktiskt behöver egna response headers eller reservdrift. Ändra inte DNS eller Cloudflare utan gruppens uttryckliga beslut.
 
+
+
+## Faktiskt testresultat – 30 november 2026 runt 18:00 UTC
+
+GitHub Actions-runnern fick:
+- `https://veterouf.com/`: HTTP 200.
+- `http://veterouf.com/`: HTTP 200 och stannade kvar på HTTP; ingen HTTPS-omdirigering observerades.
+- `https://www.veterouf.com/`: HTTP 301 till `https://veterouf.com/`, därefter HTTP 200.
+- GitHub Pages fallback-URL: HTTP 301 till `http://veterouf.com/`.
+
+Följande headers saknades i HTTPS-svaret: Strict-Transport-Security, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy och Permissions-Policy.
+
+**Åtgärd som krävs:** kontrollera och aktivera/verifiera Enforce HTTPS i GitHub repository Settings → Pages. Detta är inte ändrat från den här arbetsgrenen. Ändra inte DNS, Cloudflare eller kontoinställningar utan gruppens uttryckliga godkännande.
