@@ -338,7 +338,7 @@
   function updateMail() {
     const quote = getQuoteText();
     const subject = "Köpförfrågan – VeteRo, " + quote.quantity + (quote.quantity === 1 ? " kudde" : " kuddar");
-    const href = "mailto:" + encodeURIComponent(config.email || "vetero.uf@gmail.com") +
+    const href = "mailto:" + (config.email || "vetero.uf@gmail.com") +
       "?subject=" + encodeURIComponent(subject) +
       "&body=" + encodeURIComponent(quote.body);
     if (mailLink) mailLink.href = href;
