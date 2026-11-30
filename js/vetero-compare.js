@@ -20,8 +20,8 @@
     });
     svg.appendChild(rotor);
     // A fixed viewBox prevents the SVG's aspect ratio changing while it tilts.
-    svg.setAttribute("viewBox","0 0 800 700");
-    rotor.setAttribute("transform","translate(0 240)");
+    svg.setAttribute("viewBox","0 0 800 500");
+    rotor.setAttribute("transform","translate(0 145)");
     rotors.push(rotor);
   }
 
@@ -49,7 +49,7 @@
   }
 
   function render(){
-    const progress=Math.abs(angle)/40, rightward=angle>=0;
+    const progress=Math.abs(angle)/20, rightward=angle>=0;
     for(const type of ["plain","divided"]){
       grains[type].forEach(g=>{
         let x=g.x,y=g.y;
@@ -66,7 +66,7 @@
         g.node.setAttribute("cy",clamp(y,g.minY,g.maxY).toFixed(2));
       });
     }
-    rotors.forEach(rotor=>rotor.setAttribute("transform","translate(0 240) rotate("+angle+" 400 110)"));
+    rotors.forEach(rotor=>rotor.setAttribute("transform","translate(0 145) rotate("+angle+" 400 110)"));
   }
 
   function tick(){
@@ -77,7 +77,7 @@
     else{angle=targetAngle;render();frame=0;}
   }
   function setTarget(value,instant=false){
-    targetAngle=clamp(Number(value)||0,-40,40);
+    targetAngle=clamp(Number(value)||0,-20,20);
     if(instant||reduceMotion){cancelAnimationFrame(frame);frame=0;angle=targetAngle;render();}
     else if(!frame) frame=requestAnimationFrame(tick);
     updateLabel(targetAngle);
