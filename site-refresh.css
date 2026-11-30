@@ -1976,3 +1976,23 @@ body { background: var(--paper); color: var(--ink); }
   font-size: 12px;
   line-height: 1.65;
 }
+
+
+/* Make the product explanation visible immediately below the breadcrumbs */
+.product-intro-explainer-top {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 34px);
+  margin: 8px 0 28px;
+  padding: 18px 22px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fffefa;
+}
+@media (max-width: 680px) {
+  .product-intro-explainer-top {
+    grid-template-columns: 1fr;
+    gap: 13px;
+    margin-bottom: 20px;
+    padding: 16px;
+  }
+}
