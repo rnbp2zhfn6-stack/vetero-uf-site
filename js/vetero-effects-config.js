@@ -1,10 +1,8 @@
-/* VeteRo – effekter som går att slå av var för sig.
-   Den här filen laddas tidigt. Om JavaScript är avstängt ligger html kvar som no-js. */
+/* VeteRo – effekter som går att slå av var för sig. */
 (function () {
   "use strict";
 
   const settings = {
-    heroPillow: true,
     scrollStory: true,
     grainDemo: true,
     stickyPurchaseBar: true,
@@ -12,9 +10,6 @@
     headerShrink: true,
     scrollProgress: true,
     faqMotion: true,
-
-    /* Avstängda tills riktiga bilder och tester finns. */
-    heroThreeD: false,
     scrollStoryPin: false,
     smoothScroll: false,
     deviceTilt: false
