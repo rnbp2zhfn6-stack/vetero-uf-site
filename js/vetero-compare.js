@@ -8,7 +8,7 @@
   const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const slider=$("[data-vr-angle]"), output=$("#vr-angle-output"), status=$("[data-vr-sim-status]");
   const grains={plain:[],divided:[]}, rotors=[];
-  let angle=0, targetAngle=0, frame=0, chaos=false;
+  let angle=0, targetAngle=0, frame=0, renderFrame=0, chaos=false;
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   const seed=v=>{const n=Math.sin(v*127.1+19.19)*43758.5453;return n-Math.floor(n);};
 
@@ -28,7 +28,7 @@
   function createGrains(group,type){
     if(!group) return;
     const frag=document.createDocumentFragment(), entries=[];
-    const left=64,right=736,top=36,mid=110,bottom=184,cols=8,perCell=16,cellW=(right-left)/cols;
+    const left=64,right=736,top=36,mid=110,bottom=184,cols=8,perCell=8,cellW=(right-left)/cols;
     for(let i=0;i<cols*2*perCell;i++){
       const a=seed(i+(type==="plain"?11:701)),b=seed(i+(type==="plain"?311:1101)),c=seed(i+(type==="plain"?611:1501));
       let minX,maxX,minY,maxY;
@@ -42,8 +42,9 @@
       el.setAttribute("class","vr-kernel");
       el.setAttribute("rx",(2.7+c*.85).toFixed(2));el.setAttribute("ry",(1.6+a*.55).toFixed(2));
       el.setAttribute("cx",x.toFixed(2));el.setAttribute("cy",y.toFixed(2));
-      el.setAttribute("transform","rotate("+Math.round((b-.5)*38)+" "+x.toFixed(2)+" "+y.toFixed(2)+")");
-      frag.appendChild(el);entries.push({node:el,x,y,minX,maxX,minY,maxY,a,b});
+      const rotation=Math.round((b-.5)*38);
+      el.setAttribute("transform","rotate("+rotation+" "+x.toFixed(2)+" "+y.toFixed(2)+")");
+      frag.appendChild(el);entries.push({node:el,x,y,minX,maxX,minY,maxY,a,b,rotation});
     }
     group.replaceChildren(frag);grains[type]=entries;
   }
@@ -62,8 +63,9 @@
           x=g.x+(edge-g.x)*pull;
           y=g.y+(110-g.y)*progress*.04;
         }
-        g.node.setAttribute("cx",clamp(x,g.minX,g.maxX).toFixed(2));
-        g.node.setAttribute("cy",clamp(y,g.minY,g.maxY).toFixed(2));
+        const dx=clamp(x,g.minX,g.maxX)-g.x;
+        const dy=clamp(y,g.minY,g.maxY)-g.y;
+        g.node.setAttribute("transform","translate("+dx.toFixed(2)+" "+dy.toFixed(2)+") rotate("+g.rotation+" "+g.x.toFixed(2)+" "+g.y.toFixed(2)+")");
       });
     }
     rotors.forEach(rotor=>rotor.setAttribute("transform","translate(0 60) rotate("+angle+" 400 110)"));
@@ -78,9 +80,22 @@
   }
   function setTarget(value,instant=false){
     targetAngle=clamp(Number(value)||0,-12,12);
-    if(instant||reduceMotion){cancelAnimationFrame(frame);frame=0;angle=targetAngle;render();}
-    else if(!frame) frame=requestAnimationFrame(tick);
+    if(instant||reduceMotion){
+      cancelAnimationFrame(frame);frame=0;
+      if(renderFrame){cancelAnimationFrame(renderFrame);renderFrame=0;}
+      angle=targetAngle;render();
+    }else if(!frame) frame=requestAnimationFrame(tick);
     updateLabel(targetAngle);
+  }
+  function setFromSlider(value){
+    targetAngle=clamp(Number(value)||0,-12,12);
+    cancelAnimationFrame(frame);frame=0;
+    angle=targetAngle;
+    updateLabel(targetAngle);
+    if(!renderFrame) renderFrame=requestAnimationFrame(()=>{
+      renderFrame=0;
+      render();
+    });
   }
   function updateLabel(value){
     if(output) output.textContent=(value>0?"+":"")+value+"°";
@@ -98,12 +113,12 @@
     root.classList.remove("is-shaking");
   }
   slider?.addEventListener("input",()=>{
-    stopDemo();chaos=false;setTarget(slider.value);
+    stopDemo();chaos=false;setFromSlider(slider.value);
   });
   $("[data-vr-reset]")?.addEventListener("click",()=>{
     stopDemo();
     if(slider) slider.value="0";
-    chaos=false;setTarget(0);
+    chaos=false;setTarget(0,true);
   });
   $("[data-vr-shake]")?.addEventListener("click",()=>{
     stopDemo();chaos=true;
