@@ -96,3 +96,14 @@ Inga mejl, DMs, inlägg, annonser eller utskick skapas eller publiceras automati
 - Automatiska tillgångs- och webbläsartester har uppdaterats för nuvarande jämförelse och nuvarande orderflöde.
 - Manuell kontroll krävs fortfarande på riktiga iOS-, Android- och datorwebbläsare. CI kan verifiera att mejlutkastets länk byggs korrekt och att reservkopieringen fungerar, men kan inte garantera att en besökares lokala e-postapp är konfigurerad eller att personen trycker på Skicka.
 - Separat kvarstående domäninställning: kontrollen 1 december visade att \`http://veterouf.com/\` fortfarande svarade utan omdirigering till HTTPS. Slå på/verifiera **Enforce HTTPS** i GitHub Pages-inställningarna. Inga DNS- eller kontoinställningar har ändrats av den här kodändringen.
+
+
+## Uppdatering – varumärke, produkttext och julklappsförfrågan, 1 december 2026
+
+- Den uppladdade VeteRo UF-logotypen används i sidhuvud och sidfot på startsida, produktsida och informationssidor, samt på det utskrivbara QR-kortet.
+- Organization.logo-metadata pekar på samma uppladdade logotyp. Favoritikonen använder en förenklad kuddsymbol i webbplatsens färger.
+- Produktsidans FAQ har kortats till tre frågor med unikt innehåll. Värmningsinstruktion, barnsäkerhet och frakt/betalning upprepades på andra ställen och har tagits bort från FAQ.
+- Upprepningen om bruksanvisning i detaljkorten och en extra direktmejllänk under köpformuläret har tagits bort. Köpförfrågans reservlänk finns kvar.
+- Julklappssektionen har en egen mejlmall med pris, antal, namn, e-post, frakt och leverans. Besökaren kan öppna ett mejlutkast eller kopiera samma mall.
+- Mejlet skickas inte automatiskt. Besökaren måste själv skicka mejlet från sitt e-postprogram.
+- Kundbetyg och recensionsintroduktion finns inte på den aktuella produktsidan.
