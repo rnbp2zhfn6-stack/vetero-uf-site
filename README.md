@@ -59,4 +59,4 @@ Konfiguration:
 
 ## Publicering
 
-Webbplatsen använder GitHub Pages med domänen https://veterouf.com. Ändringar i granskningsgrenen `review/public-site-review-2026-11-30` är inte publicerade på `main`.
+Webbplatsen använder GitHub Pages med domänen https://veterouf.com. Den publicerade versionen byggs från `main` genom GitHub Actions.
