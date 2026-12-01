@@ -1,20 +1,20 @@
-/* Central configuration for VeteRo.
-   TODO-FYLL-I: add stock, shipping, payments, pickup and seasonal delivery details when confirmed. */
+/* Central configuration and email-based order inquiry for VeteRo. */
 (function () {
   "use strict";
+
   const config = Object.freeze({
     brand: "VeteRo",
     email: "vetero.uf@gmail.com",
     price: 249,
     currencyLabel: "kr",
     size: "15 × 60 cm",
-    stockStatus: null, // TODO-FYLL-I
-    shippingPrice: null, // TODO-FYLL-I
-    shippingTime: null, // TODO-FYLL-I
-    paymentMethods: [], // TODO-FYLL-I
-    pickupDetails: null, // TODO-FYLL-I
-    responseTime: null, // TODO-FYLL-I
-    christmasOrderDeadline: null // TODO-FYLL-I
+    stockStatus: null,
+    shippingPrice: null,
+    shippingTime: null,
+    paymentMethods: [],
+    pickupDetails: null,
+    responseTime: null,
+    christmasOrderDeadline: null
   });
   window.VETERO_CONFIG = config;
 
@@ -28,12 +28,15 @@
   document.querySelectorAll('[data-config="size"]').forEach(node => {
     node.textContent = config.size;
   });
+
   const productSchema = document.querySelector("#product-jsonld");
   if (productSchema) {
     try {
       const schema = JSON.parse(productSchema.textContent);
       schema["@graph"]?.forEach(item => {
-        if (item["@type"] === "Product" && item.offers) item.offers.price = String(config.price);
+        if (item["@type"] === "Product" && item.offers) {
+          item.offers.price = String(config.price);
+        }
       });
       productSchema.textContent = JSON.stringify(schema);
     } catch (error) {
@@ -41,39 +44,121 @@
     }
   }
 
+  const priceLabel = config.price + " " + config.currencyLabel;
+
+  function cleanSingleLine(value) {
+    return String(value || "").replace(/[\r\n]+/g, " ").trim();
+  }
+
+  function buildInquiry(form) {
+    const fields = new FormData(form);
+    const name = cleanSingleLine(fields.get("name"));
+    const email = cleanSingleLine(fields.get("email"));
+    const message = String(fields.get("message") || "").trim().slice(0, 600);
+    const subjectText = "Köpförfrågan – VeteRo (" + priceLabel + ")";
+    const bodyLines = [
+      "Hej!",
+      "",
+      "Jag vill göra en köpförfrågan för VeteRo-vetekudden (" + priceLabel + ").",
+      "",
+      "Namn: " + name,
+      "E-post: " + email,
+      message ? "" : null,
+      message ? "Meddelande: " + message : null,
+      "",
+      "Kan ni återkomma med tillgänglighet, totalpris inklusive eventuell frakt, betalningssätt och beräknad leverans?",
+      "",
+      "Jag bekräftar köpet först när jag fått informationen.",
+      "",
+      "Hälsningar",
+      name
+    ].filter(line => line !== null);
+    const bodyText = bodyLines.join("\n");
+    const mailto = "mailto:" + config.email +
+      "?subject=" + encodeURIComponent(subjectText) +
+      "&body=" + encodeURIComponent(bodyText);
+    const copyText = "Till: " + config.email + "\nÄmne: " + subjectText + "\n\n" + bodyText;
+    return { name, email, subjectText, bodyText, mailto, copyText };
+  }
 
   document.querySelectorAll("[data-order-request]").forEach(form => {
+    const mailLink = form.parentElement?.querySelector("[data-order-mailto]") ||
+      document.querySelector("[data-order-mailto]");
+    const copyButton = document.querySelector("[data-copy-order]");
+    const copyStatus = document.querySelector("[data-copy-order-status]");
+    const status = form.querySelector("[data-order-status]");
+    let currentInquiry = buildInquiry(form);
+
+    function refreshFallback() {
+      currentInquiry = buildInquiry(form);
+      if (mailLink) mailLink.href = currentInquiry.mailto;
+      if (copyButton) {
+        copyButton.disabled = !(currentInquiry.name && currentInquiry.email);
+        copyButton.dataset.copyText = currentInquiry.copyText;
+      }
+    }
+
+    form.addEventListener("input", refreshFallback);
+    form.addEventListener("change", refreshFallback);
+    refreshFallback();
+
     form.addEventListener("submit", event => {
       event.preventDefault();
       if (!form.reportValidity()) return;
-      const fields = new FormData(form);
-      const name = String(fields.get("name") || "").trim();
-      const email = String(fields.get("email") || "").trim();
-      const message = String(fields.get("message") || "").trim();
-      if (!name || !email) return;
-      const subject = encodeURIComponent("Köpförfrågan – VeteRo (249 kr)");
-      const lines = [
-        "Hej!", "",
-        "Jag vill göra en köpförfrågan för VeteRo (249 kr).", "",
-        "Namn: " + name,
-        "E-post: " + email,
-        message ? "" : null,
-        message ? "Meddelande: " + message : null,
-        "",
-        "Kan ni återkomma med totalpris inklusive eventuell frakt, betalningssätt och beräknad leverans?",
-        "Jag bekräftar köpet först när jag fått informationen.", "",
-        "Hälsningar", name
-      ].filter(line => line !== null);
-      const status = form.querySelector("[data-order-status]");
-      if (status) status.textContent = "Ett mejlutkast öppnas i ditt e-postprogram. Kontrollera uppgifterna och tryck själv på Skicka.";
-      window.location.href = "mailto:" + config.email + "?subject=" + subject + "&body=" + encodeURIComponent(lines.join("\n"));
+      refreshFallback();
+      if (!currentInquiry.name || !currentInquiry.email) return;
+
+      if (status) {
+        status.textContent =
+          "Förfrågan är förberedd. Om inget mejlutkast öppnas använder du reservlänken eller kopieringsknappen nedan. Tryck själv på Skicka i mejlet.";
+      }
+
+      // mailto opens the visitor's email app; it does not send anything by itself.
+      window.location.href = currentInquiry.mailto;
     });
+
+    async function copyInquiry() {
+      if (!currentInquiry.name || !currentInquiry.email) {
+        if (copyStatus) copyStatus.textContent = "Fyll i namn och e-postadress först.";
+        return;
+      }
+      const textToCopy = currentInquiry.copyText;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(textToCopy);
+        } else {
+          const field = document.createElement("textarea");
+          field.value = textToCopy;
+          field.setAttribute("readonly", "");
+          field.style.position = "fixed";
+          field.style.opacity = "0";
+          document.body.appendChild(field);
+          field.select();
+          const copied = document.execCommand("copy");
+          field.remove();
+          if (!copied) throw new Error("Kunde inte kopiera");
+        }
+        if (copyStatus) {
+          copyStatus.textContent =
+            "Förfrågan är kopierad. Klistra in den i ett nytt mejl till " + config.email + " och tryck på Skicka.";
+        }
+      } catch (error) {
+        if (copyStatus) {
+          copyStatus.textContent = "Kunde inte kopiera automatiskt. Mejla oss på " + config.email + ".";
+        }
+      }
+    }
+
+    copyButton?.addEventListener("click", copyInquiry);
   });
 
   document.querySelectorAll("[data-order-link]").forEach(link => {
-    const priceLabel = config.price + " " + config.currencyLabel;
     const subject = encodeURIComponent("Köpförfrågan – VeteRo (" + priceLabel + ")");
-    const body = encodeURIComponent("Hej!\n\nJag vill göra en köpförfrågan för VeteRo (" + priceLabel + ").\n\nKan ni återkomma med totalpris inklusive eventuell frakt, betalningssätt och beräknad leverans? Jag bekräftar köpet först när jag fått informationen.\n\nHälsningar");
+    const body = encodeURIComponent(
+      "Hej!\n\nJag vill göra en köpförfrågan för VeteRo-vetekudden (" + priceLabel + ").\n\n" +
+      "Kan ni återkomma med tillgänglighet, totalpris inklusive eventuell frakt, betalningssätt och beräknad leverans?\n\n" +
+      "Jag bekräftar köpet först när jag fått informationen.\n\nHälsningar"
+    );
     link.href = "mailto:" + config.email + "?subject=" + subject + "&body=" + body;
   });
 

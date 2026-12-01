@@ -84,3 +84,15 @@ Inga mejl, DMs, inlägg, annonser eller utskick skapas eller publiceras automati
 - Jämförelsetabellen har full tabellvy på desktop och väljbar tvåkolumnsjämförelse på mobil. Generiska kategorier markeras som varierande; inga konkurrentpriser eller obestyrkta egenskaper anges.
 - Köpförfrågegeneratorn räknar antal × 249 kr, hanterar 3+ antal, skapar mailto och kopierar adress, ämne och meddelande. Den skickar inget automatiskt.
 - CI har kompletterats med kontroll av de nya interaktiva delarna.
+
+
+## Uppdatering – beställningsflöde och tester, 1 december 2026
+
+- Köpförfrågan är fortsatt mejlbaserad och ingen extern formulärtjänst eller automatisk e-postsändning har lagts till.
+- Produktsidans formulär förbereder en e-postförfrågan med kundens namn, e-postadress och valfria meddelande.
+- En synlig reservlänk och en kopieringsknapp finns tillgängliga om webbläsaren inte har en fungerande e-postapp kopplad till \`mailto:\`.
+- Statusmeddelandet påstår inte längre att e-postprogrammet säkert öppnats. Kunden får veta att mejlet måste skickas manuellt.
+- Obekräftade kundrecensioner och betyg har tagits bort från produktsidan.
+- Automatiska tillgångs- och webbläsartester har uppdaterats för nuvarande jämförelse och nuvarande orderflöde.
+- Manuell kontroll krävs fortfarande på riktiga iOS-, Android- och datorwebbläsare. CI kan verifiera att mejlutkastets länk byggs korrekt och att reservkopieringen fungerar, men kan inte garantera att en besökares lokala e-postapp är konfigurerad eller att personen trycker på Skicka.
+- Separat kvarstående domäninställning: kontrollen 1 december visade att \`http://veterouf.com/\` fortfarande svarade utan omdirigering till HTTPS. Slå på/verifiera **Enforce HTTPS** i GitHub Pages-inställningarna. Inga DNS- eller kontoinställningar har ändrats av den här kodändringen.

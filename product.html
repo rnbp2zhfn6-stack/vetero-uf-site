@@ -74,62 +74,28 @@
     <form class="order-request-form" id="order-request" data-order-request>
       <div class="order-request-heading">
         <h2>Skicka en köpförfrågan</h2>
-        <p>Fyll i namn och e-post så öppnas ett mejlutkast.</p>
+        <p>Fyll i dina uppgifter så förbereder vi ett mejl till VeteRo.</p>
       </div>
       <div class="form-field"><label for="order-name">Namn</label><input id="order-name" name="name" type="text" autocomplete="name" maxlength="100" required></div>
       <div class="form-field"><label for="order-email">E-postadress</label><input id="order-email" name="email" type="email" autocomplete="email" maxlength="160" required></div>
-      <div class="form-field"><label for="order-message">Meddelande <span>(valfritt)</span></label><textarea id="order-message" name="message" rows="3" maxlength="1200" placeholder="Skriv en fråga eller ett meddelande."></textarea></div>
-      <button class="button buy-button" type="submit">Öppna mejl med förfrågan</button>
-      <p class="form-privacy-note">Inget skickas förrän du själv trycker på Skicka i ditt e-postprogram.</p>
+      <div class="form-field"><label for="order-message">Meddelande <span>(valfritt)</span></label><textarea id="order-message" name="message" rows="3" maxlength="600" placeholder="Skriv en fråga eller ett meddelande."></textarea></div>
+      <button class="button buy-button" type="submit">Öppna mejlutkast</button>
+      <p class="form-privacy-note">Mejlet skickas inte automatiskt. Kontrollera utkastet och tryck själv på Skicka.</p>
       <p class="form-submit-status" data-order-status role="status" aria-live="polite"></p>
+      <noscript><p class="form-noscript-note">JavaScript är avstängt. Använd länken till direktmejl nedan och skriv att du vill göra en köpförfrågan för VeteRo.</p></noscript>
     </form>
+    <div class="order-fallback-actions" data-order-fallback>
+      <p class="order-fallback-note">Öppnas inget mejl? Använd reservlänken eller kopiera förfrågan och klistra in den i ett nytt mejl.</p>
+      <div class="order-fallback-buttons">
+        <a class="order-fallback-link" data-order-mailto href="mailto:vetero.uf@gmail.com?subject=K%C3%B6pf%C3%B6rfr%C3%A5gan%20%E2%80%93%20VeteRo">Öppna mejl direkt</a>
+        <button class="order-copy-button" type="button" data-copy-order disabled>Kopiera förfrågan</button>
+      </div>
+      <p class="form-submit-status" data-copy-order-status role="status" aria-live="polite"></p>
+    </div>
     <p class="buy-help">Förfrågan är inte bindande. Du får frakt, betalningssätt och totalpris innan du tackar ja.</p>
     <p class="buy-help">Vill du hellre mejla direkt? <a href="mailto:vetero.uf@gmail.com">vetero.uf@gmail.com</a></p>
   </section>
 </div></div>
-
-<section class="customer-reviews-section" id="kundomdomen" aria-labelledby="customer-reviews-title">
-  <div class="wrap">
-    <div class="customer-reviews-heading">
-      <p class="eyebrow">Från våra kunder</p>
-      <h2 id="customer-reviews-title">Det säger de som köpt VeteRo</h2>
-      <p>4,8 av 5 i snitt baserat på tre kundomdömen.</p>
-    </div>
-    <div class="customer-reviews-grid">
-      <article class="customer-review">
-        <div class="customer-review-rating" aria-label="Betyg 5 av 5">
-          <span aria-hidden="true">★★★★★</span>
-          <strong>5/5</strong>
-        </div>
-        <blockquote>
-          <p>Älskar kudden. Mycket bättre än vanliga. Kommer köpa en till som julklapp!</p>
-        </blockquote>
-        <p class="customer-review-source">Marika · Kund</p>
-      </article>
-      <article class="customer-review">
-        <div class="customer-review-rating" aria-label="Betyg 5 av 5">
-          <span aria-hidden="true">★★★★★</span>
-          <strong>5/5</strong>
-        </div>
-        <blockquote>
-          <p>Älskar knytningen. Den är verkligen superbra när man ska hämta kaffe på jobbet, haha!</p>
-        </blockquote>
-        <p class="customer-review-source">Frida · Kund</p>
-      </article>
-      <article class="customer-review">
-        <div class="customer-review-rating" aria-label="Betyg 4,5 av 5">
-          <span aria-hidden="true">★★★★½</span>
-          <strong>4,5/5</strong>
-        </div>
-        <blockquote>
-          <p>Inget fel på kudden alls.</p>
-        </blockquote>
-        <p class="customer-review-source">Inga-Lil · Kund</p>
-      </article>
-    </div>
-    <p class="customer-reviews-method">Omdömena kommer från kunder som har köpt VeteRo.</p>
-  </div>
-</section>
 
 <section class="product-christmas-section" id="julklapp" aria-labelledby="product-christmas-title">
   <div class="wrap product-christmas-inner">

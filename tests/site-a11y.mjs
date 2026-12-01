@@ -29,6 +29,11 @@ fs.mkdirSync("test-results/screenshots", { recursive: true });
 const browser = await chromium.launch({ headless: true });
 let failures = 0;
 
+function fail(message) {
+  console.error("BROWSER CHECK FAILED: " + message);
+  failures++;
+}
+
 try {
   for (const pageInfo of pages) {
     for (const viewport of viewports) {
@@ -36,23 +41,20 @@ try {
         viewport: { width: viewport.width, height: viewport.height }
       });
       const page = await context.newPage();
+      const pageErrors = [];
+      page.on("pageerror", error => pageErrors.push(error.message));
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(baseUrl + pageInfo.path, {
         waitUntil: "domcontentloaded",
         timeout: 45000
       });
       await page.locator("main").waitFor({ state: "visible" });
+
       const imageResults = await page.locator("img").evaluateAll(async images => {
-        const requestedImages = images.filter(img =>
-          Boolean(img.getAttribute("src") || img.currentSrc)
-        );
-        return await Promise.all(requestedImages.map(async img => {
+        const requestedImages = images.filter(img => Boolean(img.getAttribute("src") || img.currentSrc));
+        return Promise.all(requestedImages.map(async img => {
           img.loading = "eager";
-          try {
-            await img.decode();
-          } catch {
-            // A failed decode is reported below with the image URL.
-          }
+          try { await img.decode(); } catch {}
           return {
             src: img.currentSrc || img.getAttribute("src"),
             ok: img.complete && img.naturalWidth > 0 && img.naturalHeight > 0
@@ -60,35 +62,27 @@ try {
         }));
       });
       const failedImages = imageResults.filter(item => !item.ok);
-      if (failedImages.length) {
-        console.error(`Image loading failed on ${pageInfo.path} at ${viewport.name}:`);
-        for (const item of failedImages) console.error(`- ${item.src}`);
-        failures++;
-      }
-      await page.addStyleTag({ content: `
-        .reveal, .reveal.is-visible {
-          opacity: 1 !important;
-          transform: none !important;
-          transition: none !important;
-        }
-        *, *::before, *::after {
-          animation-duration: 0.01ms !important;
-          transition-duration: 0.01ms !important;
-          scroll-behavior: auto !important;
-        }
-      ` });
+      for (const item of failedImages) fail("Image failed on " + pageInfo.path + " at " + viewport.name + ": " + item.src);
 
-      const navLinks = await page.locator("#main-nav a").evaluateAll(
-        links => links.map(link => link.href)
-      );
+      const navLinks = await page.locator("#main-nav a").evaluateAll(links => links.map(link => link.href));
       if (JSON.stringify(navLinks) !== JSON.stringify(expectedNav)) {
-        console.error(`Menu differs on ${pageInfo.path} at ${viewport.name}`);
-        failures++;
+        fail("Main navigation differs on " + pageInfo.path + " at " + viewport.name);
+      }
+
+      const overflow = await page.evaluate(() => ({
+        document: document.documentElement.scrollWidth,
+        body: document.body.scrollWidth,
+        viewport: window.innerWidth
+      }));
+      if (overflow.document > overflow.viewport + 1 || overflow.body > overflow.viewport + 1) {
+        fail("Horizontal overflow on " + pageInfo.path + " at " + viewport.name +
+          " (document " + overflow.document + ", body " + overflow.body +
+          ", viewport " + overflow.viewport + ")");
       }
 
       const screenshotPath = path.join(
         "test-results/screenshots",
-        `${pageInfo.name}-${viewport.name}.png`
+        pageInfo.name + "-" + viewport.name + ".png"
       );
       await page.screenshot({ path: screenshotPath, fullPage: true });
 
@@ -96,20 +90,49 @@ try {
         const axeResults = await new AxeBuilder({ page })
           .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
           .analyze();
-        const serious = axeResults.violations.filter(issue =>
-          ["critical", "serious"].includes(issue.impact)
-        );
-        if (serious.length) {
-          console.error(`axe found serious/critical violations on ${pageInfo.path}:`);
-          for (const issue of serious) {
-            console.error(`- ${issue.id}: ${issue.help} (${issue.nodes.length} nodes)`);
-            for (const node of issue.nodes.slice(0, 30)) {
-              console.error(`  target: ${node.target.join(", ")}`);
-              if (node.failureSummary) console.error(`  reason: ${node.failureSummary.replace(/\\s+/g, " ").slice(0, 600)}`);
-            }
-          }
-          failures++;
+        const serious = axeResults.violations.filter(issue => ["critical", "serious"].includes(issue.impact));
+        for (const issue of serious) {
+          fail("axe " + pageInfo.path + ": " + issue.id + " – " + issue.help +
+            " (" + issue.nodes.length + " node(s))");
         }
+      }
+
+      if (pageInfo.name === "produkt" && viewport.name === "mobil-390") {
+        const name = page.locator("#order-name");
+        const email = page.locator("#order-email");
+        const message = page.locator("#order-message");
+        await name.fill("Testköpare");
+        await email.fill("test@example.com");
+        await message.fill("Testmeddelande från automatisk kontroll.");
+
+        const mailLink = page.locator("[data-order-mailto]");
+        const mailto = await mailLink.getAttribute("href");
+        let decodedMailto = "";
+        try { decodedMailto = decodeURIComponent(mailto || ""); } catch {}
+        if (!mailto?.startsWith("mailto:vetero.uf@gmail.com?") ||
+            !decodedMailto.includes("Testköpare") ||
+            !decodedMailto.includes("test@example.com") ||
+            !decodedMailto.includes("Testmeddelande från automatisk kontroll.")) {
+          fail("Order form did not generate a complete mailto fallback with the entered details.");
+        }
+
+        await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+        await page.locator("[data-copy-order]").click();
+        const copied = await page.evaluate(() => navigator.clipboard.readText());
+        if (!copied.includes("vetero.uf@gmail.com") ||
+            !copied.includes("Testköpare") ||
+            !copied.includes("test@example.com") ||
+            !copied.includes("Testmeddelande från automatisk kontroll.")) {
+          fail("Order copy fallback did not copy the full inquiry.");
+        }
+        const copyStatus = await page.locator("[data-copy-order-status]").textContent();
+        if (!copyStatus?.includes("Förfrågan är kopierad")) {
+          fail("Order copy fallback did not announce success to assistive technology.");
+        }
+      }
+
+      if (pageErrors.length) {
+        for (const message of pageErrors) fail("JavaScript error on " + pageInfo.path + ": " + message);
       }
       await context.close();
     }
@@ -117,116 +140,47 @@ try {
 
   const homeContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const home = await homeContext.newPage();
+  const homeErrors = [];
+  home.on("pageerror", error => homeErrors.push(error.message));
+  await home.emulateMedia({ reducedMotion: "no-preference" });
   await home.goto(baseUrl + "/", { waitUntil: "domcontentloaded" });
+
   const menu = home.locator("#menu-toggle");
   await menu.focus();
   await home.keyboard.press("Enter");
   if (await menu.getAttribute("aria-expanded") !== "true") {
-    console.error("Menu did not open with the keyboard.");
-    failures++;
+    fail("Mobile menu did not open with the keyboard.");
   }
   await home.keyboard.press("Escape");
   if (await menu.getAttribute("aria-expanded") !== "false") {
-    console.error("Menu did not close with Escape.");
-    failures++;
+    fail("Mobile menu did not close with Escape.");
   }
 
   const slider = home.locator("#vr-angle");
-  if (await slider.count()) {
-    await slider.focus();
-    const before = await slider.inputValue();
-    await home.keyboard.press("ArrowRight");
-    const after = await slider.inputValue();
-    if (before === after) {
-      console.error("Comparison slider did not respond to the keyboard.");
-      failures++;
-    }
-  } else {
-    console.error("Comparison slider was not found on the homepage.");
-    failures++;
+  await slider.focus();
+  const before = await slider.inputValue();
+  await home.keyboard.press("ArrowRight");
+  const after = await slider.inputValue();
+  if (before === after) fail("Comparison slider did not respond to the keyboard.");
+  if (!(await home.locator("#vr-angle-output").textContent()).includes("°")) {
+    fail("Comparison angle output did not update.");
   }
 
-  // Verify the live controls that drive the interactive comparison.
   const lab = home.locator("[data-vr-lab]");
-  await home.locator('[data-vr-temp="cold"]').click();
-  if (await lab.getAttribute("data-temperature") !== "cold") {
-    console.error("Cold temperature view did not activate.");
-    failures++;
-  }
-  await home.locator('[data-vr-fit="neck"]').click();
-  if (await lab.getAttribute("data-fit") !== "neck") {
-    console.error("Neck/shoulder placement did not activate.");
-    failures++;
-  }
   await home.locator("[data-vr-shake]").click();
-  if (!(await lab.evaluate(el => el.classList.contains("is-shaking")))) {
-    console.error("Shake action did not activate the movement state.");
-    failures++;
+  if (await slider.inputValue() !== "12") {
+    fail("Comparison shake action did not set the expected tilt.");
   }
   await home.locator("[data-vr-reset]").click();
-  if (await home.locator("#vr-angle").inputValue() !== "0") {
-    console.error("Reset button did not return the angle to zero.");
-    failures++;
+  if (await slider.inputValue() !== "0") {
+    fail("Comparison reset did not return the tilt to zero.");
   }
-  await home.locator('[data-vr-temp="warm"]').click();
-  if (await lab.getAttribute("data-temperature") !== "warm") {
-    console.error("Warm temperature view did not activate.");
-    failures++;
+  if (await lab.locator("[data-vr-sim-status]").count() !== 1) {
+    fail("Comparison live status is missing.");
   }
-  await home.locator("[data-vr-compare-choice]").selectOption("heat");
-  if (!(await home.locator("[data-vr-mobile-alt-name]").textContent()).includes("Värmeflaska")) {
-    console.error("Mobile comparison selector did not update the alternative.");
-    failures++;
-  }
-  const svgNeck = home.locator('[data-vr-svg="divided"]');
-  await home.locator("#vr-angle").evaluate(el => {
-    el.value = "28";
-    el.dispatchEvent(new Event("input", { bubbles: true }));
-  });
-  const tilt = await svgNeck.evaluate(el => el.style.getPropertyValue("--vr-tilt"));
-  if (tilt !== "28deg") {
-    console.error("Tilt slider stopped affecting the curved placement.");
-    failures++;
-  }
-  await home.locator('[data-vr-layer="inner"]').click();
-  if (!(await home.locator("[data-vr-layer-title]").textContent()).includes("innerkudde")) {
-    console.error("Inner cushion layer details did not update.");
-    failures++;
-  }
-  await home.locator('[data-vr-scenario="local"]').click();
-  if (!(await home.locator("#vr-quote-note").inputValue()).includes("lokalt sydd")) {
-    console.error("Scenario selection did not prefill the inquiry note.");
-    failures++;
-  }
-  await home.locator("#vr-quantity").selectOption("2");
-  if (!(await home.locator("[data-vr-total]").textContent()).includes("498")) {
-    console.error("Two-item price total is incorrect.");
-    failures++;
-  }
-  await home.locator("#vr-quantity").selectOption("3");
-  const extra = home.locator("[data-vr-quantity-extra]");
-  await extra.fill("5");
-  if (!(await home.locator("[data-vr-total]").textContent()).includes("1 245") &&
-      !(await home.locator("[data-vr-total]").textContent()).includes("1 245")) {
-    console.error("Custom 3+ quantity total is incorrect.");
-    failures++;
-  }
-  const mailto = await home.locator("[data-vr-mailto]").getAttribute("href");
-  if (!mailto?.startsWith("mailto:vetero.uf@gmail.com") || !decodeURIComponent(mailto).includes("Antal: 5")) {
-    console.error("Generated email link does not include the recipient and selected quantity.");
-    failures++;
-  }
-  try {
-    await homeContext.grantPermissions(["clipboard-read", "clipboard-write"]);
-    await home.locator("[data-vr-copy]").click();
-    const copied = await home.evaluate(() => navigator.clipboard.readText());
-    if (!copied.includes("vetero.uf@gmail.com") || !copied.includes("Antal: 5")) {
-      console.error("Copy button did not copy the full inquiry.");
-      failures++;
-    }
-  } catch (error) {
-    console.error("Copy inquiry browser test failed: " + error.message);
-    failures++;
+
+  if (homeErrors.length) {
+    for (const message of homeErrors) fail("Homepage JavaScript error: " + message);
   }
   await homeContext.close();
 } finally {
@@ -234,7 +188,7 @@ try {
 }
 
 if (failures) {
-  console.error(`Website quality checks failed: ${failures} issue(s).`);
+  console.error("Website browser checks failed: " + failures + " issue(s).");
   process.exit(1);
 }
-console.log("Responsive screenshots, navigation, keyboard interaction and axe checks passed.");
+console.log("Responsive screenshots, horizontal overflow, menu keyboard support, current comparison controls, order email/copy fallback, and axe checks passed.");

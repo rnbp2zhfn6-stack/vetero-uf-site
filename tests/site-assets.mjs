@@ -94,8 +94,20 @@ for (const file of [
 
 const orderScript = fs.readFileSync("js/site-config.js", "utf8");
 const productHtml = fs.readFileSync("product.html", "utf8");
-if (!/window\.location\.href\s*=\s*"mailto:"\s*\+\s*config\.email/i.test(orderScript)) {
-  fail("Order inquiry must open the visitor's own email app through mailto.");
+if (!/window\.location\.href\s*=\s*currentInquiry\.mailto/i.test(orderScript)) {
+  fail("Order inquiry must open the visitor's email app using the generated mailto URL.");
+}
+for (const required of ["data-order-mailto", "data-copy-order", "data-copy-order-status"]) {
+  if (!productHtml.includes(required)) fail("Order inquiry is missing fallback control " + required + ".");
+}
+if (!/navigator\.clipboard\.writeText/.test(orderScript) || !/execCommand\("copy"\)/.test(orderScript)) {
+  fail("Order inquiry must include clipboard and legacy copy fallbacks.");
+}
+if (!/mejlet skickas inte automatiskt/i.test(productHtml)) {
+  fail("Order inquiry must clearly explain that the customer sends the email manually.");
+}
+if (/customer-reviews-section|4,8 av 5|Marika · Kund|Frida · Kund|Inga-Lil · Kund/i.test(productHtml)) {
+  fail("Unverified customer testimonials or ratings must not be published.");
 }
 if (/\bfetch\s*\(|XMLHttpRequest|navigator\.sendBeacon/i.test(orderScript)) {
   fail("Order inquiry must not send customer data automatically to an external service.");
@@ -122,9 +134,10 @@ for (const required of [
 }
 for (const required of [
   "createGrains",
-  "movePlain",
-  "moveDivided",
-  "rotateSvg",
+  "prepareSvg",
+  "setFromSlider",
+  "setTarget",
+  "function render",
   'svg.setAttribute("viewBox"',
   'querySelector("[data-vr-lab]")'
 ]) {
