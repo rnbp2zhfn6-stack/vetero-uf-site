@@ -129,6 +129,43 @@ try {
         if (!copyStatus?.includes("Förfrågan är kopierad")) {
           fail("Order copy fallback did not announce success to assistive technology.");
         }
+
+        const giftMailLink = page.locator("[data-gift-mailto]");
+        const giftHref = await giftMailLink.getAttribute("href");
+        let decodedGift = "";
+        try { decodedGift = decodeURIComponent(giftHref || ""); } catch {}
+        for (const required of [
+          "mailto:vetero.uf@gmail.com",
+          "Julklappsförfrågan",
+          "Pris per kudde: 249 kr",
+          "Antal: [fyll i]",
+          "Namn: [fyll i]",
+          "fraktkostnad",
+          "beräknad leverans"
+        ]) {
+          if (!decodedGift.includes(required)) {
+            fail("Gift email link is missing: " + required);
+          }
+        }
+
+        await page.locator("[data-copy-gift]").click();
+        const copiedGift = await page.evaluate(() => navigator.clipboard.readText());
+        for (const required of [
+          "vetero.uf@gmail.com",
+          "Julklappsförfrågan",
+          "Pris per kudde: 249 kr",
+          "Antal: [fyll i]",
+          "fraktkostnad",
+          "beräknad leverans"
+        ]) {
+          if (!copiedGift.includes(required)) {
+            fail("Copied gift email template is missing: " + required);
+          }
+        }
+        const giftStatus = await page.locator("[data-gift-copy-status]").textContent();
+        if (!giftStatus?.includes("Mejlmallen är kopierad")) {
+          fail("Gift copy fallback did not announce success.");
+        }
       }
 
       if (pageErrors.length) {
