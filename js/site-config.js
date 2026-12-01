@@ -152,6 +152,62 @@
     copyButton?.addEventListener("click", copyInquiry);
   });
 
+  // Reusable gift inquiry: both mailto and clipboard use the same verified template.
+  const giftSubject = "Julklappsförfrågan – VeteRo";
+  const giftBody = [
+    "Hej VeteRo!", "",
+    "Jag är intresserad av VeteRo som julklapp.", "",
+    "Pris per kudde: " + priceLabel,
+    "Antal: [fyll i]",
+    "Namn: [fyll i]",
+    "E-post: [fyll i]",
+    "Meddelande: [valfritt]",
+    "",
+    "Kan ni återkomma med aktuell tillgänglighet, fraktkostnad, totalpris och beräknad leverans?",
+    "",
+    "Jag bekräftar köpet först när jag fått informationen.",
+    "",
+    "Vänliga hälsningar",
+    "[ditt namn]"
+  ].join("\n");
+  const giftMailto = "mailto:" + config.email +
+    "?subject=" + encodeURIComponent(giftSubject) +
+    "&body=" + encodeURIComponent(giftBody);
+  const giftCopyText = "Till: " + config.email + "\nÄmne: " + giftSubject + "\n\n" + giftBody;
+  const giftLink = document.querySelector("[data-gift-mailto]");
+  const giftCopyButton = document.querySelector("[data-copy-gift]");
+  const giftCopyStatus = document.querySelector("[data-gift-copy-status]");
+
+  if (giftLink) giftLink.href = giftMailto;
+  if (giftCopyButton) {
+    giftCopyButton.disabled = false;
+    giftCopyButton.addEventListener("click", async () => {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(giftCopyText);
+        } else {
+          const field = document.createElement("textarea");
+          field.value = giftCopyText;
+          field.setAttribute("readonly", "");
+          field.style.position = "fixed";
+          field.style.opacity = "0";
+          document.body.appendChild(field);
+          field.select();
+          const copied = document.execCommand("copy");
+          field.remove();
+          if (!copied) throw new Error("Kunde inte kopiera");
+        }
+        if (giftCopyStatus) {
+          giftCopyStatus.textContent = "Mejlmallen är kopierad. Klistra in den i ett nytt mejl till " + config.email + " och fyll i dina uppgifter.";
+        }
+      } catch (error) {
+        if (giftCopyStatus) {
+          giftCopyStatus.textContent = "Kunde inte kopiera automatiskt. Mejla oss på " + config.email + ".";
+        }
+      }
+    });
+  }
+
   document.querySelectorAll("[data-order-link]").forEach(link => {
     const subject = encodeURIComponent("Köpförfrågan – VeteRo (" + priceLabel + ")");
     const body = encodeURIComponent(
