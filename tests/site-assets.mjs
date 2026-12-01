@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const pages = ["index.html", "product.html", "villkor.html", "integritet.html"];
+const pages = ["index.html", "product.html", "villkor.html", "integritet.html", "qr-kod.html"];
 const sourceFiles = [
   ...pages,
   ...fs.readdirSync("js").filter(file => file.endsWith(".js")).map(file => path.join("js", file)),
@@ -87,13 +87,39 @@ for (const file of [
   "assets/vetero-product-main.webp",
   "assets/vetero-julmarknad.webp",
   "assets/vetero-team.webp",
-  "assets/vetero-logo.png"
+  "assets/vetero-brand-logo.jpg"
 ]) {
   if (!fs.existsSync(file)) fail("Missing local asset " + file);
 }
 
 const orderScript = fs.readFileSync("js/site-config.js", "utf8");
 const productHtml = fs.readFileSync("product.html", "utf8");
+
+for (const page of ["index.html", "product.html", "villkor.html", "integritet.html"]) {
+  const html = fs.readFileSync(page, "utf8");
+  if (!html.includes('src="./assets/vetero-brand-logo.jpg"') ||
+      !html.includes("data-site-brand") ||
+      !html.includes("data-footer-brand")) {
+    fail(page + " must use the official VeteRo logo in both header and footer.");
+  }
+}
+const qrPage = fs.readFileSync("qr-kod.html", "utf8");
+if (!qrPage.includes('src="./assets/vetero-brand-logo.jpg"')) {
+  fail("The printable QR card must use the official VeteRo logo.");
+}
+const homepageHtml = fs.readFileSync("index.html", "utf8");
+if (!homepageHtml.includes('"logo": "https://veterouf.com/assets/vetero-brand-logo.jpg"')) {
+  fail("Organization metadata must point to the official VeteRo logo.");
+}
+if (/customer-reviews-section|Det säger de som köpt VeteRo|4,8 av 5|Omdömena kommer från kunder/i.test(productHtml)) {
+  fail("Unverified customer ratings or review introduction must not be published.");
+}
+for (const required of ["data-gift-mailto", "data-copy-gift", "data-gift-copy-status"]) {
+  if (!productHtml.includes(required)) fail("Christmas inquiry is missing " + required + ".");
+}
+for (const required of ["Julklappsförfrågan", "Pris per kudde", "data-gift-mailto", "data-copy-gift"]) {
+  if (!orderScript.includes(required)) fail("Gift inquiry template is missing " + required + ".");
+}
 if (!/window\.location\.href\s*=\s*currentInquiry\.mailto/i.test(orderScript)) {
   fail("Order inquiry must open the visitor's email app using the generated mailto URL.");
 }
