@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const pages = ["index.html", "product.html", "villkor.html", "integritet.html", "qr-kod.html"];
+const pages = ["index.html", "product.html", "villkor.html", "integritet.html", "qr-kod.html", "404.html"];
 const sourceFiles = [
   ...pages,
   ...fs.readdirSync("js").filter(file => file.endsWith(".js")).map(file => path.join("js", file)),
@@ -106,6 +106,10 @@ for (const page of ["index.html", "product.html", "villkor.html", "integritet.ht
 const qrPage = fs.readFileSync("qr-kod.html", "utf8");
 if (!qrPage.includes('src="./assets/vetero-brand-logo.jpg"')) {
   fail("The printable QR card must use the official VeteRo logo.");
+}
+const notFoundPage = fs.readFileSync("404.html", "utf8");
+if (!notFoundPage.includes('src="./assets/vetero-brand-logo.jpg"')) {
+  fail("The 404 page must use the official VeteRo logo.");
 }
 const homepageHtml = fs.readFileSync("index.html", "utf8");
 if (!homepageHtml.includes('"logo": "https://veterouf.com/assets/vetero-brand-logo.jpg"')) {
