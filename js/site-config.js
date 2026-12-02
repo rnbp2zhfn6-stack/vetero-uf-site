@@ -152,6 +152,60 @@
     copyButton?.addEventListener("click", copyInquiry);
   });
 
+  const giftSubject = "Julklappsförfrågan – VeteRo";
+  const giftBody = [
+    "Hej VeteRo!",
+    "",
+    "Jag är intresserad av att köpa en VeteRo-vetekudde som julklapp.",
+    "",
+    "Kan ni återkomma med information om:",
+    "- om produkten finns tillgänglig just nu",
+    "- totalpris inklusive eventuell frakt",
+    "- beräknad leverans eller möjlighet till upphämtning",
+    "- om presentinslagning eller en personlig hälsning kan ordnas",
+    "",
+    "Produkt: VeteRo vetekudde med knytband, 15 × 60 cm",
+    "Pris: 249 kr",
+    "",
+    "Jag vill gärna få informationen innan jag bestämmer mig.",
+    "",
+    "Namn:",
+    "Vänliga hälsningar"
+  ].join("\n");
+  const giftMailto = "mailto:" + config.email +
+    "?subject=" + encodeURIComponent(giftSubject) +
+    "&body=" + encodeURIComponent(giftBody);
+  const giftCopyText = "Till: " + config.email + "\nÄmne: " + giftSubject + "\n\n" + giftBody;
+
+  document.querySelectorAll("[data-gift-mailto]").forEach(link => {
+    link.href = giftMailto;
+  });
+
+  document.querySelectorAll("[data-copy-gift]").forEach(button => {
+    const status = document.querySelector("[data-gift-status]");
+    button.addEventListener("click", async () => {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(giftCopyText);
+        } else {
+          const field = document.createElement("textarea");
+          field.value = giftCopyText;
+          field.setAttribute("readonly", "");
+          field.style.position = "fixed";
+          field.style.opacity = "0";
+          document.body.appendChild(field);
+          field.select();
+          const copied = document.execCommand("copy");
+          field.remove();
+          if (!copied) throw new Error("Kunde inte kopiera mejlmallen");
+        }
+        if (status) status.textContent = "Mejlmallen är kopierad. Klistra in den i ett nytt mejl och fyll i ditt namn innan du skickar.";
+      } catch (error) {
+        if (status) status.textContent = "Kunde inte kopiera automatiskt. Mejla oss på " + config.email + ".";
+      }
+    });
+  });
+
   document.querySelectorAll("[data-order-link]").forEach(link => {
     const subject = encodeURIComponent("Köpförfrågan – VeteRo (" + priceLabel + ")");
     const body = encodeURIComponent(

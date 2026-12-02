@@ -92,6 +92,10 @@ try {
           .analyze();
         const serious = axeResults.violations.filter(issue => ["critical", "serious"].includes(issue.impact));
         for (const issue of serious) {
+          for (const node of issue.nodes) {
+            console.error("AXE NODE " + pageInfo.path + " " + issue.id + ": " +
+              JSON.stringify({ target: node.target, html: node.html, failureSummary: node.failureSummary }));
+          }
           fail("axe " + pageInfo.path + ": " + issue.id + " – " + issue.help +
             " (" + issue.nodes.length + " node(s))");
         }
@@ -128,6 +132,35 @@ try {
         const copyStatus = await page.locator("[data-copy-order-status]").textContent();
         if (!copyStatus?.includes("Förfrågan är kopierad")) {
           fail("Order copy fallback did not announce success to assistive technology.");
+        }
+
+        const giftLink = page.locator("[data-gift-mailto]");
+        const giftHref = await giftLink.getAttribute("href");
+        let decodedGift = "";
+        try { decodedGift = decodeURIComponent(giftHref || ""); } catch {}
+        for (const required of [
+          "mailto:vetero.uf@gmail.com",
+          "Julklappsförfrågan – VeteRo",
+          "presentinslagning",
+          "personlig hälsning",
+          "249 kr"
+        ]) {
+          if (!decodedGift.includes(required)) fail("Gift mail link is missing: " + required);
+        }
+        await page.locator("[data-copy-gift]").click();
+        const copiedGift = await page.evaluate(() => navigator.clipboard.readText());
+        for (const required of [
+          "Till: vetero.uf@gmail.com",
+          "Ämne: Julklappsförfrågan – VeteRo",
+          "presentinslagning",
+          "personlig hälsning",
+          "249 kr"
+        ]) {
+          if (!copiedGift.includes(required)) fail("Gift copy fallback is missing: " + required);
+        }
+        const giftStatus = await page.locator("[data-gift-status]").textContent();
+        if (!giftStatus?.includes("Mejlmallen är kopierad")) {
+          fail("Gift copy fallback did not announce success.");
         }
       }
 

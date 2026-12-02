@@ -96,3 +96,17 @@ Inga mejl, DMs, inlägg, annonser eller utskick skapas eller publiceras automati
 - Automatiska tillgångs- och webbläsartester har uppdaterats för nuvarande jämförelse och nuvarande orderflöde.
 - Manuell kontroll krävs fortfarande på riktiga iOS-, Android- och datorwebbläsare. CI kan verifiera att mejlutkastets länk byggs korrekt och att reservkopieringen fungerar, men kan inte garantera att en besökares lokala e-postapp är konfigurerad eller att personen trycker på Skicka.
 - Separat kvarstående domäninställning: kontrollen 1 december visade att \`http://veterouf.com/\` fortfarande svarade utan omdirigering till HTTPS. Slå på/verifiera **Enforce HTTPS** i GitHub Pages-inställningarna. Inga DNS- eller kontoinställningar har ändrats av den här kodändringen.
+
+
+## Uppdatering – varumärke, produkttexter och julklappsflöde, 2 december 2026
+
+- Sidhuvudet på startsidan, produktsidan, villkoren och integritetssidan använder den befintliga filen `assets/vetero-logo.png`, som innehåller både kuddarna och VeteRo UF-ordmärket.
+- Sidfoten, QR-sidan, 404-sidan och Organization.logo använder samma befintliga logotypfil. Webbläsarikonen är en förenklad kuddeikon i samma färgpalett.
+- Generatorn för delningsbilden använder nu den befintliga logotypen `assets/vetero-logo.png`. Den redan publicerade PNG-bilden har inte ersatts av den här kodändringen.
+- Den gamla recensionssektionen finns inte i produktsidans HTML. Kontrollerna förbjuder återkomst av rubriken, snittbetyget och recensionstexten.
+- Produktens introduktion har kortats till en kort förklaring av vad en vetekudde är. Upprepade materialargument och upprepade användningskort har tagits bort.
+- Produktens FAQ har kortats: säkerhetsavsnittet svarar på uppvärmningsfrågan och köppanelen svarar på pris-/fraktfrågor, så de frågorna upprepas inte i FAQ.
+- Julklappssektionen har en färdig mejlmall med frågor om aktuell tillgänglighet, totalpris, leverans/upphämtning och om presentinslagning eller en hälsning kan ordnas. Det finns både öppna-mejl- och kopiera-mall-funktion.
+- Mallen lovar inte presentinslagning, lagerstatus eller leveransdatum. Kunden måste själv skicka mejlet.
+- Automatisk kontroll validerar logotypresurserna som faktiskt finns, frånvaro av recensionscopy och julklappsmejlets innehåll/kopiering. Felaktiga hänvisningar till saknade split-logotyper är nu borttagna.
+- Ändringarna är gjorda i granskningsgrenen `refresh/brand-logo-and-gift-mail-2026-12-01`; riktiga bilduppdateringar och publicering behöver verifieras i CI innan de slås ihop.

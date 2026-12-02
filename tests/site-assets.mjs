@@ -109,6 +109,23 @@ if (!/mejlet skickas inte automatiskt/i.test(productHtml)) {
 if (/customer-reviews-section|4,8 av 5|Marika · Kund|Frida · Kund|Inga-Lil · Kund/i.test(productHtml)) {
   fail("Unverified customer testimonials or ratings must not be published.");
 }
+if (/Det säger de som köpt VeteRo|Omdömena kommer från kunder som köpt VeteRo|4,8 av 5 i snitt/i.test(productHtml)) {
+  fail("Old customer-review copy must not be published.");
+}
+for (const page of ["index.html", "product.html", "villkor.html", "integritet.html", "404.html", "qr-kod.html"]) {
+  const html = fs.readFileSync(page, "utf8");
+  if (!html.includes("./assets/vetero-logo.png")) fail(page + " is missing the supplied VeteRo logo.");
+  if (!html.includes("./favicon.svg")) fail(page + " is missing the VeteRo cushion favicon.");
+  for (const retiredAsset of ["vetero-logo-full.webp", "vetero-wordmark.webp", "vetero-pillow-mark.webp", "vetero-favicon.png"]) {
+    if (html.includes(retiredAsset)) fail(page + " references non-existent split logo asset " + retiredAsset + ".");
+  }
+}
+for (const required of ["data-gift-mailto", "data-copy-gift", "data-gift-status"]) {
+  if (!productHtml.includes(required)) fail("Christmas inquiry is missing " + required + ".");
+}
+for (const required of ["Julklappsförfrågan – VeteRo", "presentinslagning", "personlig hälsning", "möjlighet till upphämtning"]) {
+  if (!orderScript.includes(required)) fail("Christmas email template is missing " + required + ".");
+}
 if (/\bfetch\s*\(|XMLHttpRequest|navigator\.sendBeacon/i.test(orderScript)) {
   fail("Order inquiry must not send customer data automatically to an external service.");
 }
@@ -188,3 +205,8 @@ for (const [index, entry] of sitemapEntries.entries()) {
 
 if (process.exitCode) process.exit(1);
 console.log("Local assets, image dimensions, alt text, and 1200x630 social preview passed.");
+
+const socialGenerator = fs.readFileSync("scripts/render-social-card.py", "utf8");
+if (!socialGenerator.includes('LOGO = ROOT / "assets" / "vetero-logo.png"')) {
+  fail("Social-card generator must use the existing supplied VeteRo logo.");
+}
