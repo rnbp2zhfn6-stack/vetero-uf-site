@@ -125,7 +125,7 @@ try {
         if (total !== "498 kr" || !shownTotal?.includes("498 kr")) {
           fail("Order form did not update the total product price for two cushions.");
         }
-        if (!(await page.locator("#order-privacy").isRequired())) {
+        if ((await page.locator("#order-privacy").getAttribute("required")) === null) {
           fail("Order form must require acknowledgement of the privacy information.");
         }
 
