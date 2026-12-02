@@ -92,6 +92,10 @@ try {
           .analyze();
         const serious = axeResults.violations.filter(issue => ["critical", "serious"].includes(issue.impact));
         for (const issue of serious) {
+          for (const node of issue.nodes) {
+            console.error("AXE NODE " + pageInfo.path + " " + issue.id + ": " +
+              JSON.stringify({ target: node.target, html: node.html, failureSummary: node.failureSummary }));
+          }
           fail("axe " + pageInfo.path + ": " + issue.id + " – " + issue.help +
             " (" + issue.nodes.length + " node(s))");
         }
