@@ -115,16 +115,6 @@
     });
   });
 
-  document.querySelectorAll("[data-order-link]").forEach(link => {
-    const subject = encodeURIComponent("Köpförfrågan – VeteRo (" + priceLabel + ")");
-    const body = encodeURIComponent(
-      "Hej!\n\nJag vill göra en köpförfrågan för VeteRo-vetekudden (" + priceLabel + ").\n\n" +
-      "Kan ni återkomma med tillgänglighet, totalpris inklusive eventuell frakt, betalningssätt och beräknad leverans?\n\n" +
-      "Jag bekräftar köpet först när jag fått informationen.\n\nHälsningar"
-    );
-    link.href = "mailto:" + config.email + "?subject=" + subject + "&body=" + body;
-  });
-
   async function copyEmail(button) {
     const status = button.parentElement?.querySelector("[data-copy-status]") || button.nextElementSibling;
     try {
