@@ -94,17 +94,24 @@ for (const file of [
 
 const orderScript = fs.readFileSync("js/site-config.js", "utf8");
 const productHtml = fs.readFileSync("product.html", "utf8");
-if (!/window\.location\.href\s*=\s*currentInquiry\.mailto/i.test(orderScript)) {
-  fail("Order inquiry must open the visitor's email app using the generated mailto URL.");
+if (!/action="https:\/\/formsubmit\.co\/vetero\.uf@gmail\.com"/.test(productHtml) ||
+    !/id="order-request"[^>]*method="POST"/.test(productHtml) ||
+    !productHtml.includes('name="_next" value="https://veterouf.com/tack.html"') ||
+    !productHtml.includes('name="_honey"') ||
+    !productHtml.includes('name="_autoresponse"') ||
+    !/id="order-name"[^>]*required/.test(productHtml) ||
+    !/id="order-email"[^>]*required/.test(productHtml) ||
+    !/id="order-privacy"[^>]*required/.test(productHtml)) {
+  fail("Product inquiry must use the configured POST backend, thank-you page, honeypot and required fields.");
 }
-for (const required of ["data-order-mailto", "data-copy-order", "data-copy-order-status"]) {
-  if (!productHtml.includes(required)) fail("Order inquiry is missing fallback control " + required + ".");
+if (!orderScript.includes("data-order-quantity") ||
+    !orderScript.includes("data-order-subtotal-label") ||
+    /currentInquiry\.mailto|data-order-mailto/.test(orderScript)) {
+  fail("Order script should only calculate the subtotal; submissions go through the form backend.");
 }
-if (!/navigator\.clipboard\.writeText/.test(orderScript) || !/execCommand\("copy"\)/.test(orderScript)) {
-  fail("Order inquiry must include clipboard and legacy copy fallbacks.");
-}
-if (!/mejlet skickas inte automatiskt/i.test(productHtml)) {
-  fail("Order inquiry must clearly explain that the customer sends the email manually.");
+if (!fs.existsSync("tack.html") ||
+    !fs.readFileSync("integritet.html", "utf8").includes("FormSubmit")) {
+  fail("The thank-you page and third-party processing disclosure are required.");
 }
 if (/customer-reviews-section|4,8 av 5|Marika · Kund|Frida · Kund|Inga-Lil · Kund/i.test(productHtml)) {
   fail("Unverified customer testimonials or ratings must not be published.");
