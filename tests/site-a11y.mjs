@@ -109,29 +109,24 @@ try {
         await email.fill("test@example.com");
         await message.fill("Testmeddelande från automatisk kontroll.");
 
-        const mailLink = page.locator("[data-order-mailto]");
-        const mailto = await mailLink.getAttribute("href");
-        let decodedMailto = "";
-        try { decodedMailto = decodeURIComponent(mailto || ""); } catch {}
-        if (!mailto?.startsWith("mailto:vetero.uf@gmail.com?") ||
-            !decodedMailto.includes("Testköpare") ||
-            !decodedMailto.includes("test@example.com") ||
-            !decodedMailto.includes("Testmeddelande från automatisk kontroll.")) {
-          fail("Order form did not generate a complete mailto fallback with the entered details.");
+        const form = page.locator("#order-request");
+        const formAction = await form.getAttribute("action");
+        const formMethod = await form.getAttribute("method");
+        if (formAction !== "https://formsubmit.co/vetero.uf@gmail.com" ||
+            formMethod?.toLowerCase() !== "post") {
+          fail("Order form does not use the configured POST form backend.");
         }
-
-        await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-        await page.locator("[data-copy-order]").click();
-        const copied = await page.evaluate(() => navigator.clipboard.readText());
-        if (!copied.includes("vetero.uf@gmail.com") ||
-            !copied.includes("Testköpare") ||
-            !copied.includes("test@example.com") ||
-            !copied.includes("Testmeddelande från automatisk kontroll.")) {
-          fail("Order copy fallback did not copy the full inquiry.");
+        await page.locator("#order-name").fill("Testköpare");
+        await page.locator("#order-email").fill("test@example.com");
+        await page.locator("#order-message").fill("Testmeddelande från automatisk kontroll.");
+        await page.locator("#order-quantity").selectOption("2");
+        const total = await page.locator("[data-order-subtotal]").inputValue();
+        const shownTotal = await page.locator("[data-order-subtotal-label]").textContent();
+        if (total !== "498 kr" || !shownTotal?.includes("498 kr")) {
+          fail("Order form did not update the total product price for two cushions.");
         }
-        const copyStatus = await page.locator("[data-copy-order-status]").textContent();
-        if (!copyStatus?.includes("Förfrågan är kopierad")) {
-          fail("Order copy fallback did not announce success to assistive technology.");
+        if ((await page.locator("#order-privacy").getAttribute("required")) === null) {
+          fail("Order form must require acknowledgement of the privacy information.");
         }
 
         const giftLink = page.locator("[data-gift-mailto]");

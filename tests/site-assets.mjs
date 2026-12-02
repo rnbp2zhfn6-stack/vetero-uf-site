@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const pages = ["index.html", "product.html", "villkor.html", "integritet.html"];
+const pages = ["index.html", "product.html", "villkor.html", "integritet.html", "tack.html"];
 const sourceFiles = [
   ...pages,
   ...fs.readdirSync("js").filter(file => file.endsWith(".js")).map(file => path.join("js", file)),
@@ -94,17 +94,24 @@ for (const file of [
 
 const orderScript = fs.readFileSync("js/site-config.js", "utf8");
 const productHtml = fs.readFileSync("product.html", "utf8");
-if (!/window\.location\.href\s*=\s*currentInquiry\.mailto/i.test(orderScript)) {
-  fail("Order inquiry must open the visitor's email app using the generated mailto URL.");
+if (!/action="https:\/\/formsubmit\.co\/vetero\.uf@gmail\.com"/.test(productHtml) ||
+    !/id="order-request"[^>]*method="POST"/.test(productHtml) ||
+    !productHtml.includes('name="_next" value="https://veterouf.com/tack.html"') ||
+    !productHtml.includes('name="_honey"') ||
+    !productHtml.includes('name="_autoresponse"') ||
+    !/id="order-name"[^>]*required/.test(productHtml) ||
+    !/id="order-email"[^>]*required/.test(productHtml) ||
+    !/id="order-privacy"[^>]*required/.test(productHtml)) {
+  fail("Product inquiry must use the configured POST backend, thank-you page, honeypot and required fields.");
 }
-for (const required of ["data-order-mailto", "data-copy-order", "data-copy-order-status"]) {
-  if (!productHtml.includes(required)) fail("Order inquiry is missing fallback control " + required + ".");
+if (!orderScript.includes("data-order-quantity") ||
+    !orderScript.includes("data-order-subtotal-label") ||
+    /currentInquiry\.mailto|data-order-mailto/.test(orderScript)) {
+  fail("Order script should only calculate the subtotal; submissions go through the form backend.");
 }
-if (!/navigator\.clipboard\.writeText/.test(orderScript) || !/execCommand\("copy"\)/.test(orderScript)) {
-  fail("Order inquiry must include clipboard and legacy copy fallbacks.");
-}
-if (!/mejlet skickas inte automatiskt/i.test(productHtml)) {
-  fail("Order inquiry must clearly explain that the customer sends the email manually.");
+if (!fs.existsSync("tack.html") ||
+    !fs.readFileSync("integritet.html", "utf8").includes("FormSubmit")) {
+  fail("The thank-you page and third-party processing disclosure are required.");
 }
 if (/customer-reviews-section|4,8 av 5|Marika · Kund|Frida · Kund|Inga-Lil · Kund/i.test(productHtml)) {
   fail("Unverified customer testimonials or ratings must not be published.");
@@ -126,13 +133,17 @@ for (const required of ["data-gift-mailto", "data-copy-gift", "data-gift-status"
 for (const required of ["Julklappsförfrågan – VeteRo", "presentinslagning", "personlig hälsning", "möjlighet till upphämtning"]) {
   if (!orderScript.includes(required)) fail("Christmas email template is missing " + required + ".");
 }
-if (/\bfetch\s*\(|XMLHttpRequest|navigator\.sendBeacon/i.test(orderScript)) {
-  fail("Order inquiry must not send customer data automatically to an external service.");
-}
-if (!/data-order-request/.test(productHtml) ||
+if (!/action="https:\/\/formsubmit\.co\/vetero\.uf@gmail\.com"/.test(productHtml) ||
+    !/id="order-request"[^>]*method="POST"/.test(productHtml) ||
+    !productHtml.includes('name="_next" value="https://veterouf.com/tack.html"') ||
+    !productHtml.includes('name="_honey"') ||
     !/id="order-name"[^>]*required/.test(productHtml) ||
-    !/id="order-email"[^>]*required/.test(productHtml)) {
-  fail("Product order inquiry must retain required name and email fields.");
+    !/id="order-email"[^>]*required/.test(productHtml) ||
+    !/id="order-privacy"[^>]*required/.test(productHtml)) {
+  fail("Product inquiry must use the configured POST backend, thank-you page, honeypot and required fields.");
+}
+if (!fs.readFileSync("integritet.html", "utf8").includes("FormSubmit")) {
+  fail("Privacy page must disclose the external form processing service.");
 }
 
 const simulatorScript = fs.readFileSync("js/vetero-compare.js", "utf8");
@@ -142,7 +153,6 @@ for (const required of [
   'data-vr-svg="plain"',
   'data-vr-svg="divided"',
   'data-vr-angle',
-  'data-vr-shake',
   'data-vr-reset',
   'clip-path="url(#vr-plain-clip)"',
   'clip-path="url(#vr-vetero-clip)"'
@@ -189,9 +199,10 @@ if (!homepage.includes('src="./js/vetero-compare.js')) {
   fail("Interactive comparison script is not loaded by the homepage.");
 }
 
-if (!homepage.includes('<h2 id="vr-lab-title">Vetet på rymmen?</h2>') ||
-    !homepage.includes('data-vr-shake>Kör kornkaos!</button>')) {
-  fail("The comparison's Kornkaos interaction is missing its playful heading or test button.");
+if (!homepage.includes('<h2 id="vr-lab-title">Därför har VeteRo sydda fack</h2>') ||
+    homepage.includes("Kör kornkaos!") ||
+    simulatorScript.includes("data-vr-shake")) {
+  fail("The comparison should use the simplified construction heading and no shake animation.");
 }
 
 const sitemap = fs.readFileSync("sitemap.xml", "utf8");
@@ -209,4 +220,10 @@ console.log("Local assets, image dimensions, alt text, and 1200x630 social previ
 const socialGenerator = fs.readFileSync("scripts/render-social-card.py", "utf8");
 if (!socialGenerator.includes('LOGO = ROOT / "assets" / "vetero-logo.png"')) {
   fail("Social-card generator must use the existing supplied VeteRo logo.");
+}
+
+if (!homepage.includes("material-story-steps") ||
+    !homepage.includes("Fyra elever. Ett gemensamt UF-företag.") ||
+    !homepage.includes("vetero-team.webp")) {
+  fail("Homepage must include the material process and the real VeteRo team.");
 }
