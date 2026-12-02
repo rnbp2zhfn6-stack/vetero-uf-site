@@ -1,16 +1,16 @@
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-OUT = Path("assets/vetero-social-1200x630.png")
+ROOT = Path(__file__).resolve().parents[1]
+LOGO = ROOT / "assets" / "vetero-logo-full.webp"
+OUT = ROOT / "assets" / "vetero-social-1200x630.png"
 OUT.parent.mkdir(parents=True, exist_ok=True)
 
 SCALE = 2
 W, H = 1200, 630
-im = Image.new("RGB", (W * SCALE, H * SCALE), "#F5F2E9")
-draw = ImageDraw.Draw(im)
 
-def s(v):
-    return int(round(v * SCALE))
+def s(value):
+    return int(round(value * SCALE))
 
 def font(path, size):
     try:
@@ -19,64 +19,41 @@ def font(path, size):
         return ImageFont.load_default()
 
 serif = "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"
-serif_bold = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
 sans = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 sans_bold = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
+paper = "#F0EFEB"
 forest = "#354638"
 muted = "#5E685B"
-sage = "#87947B"
-beige = "#DAD3C5"
-soft = "#E9E4D9"
-line = "#CBC6B9"
+line = "#D5D0C5"
 
-# Editorial frame.
-draw.line((s(74), s(82), s(1126), s(82)), fill=line, width=s(1))
-draw.line((s(74), s(549), s(1126), s(549)), fill=line, width=s(1))
+canvas = Image.new("RGB", (W * SCALE, H * SCALE), paper)
+draw = ImageDraw.Draw(canvas)
 
-# Left-hand brand and factual product information.
-draw.text((s(82), s(118)), "VeteRo", font=font(serif, 88), fill=forest)
-draw.text((s(86), s(235)), "Vetekudde med knytband", font=font(serif, 34), fill=forest)
-draw.text((s(86), s(315)), "Sydd i Ulricehamn", font=font(sans, 25), fill=muted)
-draw.text((s(86), s(377)), "15 × 60 cm", font=font(sans, 26), fill=forest)
-draw.text((s(86), s(425)), "249 kr", font=font(sans_bold, 27), fill=forest)
+draw.line((s(68), s(66), s(1132), s(66)), fill=line, width=s(1))
+draw.line((s(68), s(564), s(1132), s(564)), fill=line, width=s(1))
 
-# Small origin label.
-pill = (s(82), s(480), s(388), s(522))
-draw.rounded_rectangle(pill, radius=s(21), fill="#E2E6DA")
-draw.text((s(101), s(489)), "VETERO UF  ·  ULRICEHAMN", font=font(sans_bold, 12), fill=forest)
+logo = Image.open(LOGO).convert("RGBA")
+logo.thumbnail((s(500), s(410)), Image.Resampling.LANCZOS)
+x = s(52) + (s(500) - logo.width) // 2
+y = s(104) + (s(410) - logo.height) // 2
+canvas_rgba = canvas.convert("RGBA")
+canvas_rgba.alpha_composite(logo, (x, y))
+canvas = canvas_rgba.convert("RGB")
+draw = ImageDraw.Draw(canvas)
 
-# Subtle oversized background circle.
-draw.ellipse((s(770), s(-155), s(1260), s(335)), fill=soft)
+draw.line((s(575), s(128), s(575), s(496)), fill=line, width=s(1))
+draw.text((s(640), s(154)), "VETE RO UF  ·  ULRICEHAMN",
+          font=font(sans_bold, 13), fill=forest)
+draw.multiline_text((s(636), s(208)), "Vetekudde med\nknytband",
+                    font=font(serif, 48), fill=forest, spacing=s(7))
+draw.text((s(640), s(366)), "15 × 60 cm", font=font(sans, 24), fill=muted)
+draw.text((s(640), s(414)), "249 kr", font=font(sans_bold, 28), fill=forest)
+draw.text((s(640), s(478)), "Sydd i Ulricehamn",
+          font=font(sans, 18), fill=muted)
 
-# A simple, explicitly illustrative line drawing of the cushion.
-x0, y0, x1, y1 = s(660), s(225), s(1094), s(376)
-draw.rounded_rectangle((x0, y0, x1, y1), radius=s(75), fill="#E4DDCE", outline=sage, width=s(4))
-draw.rounded_rectangle((s(681), s(242), s(1073), s(359)), radius=s(57), outline="#B7AE9D", width=s(2))
-
-# Tie bands at both short ends.
-draw.rounded_rectangle((s(602), s(286), s(679), s(322)), radius=s(18), fill="#AEB79F", outline=forest, width=s(2))
-draw.rounded_rectangle((s(1074), s(286), s(1151), s(322)), radius=s(18), fill="#AEB79F", outline=forest, width=s(2))
-draw.arc((s(575), s(255), s(684), s(341)), start=185, end=335, fill=forest, width=s(6))
-draw.arc((s(1070), s(255), s(1178), s(341)), start=205, end=355, fill=forest, width=s(6))
-
-# One central channel and eight lengthwise sections: explanatory illustration only.
-draw.line((s(697), s(300), s(1057), s(300)), fill="#B2AA99", width=s(2))
-for i in range(1, 8):
-    x = s(697 + i * 45)
-    draw.line((x, s(248), x, s(351)), fill="#B2AA99", width=s(2))
-
-# Small grain motif in the upper-right field.
-grain_x, grain_y = s(903), s(116)
-for ox, oy in [(0, 0), (15, 13), (-10, 25), (7, 39), (-18, 51)]:
-    draw.ellipse((grain_x + s(ox), grain_y + s(oy), grain_x + s(ox + 13), grain_y + s(oy + 25)),
-                 outline=sage, width=s(2))
-draw.line((s(899), s(109), s(890), s(183)), fill=sage, width=s(2))
-
-# Description beneath the drawing.
-draw.text((s(690), s(410)), "Förenklad illustration av kudden", font=font(sans, 17), fill=muted)
-draw.text((s(690), s(445)), "Knytband vid båda kortsidorna · sydda fack", font=font(sans, 15), fill=muted)
-
-im = im.resize((W, H), Image.Resampling.LANCZOS)
-im.save(OUT, format="PNG", optimize=True, compress_level=9)
+canvas = canvas.resize((W, H), Image.Resampling.LANCZOS)
+canvas.convert("P", palette=Image.Palette.ADAPTIVE, colors=256).save(
+    OUT, format="PNG", optimize=True
+)
 print(f"Created {OUT} at {W}x{H} ({OUT.stat().st_size} bytes)")
