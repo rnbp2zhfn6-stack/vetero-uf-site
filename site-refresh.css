@@ -1974,3 +1974,116 @@ body { background: var(--paper); color: var(--ink); }
   .order-fallback-link,
   .order-copy-button { transition: none !important; }
 }
+
+/* Brand refresh: use the supplied VeteRo wordmark and pillow symbol consistently. */
+.brand {
+  flex: 0 0 auto;
+  gap: 9px;
+}
+.brand .brand-pillow-mark {
+  display: block;
+  width: 42px;
+  height: 27px;
+  object-fit: contain;
+}
+.brand .brand-wordmark {
+  display: block;
+  width: 132px;
+  height: 30px;
+  object-fit: contain;
+}
+.footer-brand-logo {
+  display: inline-flex;
+  width: 148px;
+  padding: 5px;
+  border-radius: 2px;
+  background: #F0EFEB;
+  line-height: 0;
+}
+.footer-brand-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.utility-brand-logo {
+  display: block;
+  width: 148px;
+  height: auto;
+  margin: 0 0 18px;
+}
+.qr-brand-logo {
+  display: block;
+  width: min(100%, 190px);
+  height: auto;
+  margin: 0 auto 14px;
+}
+.product-intro-explainer-top {
+  grid-template-columns: minmax(0,1fr);
+  max-width: 860px;
+}
+.product-intro-explainer-top > div {
+  max-width: 720px;
+}
+.product-details-section .product-benefit-grid {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+.product-christmas-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.product-christmas-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.gift-copy-button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border: 1px solid rgba(53,70,56,.34);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--green);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.gift-copy-button:hover {
+  background: rgba(53,70,56,.07);
+}
+.gift-copy-button:focus-visible {
+  outline: 3px solid #87947B;
+  outline-offset: 3px;
+}
+.product-christmas-fineprint {
+  max-width: 540px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+[data-gift-status] {
+  margin: 0;
+  font-size: 11px;
+}
+@media (max-width: 760px) {
+  .brand { gap: 7px; }
+  .brand .brand-pillow-mark { width: 35px; height: 24px; }
+  .brand .brand-wordmark { width: 116px; height: 27px; }
+  .product-details-section .product-benefit-grid {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .product-christmas-actions { width: 100%; }
+  .product-christmas-actions .button,
+  .product-christmas-actions .gift-copy-button { width: 100%; }
+}
+@media (max-width: 370px) {
+  .brand .brand-pillow-mark { width: 30px; height: 21px; }
+  .brand .brand-wordmark { width: 100px; height: 24px; }
+}
