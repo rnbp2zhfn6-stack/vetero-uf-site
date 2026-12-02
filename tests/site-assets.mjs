@@ -87,11 +87,7 @@ for (const file of [
   "assets/vetero-product-main.webp",
   "assets/vetero-julmarknad.webp",
   "assets/vetero-team.webp",
-  "assets/vetero-logo.png",
-  "assets/vetero-logo-full.webp",
-  "assets/vetero-wordmark.webp",
-  "assets/vetero-pillow-mark.webp",
-  "assets/vetero-favicon.png"
+  "assets/vetero-logo.png"
 ]) {
   if (!fs.existsSync(file)) fail("Missing local asset " + file);
 }
@@ -116,12 +112,13 @@ if (/customer-reviews-section|4,8 av 5|Marika · Kund|Frida · Kund|Inga-Lil · 
 if (/Det säger de som köpt VeteRo|Omdömena kommer från kunder som köpt VeteRo|4,8 av 5 i snitt/i.test(productHtml)) {
   fail("Old customer-review copy must not be published.");
 }
-for (const page of ["index.html", "product.html", "villkor.html", "integritet.html"]) {
+for (const page of ["index.html", "product.html", "villkor.html", "integritet.html", "404.html", "qr-kod.html"]) {
   const html = fs.readFileSync(page, "utf8");
-  for (const required of ["vetero-pillow-mark.webp", "vetero-wordmark.webp", "vetero-favicon.png"]) {
-    if (!html.includes(required)) fail(page + " is missing the current VeteRo brand asset " + required + ".");
+  if (!html.includes("./assets/vetero-logo.png")) fail(page + " is missing the supplied VeteRo logo.");
+  if (!html.includes("./favicon.svg")) fail(page + " is missing the VeteRo cushion favicon.");
+  if (/vetero-(?:logo-full|wordmark|pillow-mark|favicon)\\.(?:webp|png)/i.test(html)) {
+    fail(page + " references a non-existent split logo asset.");
   }
-  if (html.includes("./favicon.svg")) fail(page + " still references the old placeholder favicon.");
 }
 for (const required of ["data-gift-mailto", "data-copy-gift", "data-gift-status"]) {
   if (!productHtml.includes(required)) fail("Christmas inquiry is missing " + required + ".");
@@ -208,3 +205,8 @@ for (const [index, entry] of sitemapEntries.entries()) {
 
 if (process.exitCode) process.exit(1);
 console.log("Local assets, image dimensions, alt text, and 1200x630 social preview passed.");
+
+const socialGenerator = fs.readFileSync("scripts/render-social-card.py", "utf8");
+if (!socialGenerator.includes('LOGO = ROOT / "assets" / "vetero-logo.png"')) {
+  fail("Social-card generator must use the existing supplied VeteRo logo.");
+}

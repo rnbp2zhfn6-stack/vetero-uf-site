@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#344337"/><path d="M17 49V15h6v27h23v7H17Z" fill="#f7f5f0"/><path d="M39 45c7-8 9-16 7-25M44 30c-6-2-9-5-11-10M45 25c6-1 9-4 11-9" fill="none" stroke="#b8c5a9" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="33" cy="19" rx="3" ry="5" transform="rotate(-35 33 19)" fill="#d8bb86"/><ellipse cx="56" cy="16" rx="3" ry="5" transform="rotate(40 56 16)" fill="#d8bb86"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="VeteRo">
+  <rect width="64" height="64" rx="14" fill="#F5F2E9"/>
+  <rect x="7" y="9" width="45" height="30" rx="13" fill="#D8CBB6" stroke="#C9B99F" stroke-width="1.2"/>
+  <path d="M12 16c7-5 28-5 35 0M12 32c7 5 28 5 35 0" fill="none" stroke="#F0E8DC" stroke-width="1.8" stroke-linecap="round"/>
+  <rect x="17" y="26" width="40" height="28" rx="12" fill="#A8A49C" stroke="#8E8A83" stroke-width="1.2"/>
+  <path d="M21 33c7-4 23-4 31 0M21 47c7 4 23 4 31 0" fill="none" stroke="#D8D5CF" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

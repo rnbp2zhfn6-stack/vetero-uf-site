@@ -1975,21 +1975,21 @@ body { background: var(--paper); color: var(--ink); }
   .order-copy-button { transition: none !important; }
 }
 
-/* Brand refresh: use the supplied VeteRo wordmark and pillow symbol consistently. */
-.brand {
-  flex: 0 0 auto;
-  gap: 9px;
+/* Complete VeteRo wordmark from the existing repository logo asset. */
+.brand.brand-full-logo {
+  display: flex;
+  flex: 0 0 92px;
+  width: 92px;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  line-height: 0;
 }
-.brand .brand-pillow-mark {
+.brand .brand-full-logo-image {
   display: block;
-  width: 42px;
-  height: 27px;
-  object-fit: contain;
-}
-.brand .brand-wordmark {
-  display: block;
-  width: 132px;
-  height: 30px;
+  width: 92px;
+  height: auto;
+  max-height: 72px;
   object-fit: contain;
 }
 .footer-brand-logo {
@@ -2073,9 +2073,8 @@ body { background: var(--paper); color: var(--ink); }
   font-size: 11px;
 }
 @media (max-width: 760px) {
-  .brand { gap: 7px; }
-  .brand .brand-pillow-mark { width: 35px; height: 24px; }
-  .brand .brand-wordmark { width: 116px; height: 27px; }
+  .brand.brand-full-logo { flex-basis: 78px; width: 78px; }
+  .brand .brand-full-logo-image { width: 78px; max-height: 60px; }
   .product-details-section .product-benefit-grid {
     grid-template-columns: minmax(0,1fr);
   }
@@ -2084,6 +2083,6 @@ body { background: var(--paper); color: var(--ink); }
   .product-christmas-actions .gift-copy-button { width: 100%; }
 }
 @media (max-width: 370px) {
-  .brand .brand-pillow-mark { width: 30px; height: 21px; }
-  .brand .brand-wordmark { width: 100px; height: 24px; }
+  .brand.brand-full-logo { flex-basis: 70px; width: 70px; }
+  .brand .brand-full-logo-image { width: 70px; max-height: 54px; }
 }

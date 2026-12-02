@@ -2,7 +2,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-LOGO = ROOT / "assets" / "vetero-logo-full.webp"
+LOGO = ROOT / "assets" / "vetero-logo.png"
 OUT = ROOT / "assets" / "vetero-social-1200x630.png"
 OUT.parent.mkdir(parents=True, exist_ok=True)
 
