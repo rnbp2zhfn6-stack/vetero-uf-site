@@ -142,6 +142,7 @@ try {
         ]) {
           if (!decodedGift.includes(required)) fail("Gift mail link is missing: " + required);
         }
+        await context.grantPermissions(["clipboard-read", "clipboard-write"]);
         await page.locator("[data-copy-gift]").click();
         const copiedGift = await page.evaluate(() => navigator.clipboard.readText());
         for (const required of [
