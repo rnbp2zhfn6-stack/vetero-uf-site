@@ -2096,8 +2096,8 @@ body { background: var(--paper); color: var(--ink); }
 .material-story-step { display:grid; grid-template-columns:35px minmax(0,1fr); gap:14px; padding:23px 20px 24px; border-right:1px solid rgba(53,70,56,.18); }
 .material-story-step:first-child { padding-left:0; }
 .material-story-step:last-child { padding-right:0; border-right:0; }
-.material-story-number { color:#68765D; font:500 18px/1 Georgia,"Times New Roman",serif; }
-.material-story-label { margin:0 0 9px; color:#536052; font-size:9px; font-weight:750; letter-spacing:.14em; text-transform:uppercase; }
+.material-story-number { color:#354638; font:500 18px/1 Georgia,"Times New Roman",serif; }
+.material-story-label { margin:0 0 9px; color:#354638; font-size:9px; font-weight:750; letter-spacing:.14em; text-transform:uppercase; }
 .material-story-step h3 { margin:0 0 9px; color:var(--green); font:500 clamp(20px,2.2vw,25px)/1.2 Georgia,"Times New Roman",serif; }
 .material-story-step div>p:last-child { margin:0; color:#4F5B4D; font-size:12px; line-height:1.75; }
 .material-story-link { display:inline-flex; gap:10px; margin-top:20px; color:var(--green); font-size:12px; font-weight:700; }
