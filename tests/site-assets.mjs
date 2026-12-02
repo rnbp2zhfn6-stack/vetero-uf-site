@@ -116,8 +116,8 @@ for (const page of ["index.html", "product.html", "villkor.html", "integritet.ht
   const html = fs.readFileSync(page, "utf8");
   if (!html.includes("./assets/vetero-logo.png")) fail(page + " is missing the supplied VeteRo logo.");
   if (!html.includes("./favicon.svg")) fail(page + " is missing the VeteRo cushion favicon.");
-  if (/vetero-(?:logo-full|wordmark|pillow-mark|favicon)\\.(?:webp|png)/i.test(html)) {
-    fail(page + " references a non-existent split logo asset.");
+  for (const retiredAsset of ["vetero-logo-full.webp", "vetero-wordmark.webp", "vetero-pillow-mark.webp", "vetero-favicon.png"]) {
+    if (html.includes(retiredAsset)) fail(page + " references non-existent split logo asset " + retiredAsset + ".");
   }
 }
 for (const required of ["data-gift-mailto", "data-copy-gift", "data-gift-status"]) {
