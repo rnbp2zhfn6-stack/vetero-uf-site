@@ -36,27 +36,25 @@
   </div>
 </header>
 <main class="product-page" id="main-content"><div class="wrap"><nav class="breadcrumbs" aria-label="Brödsmulor"><a href="./index.html">Hem</a> / Produkten</nav>
-<div class="product-intro-explainer product-intro-explainer-top" aria-label="Kort om vetekudden">
-  <div>
-    <h2>Vad är en vetekudde?</h2>
-    <p>En mjuk kudde fylld med vete som kan användas varm eller kall. Följ alltid bruksanvisningen som följer med VeteRo.</p>
-  </div>
+<div class="product-intro-explainer product-intro-explainer-top" aria-label="Kort om VeteRo">
+  <div><p class="eyebrow">Produkten</p><h2>VeteRo är en vetekudde för varm eller kall användning.</h2><p>Örngottet och innerkudden är separata delar. Knytband finns vid båda kortsidorna och innerkudden är indelad i kanaler och fack.</p></div>
 </div>
 <div class="product-layout">
   <div class="gallery product-photo-gallery">
     <figure class="product-real-photo">
       <button class="product-photo-open" type="button" data-lightbox-open aria-label="Visa större bild av VeteRo">
         <img data-product-main src="./assets/vetero-product-main.webp"
-             alt="VeteRo vetekudde med knytband"
+             alt="VeteRo vetekuddar med knytband i beige och rutigt tyg, fotograferade i hemmiljö"
              width="720" height="1280" loading="eager" decoding="async">
         <span aria-hidden="true">Visa större bild ↗</span>
       </button>
+      <figcaption class="product-photo-caption"><strong>VeteRo vetekudde</strong><span>Fotograferad i hemmiljö</span></figcaption>
     </figure>
     <figure class="product-real-photo product-event-photo">
       <img src="./assets/vetero-julmarknad.webp"
            alt="VeteRo-produkterna på julmarknaden i Ulricehamn"
            width="1152" height="1536" loading="lazy" decoding="async">
-      <figcaption><strong>Julmarknad i Ulricehamn</strong></figcaption>
+      <figcaption><span class="eyebrow">Möte med kunder</span><strong>VeteRo på julmarknaden i Ulricehamn</strong></figcaption>
     </figure>
   </div>
   <section class="buy-panel" id="bestall">
@@ -66,27 +64,30 @@
     <p class="product-spec">15 × 60 cm</p>
 
     <p class="product-guide-note"><strong>Bruksanvisning ingår.</strong></p>
-    <form class="order-request-form" id="order-request" data-order-request>
+    <form class="order-request-form" id="order-request" data-order-request action="https://formsubmit.co/vetero.uf@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="Ny köpförfrågan från veterouf.com">
+      <input type="hidden" name="_next" value="https://veterouf.com/tack.html">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_autoresponse" value="Tack för din köpförfrågan till VeteRo. Vi har tagit emot ditt meddelande och återkommer med information om tillgänglighet, frakt och betalning. Detta är en mottagningsbekräftelse, inte en orderbekräftelse.">
+      <input type="text" name="_honey" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="produkt" value="VeteRo vetekudde 15 × 60 cm">
+      <input type="hidden" name="produktpris" value="249 kr per kudde">
       <div class="order-request-heading">
-        <h2>Skicka en köpförfrågan</h2>
-        <p>Fyll i dina uppgifter så förbereder vi ett mejl till VeteRo.</p>
+        <p class="eyebrow">Beställningsförfrågan</p><h2>Fråga om en VeteRo-kudde</h2>
+        <p>Fyll i formuläret så får vi din förfrågan direkt. Vi återkommer innan något köp bekräftas.</p>
       </div>
       <div class="form-field"><label for="order-name">Namn</label><input id="order-name" name="name" type="text" autocomplete="name" maxlength="100" required></div>
       <div class="form-field"><label for="order-email">E-postadress</label><input id="order-email" name="email" type="email" autocomplete="email" maxlength="160" required></div>
-      <div class="form-field"><label for="order-message">Meddelande <span>(valfritt)</span></label><textarea id="order-message" name="message" rows="3" maxlength="600" placeholder="Skriv en fråga eller ett meddelande."></textarea></div>
-      <button class="button buy-button" type="submit">Öppna mejlutkast</button>
-      <p class="form-privacy-note">Mejlet skickas inte automatiskt. Kontrollera utkastet och tryck själv på Skicka.</p>
-      <p class="form-submit-status" data-order-status role="status" aria-live="polite"></p>
-      <noscript><p class="form-noscript-note">JavaScript är avstängt. Använd länken till direktmejl nedan och skriv att du vill göra en köpförfrågan för VeteRo.</p></noscript>
+      <div class="form-field"><label for="order-quantity">Antal kuddar</label><select id="order-quantity" name="antal" data-order-quantity><option value="1">1 kudde</option><option value="2">2 kuddar</option><option value="3">3 kuddar</option><option value="4">4 kuddar</option></select></div>
+      <input type="hidden" name="varuvarde_exklusive_frakt" value="249 kr" data-order-subtotal>
+      <p class="order-subtotal-line">Produktpris: <strong data-order-subtotal-label>249 kr</strong> <span>Frakt meddelas innan du bestämmer dig.</span></p>
+      <div class="form-field"><label for="order-message">Meddelande <span>(valfritt)</span></label><textarea id="order-message" name="message" rows="3" maxlength="600" placeholder="Skriv gärna om du har någon fråga."></textarea></div>
+      <div class="form-consent"><input id="order-privacy" name="integritetsinformation_läst" type="checkbox" value="Ja" required><label for="order-privacy">Jag har läst <a href="./integritet.html" target="_blank" rel="noopener noreferrer">informationen om personuppgifter</a>.</label></div>
+      <button class="button buy-button" type="submit">Skicka köpförfrågan</button>
+      <p class="form-privacy-note">Du får en mottagningsbekräftelse på mejl. Förfrågan är inte bindande och blir inte en beställning förrän vi bekräftat pris och tillgänglighet.</p>
+      <noscript><p class="form-noscript-note">Formuläret fungerar även utan JavaScript. Produktpriset visas för en kudde; ange önskat antal i meddelandet om du beställer fler.</p></noscript>
     </form>
-    <div class="order-fallback-actions" data-order-fallback>
-      <p class="order-fallback-note">Öppnas inget mejl? Använd reservlänken eller kopiera förfrågan och klistra in den i ett nytt mejl.</p>
-      <div class="order-fallback-buttons">
-        <a class="order-fallback-link" data-order-mailto href="mailto:vetero.uf@gmail.com?subject=K%C3%B6pf%C3%B6rfr%C3%A5gan%20%E2%80%93%20VeteRo">Öppna mejl direkt</a>
-        <button class="order-copy-button" type="button" data-copy-order disabled>Kopiera förfrågan</button>
-      </div>
-      <p class="form-submit-status" data-copy-order-status role="status" aria-live="polite"></p>
-    </div>
+    <div class="order-fallback-actions"><p class="order-fallback-note">Fungerar inte formuläret? Mejla oss direkt på <a href="mailto:vetero.uf@gmail.com">vetero.uf@gmail.com</a>.</p></div>
     <p class="buy-help">Förfrågan är inte bindande. Vi bekräftar tillgänglighet och totalpris innan du bestämmer dig.</p>
   </section>
 </div></div>
@@ -94,9 +95,9 @@
 <section class="product-christmas-section" id="julklapp" aria-labelledby="product-christmas-title">
   <div class="wrap product-christmas-inner">
     <div class="product-christmas-copy">
-      <p class="eyebrow">En gåva med lokal prägel</p>
+      <p class="eyebrow">En present från Ulricehamn</p>
       <h2 id="product-christmas-title">Ge bort VeteRo</h2>
-      <p>En vetekudde sydd i Ulricehamn. 249 kr.</p>
+      <p>Vill du ge bort kudden? Fråga oss om leverans och om en personlig hälsning kan ordnas.</p>
     </div>
     <div class="product-christmas-details">
       <p class="product-christmas-note">Fråga om tillgänglighet, leverans och om presentinslagning eller en personlig hälsning kan ordnas.</p>
@@ -147,7 +148,7 @@
       <details><summary>Kan örngottet tas av?</summary><p>Ja. Örngottet och innerkudden är separata delar.</p></details>
       <details><summary>Vad består fyllningen av?</summary><p>Fyllningen består av vete. Har du veteallergi eller är osäker på om produkten passar dig bör du avstå.</p></details>
       
-      <details><summary>Kan barn använda vetekudden?</summary><p>Små barn ska bara använda den under direkt uppsikt av en vuxen.</p></details>
+      
       <details><summary>Är VeteRo en medicinsk produkt?</summary><p>Nej. VeteRo är en komfortprodukt för värme eller kyla.</p></details>
     </div>
     <div class="product-bottom-cta"><a class="button" href="#order-request">Skicka köpförfrågan · 249 kr</a></div>
@@ -181,7 +182,7 @@
 
 <aside class="mobile-buy-bar" data-mobile-buy-bar hidden aria-label="Snabb beställning">
   <span class="mobile-buy-copy"><strong data-config="price">249 kr</strong><small>VeteRo vetekudde</small></span>
-  <a class="button" data-order-link href="mailto:vetero.uf@gmail.com">Köpförfrågan</a>
+  <a class="button" data-order-link href="#order-request">Köpförfrågan</a>
 </aside>
 
 <div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="Produktbild" aria-hidden="true" tabindex="-1"><button type="button" data-lightbox-close aria-label="Stäng bild">×</button><img data-lightbox-image alt="Två VeteRo-örngott med knytband fotograferade i en varm hemmiljö" width="720" height="1280"></div>

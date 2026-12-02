@@ -46,111 +46,20 @@
 
   const priceLabel = config.price + " " + config.currencyLabel;
 
-  function cleanSingleLine(value) {
-    return String(value || "").replace(/[\r\n]+/g, " ").trim();
+  const orderForm = document.querySelector("[data-order-request]");
+  if (orderForm) {
+    const quantity = orderForm.querySelector("[data-order-quantity]");
+    const subtotalField = orderForm.querySelector("[data-order-subtotal]");
+    const subtotalLabel = orderForm.querySelector("[data-order-subtotal-label]");
+    const updateSubtotal = () => {
+      const count = Math.max(1, Math.min(4, Number(quantity?.value) || 1));
+      const subtotal = count * config.price;
+      if (subtotalField) subtotalField.value = subtotal + " kr";
+      if (subtotalLabel) subtotalLabel.textContent = subtotal + " kr";
+    };
+    quantity?.addEventListener("change", updateSubtotal);
+    updateSubtotal();
   }
-
-  function buildInquiry(form) {
-    const fields = new FormData(form);
-    const name = cleanSingleLine(fields.get("name"));
-    const email = cleanSingleLine(fields.get("email"));
-    const message = String(fields.get("message") || "").trim().slice(0, 600);
-    const subjectText = "Köpförfrågan – VeteRo (" + priceLabel + ")";
-    const bodyLines = [
-      "Hej!",
-      "",
-      "Jag vill göra en köpförfrågan för VeteRo-vetekudden (" + priceLabel + ").",
-      "",
-      "Namn: " + name,
-      "E-post: " + email,
-      message ? "" : null,
-      message ? "Meddelande: " + message : null,
-      "",
-      "Kan ni återkomma med tillgänglighet, totalpris inklusive eventuell frakt, betalningssätt och beräknad leverans?",
-      "",
-      "Jag bekräftar köpet först när jag fått informationen.",
-      "",
-      "Hälsningar",
-      name
-    ].filter(line => line !== null);
-    const bodyText = bodyLines.join("\n");
-    const mailto = "mailto:" + config.email +
-      "?subject=" + encodeURIComponent(subjectText) +
-      "&body=" + encodeURIComponent(bodyText);
-    const copyText = "Till: " + config.email + "\nÄmne: " + subjectText + "\n\n" + bodyText;
-    return { name, email, subjectText, bodyText, mailto, copyText };
-  }
-
-  document.querySelectorAll("[data-order-request]").forEach(form => {
-    const mailLink = form.parentElement?.querySelector("[data-order-mailto]") ||
-      document.querySelector("[data-order-mailto]");
-    const copyButton = document.querySelector("[data-copy-order]");
-    const copyStatus = document.querySelector("[data-copy-order-status]");
-    const status = form.querySelector("[data-order-status]");
-    let currentInquiry = buildInquiry(form);
-
-    function refreshFallback() {
-      currentInquiry = buildInquiry(form);
-      if (mailLink) mailLink.href = currentInquiry.mailto;
-      if (copyButton) {
-        copyButton.disabled = !(currentInquiry.name && currentInquiry.email);
-        copyButton.dataset.copyText = currentInquiry.copyText;
-      }
-    }
-
-    form.addEventListener("input", refreshFallback);
-    form.addEventListener("change", refreshFallback);
-    refreshFallback();
-
-    form.addEventListener("submit", event => {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
-      refreshFallback();
-      if (!currentInquiry.name || !currentInquiry.email) return;
-
-      if (status) {
-        status.textContent =
-          "Förfrågan är förberedd. Om inget mejlutkast öppnas använder du reservlänken eller kopieringsknappen nedan. Tryck själv på Skicka i mejlet.";
-      }
-
-      // mailto opens the visitor's email app; it does not send anything by itself.
-      window.location.href = currentInquiry.mailto;
-    });
-
-    async function copyInquiry() {
-      if (!currentInquiry.name || !currentInquiry.email) {
-        if (copyStatus) copyStatus.textContent = "Fyll i namn och e-postadress först.";
-        return;
-      }
-      const textToCopy = currentInquiry.copyText;
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(textToCopy);
-        } else {
-          const field = document.createElement("textarea");
-          field.value = textToCopy;
-          field.setAttribute("readonly", "");
-          field.style.position = "fixed";
-          field.style.opacity = "0";
-          document.body.appendChild(field);
-          field.select();
-          const copied = document.execCommand("copy");
-          field.remove();
-          if (!copied) throw new Error("Kunde inte kopiera");
-        }
-        if (copyStatus) {
-          copyStatus.textContent =
-            "Förfrågan är kopierad. Klistra in den i ett nytt mejl till " + config.email + " och tryck på Skicka.";
-        }
-      } catch (error) {
-        if (copyStatus) {
-          copyStatus.textContent = "Kunde inte kopiera automatiskt. Mejla oss på " + config.email + ".";
-        }
-      }
-    }
-
-    copyButton?.addEventListener("click", copyInquiry);
-  });
 
   const giftSubject = "Julklappsförfrågan – VeteRo";
   const giftBody = [

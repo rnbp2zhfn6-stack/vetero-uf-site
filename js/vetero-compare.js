@@ -8,7 +8,7 @@
   const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const slider=$("[data-vr-angle]"), output=$("#vr-angle-output"), status=$("[data-vr-sim-status]");
   const grains={plain:[],divided:[]}, rotors=[];
-  let angle=0, targetAngle=0, frame=0, renderFrame=0, chaos=false;
+  let angle=0, targetAngle=0, frame=0, renderFrame=0;
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   const seed=v=>{const n=Math.sin(v*127.1+19.19)*43758.5453;return n-Math.floor(n);};
 
@@ -28,7 +28,7 @@
   function createGrains(group,type){
     if(!group) return;
     const frag=document.createDocumentFragment(), entries=[];
-    const left=64,right=736,top=36,mid=110,bottom=184,cols=8,perCell=8,cellW=(right-left)/cols;
+    const left=64,right=736,top=36,mid=110,bottom=184,cols=8,perCell=4,cellW=(right-left)/cols;
     for(let i=0;i<cols*2*perCell;i++){
       const a=seed(i+(type==="plain"?11:701)),b=seed(i+(type==="plain"?311:1101)),c=seed(i+(type==="plain"?611:1501));
       let minX,maxX,minY,maxY;
@@ -100,44 +100,16 @@
   function updateLabel(value){
     if(output) output.textContent=(value>0?"+":"")+value+"°";
     if(slider) slider.setAttribute("aria-valuetext",value===0?"0 grader, plant":Math.abs(value)+" grader åt "+(value>0?"höger":"vänster"));
-    if(status) status.textContent=value===0?"Dra reglaget för att jämföra.":"Den "+(value>0?"högra":"vänstra")+" änden är lägst. Utan fack samlas vetet där. VeteRo håller det uppdelat.";
+    if(status) status.textContent=value===0?"Dra reglaget för att jämföra.":"Vid lutning kan fyllningen röra sig mot den lägre änden. Facken delar upp innerkudden i mindre sektioner.";
   }
 
   $$("[data-vr-svg]").forEach(prepareSvg);
   createGrains($("[data-vr-grains='plain']"),"plain");
   createGrains($("[data-vr-grains='divided']"),"divided");
-  let demoTimers=[];
-  function stopDemo(){
-    demoTimers.forEach(window.clearTimeout);
-    demoTimers=[];
-    root.classList.remove("is-shaking");
-  }
-  slider?.addEventListener("input",()=>{
-    stopDemo();chaos=false;setFromSlider(slider.value);
-  });
+  slider?.addEventListener("input",()=>setFromSlider(slider.value));
   $("[data-vr-reset]")?.addEventListener("click",()=>{
-    stopDemo();
     if(slider) slider.value="0";
-    chaos=false;setTarget(0,true);
-  });
-  $("[data-vr-shake]")?.addEventListener("click",()=>{
-    stopDemo();chaos=true;
-    if(!reduceMotion){void root.offsetWidth;root.classList.add("is-shaking");}
-    if(slider) slider.value="12";
-    setTarget(12);
-    if(status) status.textContent="Utan fack glider vetet mot den lägre änden. VeteRos håller vetet fördelat mellan facken.";
-    if(!reduceMotion){
-      demoTimers.push(window.setTimeout(()=>{
-        if(slider) slider.value="-12";
-        setTarget(-12);
-      },1050));
-      demoTimers.push(window.setTimeout(()=>{
-        if(slider) slider.value="0";
-        setTarget(0);
-        root.classList.remove("is-shaking");
-        chaos=false;
-      },2300));
-    }
+    setTarget(0,true);
   });
   setTarget(0,true);
 })();
