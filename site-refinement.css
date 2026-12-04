@@ -1,0 +1,48 @@
+/* VeteRo refinement layer – editorial spacing and clearer product hierarchy. */
+.hero-copy > p:not(.eyebrow) { max-width: 430px; }
+.hero-price { margin-top: 16px; color: #687064; font-size: 11px; letter-spacing: .015em; }
+.vr-lab-section { padding-block: clamp(52px, 6vw, 78px); }
+.vr-lab-heading { max-width: 590px; margin-bottom: 22px; }
+.vr-lab-heading h2 { margin-bottom: 8px; }
+.vr-lab-heading > p:last-child { max-width: 440px; }
+.vr-sim-grid { gap: 12px; }
+.vr-sim-card { border-radius: 3px; }
+.vr-sim-card-head { min-height: 52px; }
+.vr-sim-card-head span { font-size: 9px; letter-spacing: .15em; }
+.vr-sim-card-head h3 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(16px, 1.8vw, 20px); font-weight: 500; letter-spacing: -.015em; }
+.vr-sim-stage { aspect-ratio: 40 / 17; background: #F7F4EC; }
+.vr-sim-svg { width: 100%; height: 100%; }
+.vr-sim-card-vetero { border-color: #BFCBB7; }
+.vr-sim-controls { border-radius: 3px; }
+.vr-live-status { font-size: 11px; }
+.vr-sim-note { margin-top: 8px; font-size: 10px; }
+.material-story-heading { max-width: 590px; }
+.material-story-heading > p:last-child { max-width: 470px; }
+.material-story-step h3 { font-size: clamp(17px, 2vw, 21px); }
+.about-intro-copy { max-width: 460px; }
+.product-intro-explainer-top { max-width: 650px; margin-bottom: 26px; }
+.product-intro-explainer-top h2 { max-width: 570px; }
+.product-intro-explainer-top p:last-child { max-width: 540px; }
+.product-photo-caption span { display: none; }
+.product-guide-note { margin-top: 10px; }
+.order-request-heading > p:last-child { max-width: 360px; }
+.form-privacy-note { max-width: 390px; }
+.product-details-section .detail-intro { margin-bottom: 18px; }
+.product-benefit-grid { align-items: stretch; }
+.product-benefit { min-height: 110px; }
+.product-benefit h3 { margin-bottom: 7px; }
+.product-material-block { margin-top: 40px; }
+.product-material-block .detail-intro { margin-bottom: 14px; }
+.product-faq-section .detail-intro { margin-bottom: 10px; }
+.product-bottom-cta { margin-top: 26px; }
+@media (max-width: 760px) {
+  .vr-sim-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .vr-sim-card { padding: 14px; }
+  .vr-sim-card-head { min-height: 0; margin-bottom: 2px; }
+  .vr-sim-stage { aspect-ratio: 40 / 17; }
+  .product-intro-explainer-top { margin-bottom: 18px; }
+  .product-benefit { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vr-sim-svg, .vr-sim-card, .vr-quiet-button { transition: none !important; }
+}
