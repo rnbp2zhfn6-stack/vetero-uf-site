@@ -127,7 +127,7 @@ for (const page of ["index.html", "product.html", "villkor.html", "integritet.ht
     if (html.includes(retiredAsset)) fail(page + " references non-existent split logo asset " + retiredAsset + ".");
   }
 }
-const countFaqItems = html => (html.match(/<details(?:\\s+class="faq-item")?[^>]*>/gi) || []).length;
+const countFaqItems = html => (html.match(/<details[^>]*>/gi) || []).length;
 if (countFaqItems(homepage) < 6) {
   fail("Homepage must include at least 6 useful FAQ entries.");
 }
