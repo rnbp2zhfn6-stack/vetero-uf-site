@@ -127,8 +127,9 @@ for (const page of ["index.html", "product.html", "villkor.html", "integritet.ht
     if (html.includes(retiredAsset)) fail(page + " references non-existent split logo asset " + retiredAsset + ".");
   }
 }
+const homepageFaqHtml = fs.readFileSync("index.html", "utf8");
 const countFaqItems = html => (html.match(/<details[^>]*>/gi) || []).length;
-if (countFaqItems(homepage) < 6) {
+if (countFaqItems(homepageFaqHtml) < 6) {
   fail("Homepage must include at least 6 useful FAQ entries.");
 }
 if (countFaqItems(productHtml) < 9) {
@@ -139,7 +140,7 @@ for (const required of [
   "Varför har VeteRo sydda fack?",
   "Hur beställer jag och vad kostar frakten?"
 ]) {
-  if (!homepage.includes(required)) fail("Homepage FAQ is missing " + required);
+  if (!homepageFaqHtml.includes(required)) fail("Homepage FAQ is missing " + required);
 }
 for (const required of [
   "Hur rengör jag kudden?",
