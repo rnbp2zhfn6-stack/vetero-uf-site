@@ -127,11 +127,27 @@ for (const page of ["index.html", "product.html", "villkor.html", "integritet.ht
     if (html.includes(retiredAsset)) fail(page + " references non-existent split logo asset " + retiredAsset + ".");
   }
 }
-for (const required of ["data-gift-mailto", "data-copy-gift", "data-gift-status"]) {
-  if (!productHtml.includes(required)) fail("Christmas inquiry is missing " + required + ".");
+const homepageFaqHtml = fs.readFileSync("index.html", "utf8");
+const countFaqItems = html => (html.match(/<details[^>]*>/gi) || []).length;
+if (countFaqItems(homepageFaqHtml) < 6) {
+  fail("Homepage must include at least 6 useful FAQ entries.");
 }
-for (const required of ["Julklappsförfrågan – VeteRo", "presentinslagning", "personlig hälsning", "möjlighet till upphämtning"]) {
-  if (!orderScript.includes(required)) fail("Christmas email template is missing " + required + ".");
+if (countFaqItems(productHtml) < 9) {
+  fail("Product page must include at least 9 useful FAQ entries.");
+}
+for (const required of [
+  "Vad är en vetekudde?",
+  "Varför har VeteRo sydda fack?",
+  "Hur beställer jag och vad kostar frakten?"
+]) {
+  if (!homepageFaqHtml.includes(required)) fail("Homepage FAQ is missing " + required);
+}
+for (const required of [
+  "Hur rengör jag kudden?",
+  "Hur värmer jag VeteRo?",
+  "Är en köpförfrågan bindande?"
+]) {
+  if (!productHtml.includes(required)) fail("Product FAQ is missing " + required);
 }
 if (!/action="https:\/\/formsubmit\.co\/vetero\.uf@gmail\.com"/.test(productHtml) ||
     !/id="order-request"[^>]*method="POST"/.test(productHtml) ||
@@ -223,7 +239,7 @@ if (!socialGenerator.includes('LOGO = ROOT / "assets" / "vetero-logo.png"')) {
 }
 
 if (!homepage.includes("material-story-steps") ||
-    !homepage.includes("Fyra elever. Ett gemensamt UF-företag.") ||
+    !homepage.includes("Fyra elever på Tingsholmsgymnasiet i Ulricehamn") ||
     !homepage.includes("vetero-team.webp")) {
   fail("Homepage must include the material process and the real VeteRo team.");
 }
