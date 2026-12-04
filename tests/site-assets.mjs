@@ -239,7 +239,7 @@ if (!socialGenerator.includes('LOGO = ROOT / "assets" / "vetero-logo.png"')) {
 }
 
 if (!homepage.includes("material-story-steps") ||
-    !homepage.includes("Fyra elever. Ett gemensamt UF-företag.") ||
+    !homepage.includes("Fyra elever på Tingsholmsgymnasiet i Ulricehamn") ||
     !homepage.includes("vetero-team.webp")) {
   fail("Homepage must include the material process and the real VeteRo team.");
 }
