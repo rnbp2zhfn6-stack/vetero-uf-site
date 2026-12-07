@@ -218,8 +218,37 @@ if (countFaqItems(homepageFaqHtml) < 4) {
 if (countFaqItems(productHtml) < 9) {
   fail("Product page must include at least 9 useful FAQ entries.");
 }
+
+const comparisonScript = fs.readFileSync("js/vetero-compare.js", "utf8");
+const legacyEffectsScript = fs.readFileSync("js/vetero-effects.js", "utf8");
+const confirmedConstruction = "2 × 6 fack";
+if (!homepageHtml.includes(confirmedConstruction) ||
+    !productHtml.includes(confirmedConstruction) ||
+    !productHtml.includes('"value": "2 × 6 sydda fack"')) {
+  fail("The exact 2 × 6 inner-cushion construction must match across the homepage, product page and structured data.");
+}
+if (!homepageHtml.includes("M175 32 V188 M287 32 V188 M400 32 V188 M513 32 V188 M625 32 V188 M61 110 H739")) {
+  fail("The homepage comparison illustration must show six compartments in each of two rows.");
+}
+for (const [name, script] of [["comparison", comparisonScript], ["legacy effects", legacyEffectsScript]]) {
+  if (!script.includes("const columns = 6")) {
+    fail("The " + name + " illustration must use six lengthwise compartments.");
+  }
+}
+if (!productHtml.includes("Örngottet kan tvättas i 40 °C enligt bruksanvisningen.") ||
+    !productHtml.includes("Innerkudden innehåller vete och ska inte tvättas eller blötas.")) {
+  fail("Product care FAQ must state the confirmed 40 °C cover wash and that the inner cushion must not be washed.");
+}
+if (!productHtml.includes("<summary>Hur värmer jag vetekudden?</summary>") ||
+    productHtml.includes("<summary>Hur värmer jag VeteRo?</summary>")) {
+  fail("Heating FAQ must refer to the product as vetekudden, not VeteRo.");
+}
+if (!productHtml.includes("<h1>Vetekudde med knytband</h1>")) {
+  fail("The product page must use the product name Vetekudde med knytband.");
+}
+
 for (const required of [
-  "Varför har VeteRo sydda fack?",
+  "Varför har vetekudden sydda fack?",
   "Kan jag använda den varm eller kall?",
   "Var kommer materialet ifrån?",
   "Hur beställer jag?"
@@ -228,7 +257,7 @@ for (const required of [
 }
 for (const required of [
   "Hur rengör jag kudden?",
-  "Hur värmer jag VeteRo?",
+  "Hur värmer jag vetekudden?",
   "Är en köpförfrågan bindande?"
 ]) {
   if (!productHtml.includes(required)) fail("Product FAQ is missing " + required);

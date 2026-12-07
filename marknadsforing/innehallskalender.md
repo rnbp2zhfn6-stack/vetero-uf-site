@@ -18,7 +18,7 @@ Alla klipp kan spelas in i stående format och anpassas för Instagram Reels och
 **Video:** Visa jämförelseillustrationen mellan en kudde utan fack och VeteRo med fack.
 
 **Manus (15–25 sek):**
-"En detalj på VeteRo sitter på insidan. Innerkudden är sydd med två kanaler på bredden och ungefär åtta fack på längden. Här visar vi principen jämfört med en kudde utan indelning."
+"En detalj på VeteRo sitter på insidan. Innerkudden är indelad i 2 × 6 fack. Här visar vi principen jämfört med en kudde utan indelning."
 
 **Bildtext:** "Så ser indelningen i innerkudden ut. Illustrationen visar principen, inte en mätning."
 

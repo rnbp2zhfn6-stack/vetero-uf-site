@@ -47,7 +47,7 @@
     const top = 36;
     const middle = 110;
     const bottom = 184;
-    const columns = 8;
+    const columns = 6;
     const grainsPerCompartment = 8;
     const cellWidth = (right - left) / columns;
 
