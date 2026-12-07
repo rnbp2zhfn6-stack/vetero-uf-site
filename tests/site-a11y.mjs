@@ -206,8 +206,9 @@ try {
         if (gmailUrl.searchParams.get("to") !== "vetero.uf@gmail.com" ||
             !gmailBody.includes("Testköpare") ||
             !gmailBody.includes("Antal kuddar: 2") ||
-            !gmailBody.includes("498 kr")) {
-          fail("Gmail draft must include the correct recipient, customer details, quantity and calculated total."); 
+            !gmailBody.includes("498 kr") ||
+            gmailBody.includes("Jag har läst informationen om personuppgifter.")) {
+          fail("Gmail draft must include customer details and the calculated total without claiming an unchecked privacy acknowledgment.");
         }
         if (await otherMailLink.count() !== 1) fail("A default email app fallback must be available.");
         if (!(await template.inputValue()).includes("Testköpare") ||
