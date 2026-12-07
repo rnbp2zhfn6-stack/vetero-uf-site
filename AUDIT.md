@@ -110,3 +110,13 @@ Inga mejl, DMs, inlägg, annonser eller utskick skapas eller publiceras automati
 - Mallen lovar inte presentinslagning, lagerstatus eller leveransdatum. Kunden måste själv skicka mejlet.
 - Automatisk kontroll validerar logotypresurserna som faktiskt finns, frånvaro av recensionscopy och julklappsmejlets innehåll/kopiering. Felaktiga hänvisningar till saknade split-logotyper är nu borttagna.
 - Ändringarna är gjorda i granskningsgrenen `refresh/brand-logo-and-gift-mail-2026-12-01`; riktiga bilduppdateringar och publicering behöver verifieras i CI innan de slås ihop.
+
+
+## Uppdatering – köpresa och kundbetyg, 7 december 2026
+
+- Startsidan leder nu från sin primära knapp till produktpanelen på produktsidan.
+- Startsidan förklarar knytbandens och fackens funktion mer konkret utan att lägga till medicinska eller mätbaserade påståenden.
+- Jämförelseillustrationen har fått tydligare förklaringar för båda alternativen. Den är fortsatt märkt som en förenklad principillustration.
+- Produktsidan visar individuella kundbetyg: Marika 5/5, Frida 5/5 och Inga-Lil 4,5/5. Inget snittbetyg eller strukturerad aggregateRating läggs till.
+- Marika och Fridas återkoppling återges sammanfattat, inte som ordagranna citat. Inga-Lils skriftliga kommentar har inte lagts till eftersom den inte ingick i underlaget.
+- Automatiska kontroller uppdateras så att de kontrollerar att tre kundkort visas, att den faktiska jämförelsereglagen testas och att CTA:n leder rätt.
