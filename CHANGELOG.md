@@ -1,3 +1,10 @@
+## 7 december 2026 – tydligare köpresa och kundbetyg
+- Förtydligat startsidans huvudbudskap: knytband, sydda fack och varm/kall användning framgår utan upprepning.
+- Ändrat startsidans primära knapp så att den leder till produktens köpsektion, inte direkt till formuläret.
+- Gjort jämförelsen tydligare med konkreta texter om vad som händer med vetet, samtidigt som den uttryckligen är en förenklad principillustration.
+- Lagt till individuella kundbetyg från Marika (5/5), Frida (5/5) och Inga-Lil (4,5/5). Inget genomsnitt eller påhittad verifieringsstämpel visas.
+- Uppdaterat automatiska kontroller för kundomdömen, mobilvyn och den faktiska jämförelsefunktionen.
+
 ## 30 november 2026 – jämför & testa VeteRo
 - Lagt till interaktiv jämförelse av vetekornens rörelse i en kudde utan fack och i VeteRos indelade innerkudde.
 - Lagt till val för temperaturvisning och placering, materiallager, vardagsscenarier och en jämförelsetabell.

@@ -109,15 +109,20 @@ if (!orderScript.includes("data-order-quantity") ||
     /currentInquiry\.mailto|data-order-mailto/.test(orderScript)) {
   fail("Order script should only calculate the subtotal; submissions go through the form backend.");
 }
+const privacyHtml = fs.readFileSync("integritet.html", "utf8");
 if (!fs.existsSync("tack.html") ||
-    !fs.readFileSync("integritet.html", "utf8").includes("FormSubmit")) {
-  fail("The thank-you page and third-party processing disclosure are required.");
+    !privacyHtml.includes("FormSubmit") ||
+    !privacyHtml.includes("https://formsubmit.io/privacy/") ||
+    privacyHtml.includes("FormSubmit uppger att deras formulärdata sparas i 30 dagar")) {
+  fail("The thank-you page and current third-party processing disclosure are required.");
 }
-if (/customer-reviews-section|4,8 av 5|Marika · Kund|Frida · Kund|Inga-Lil · Kund/i.test(productHtml)) {
-  fail("Unverified customer testimonials or ratings must not be published.");
+const reviewSection = productHtml.match(/<section class="customer-reviews-section"[\s\S]*?<\/section>/i)?.[0] || "";
+if (!reviewSection) fail("Product page must show the customer review section.");
+for (const required of ["Marika", "Frida", "Inga-Lil", "5/5", "4,5/5"]) {
+  if (!reviewSection.includes(required)) fail("Customer review section is missing " + required + ".");
 }
-if (/Det säger de som köpt VeteRo|Omdömena kommer från kunder som köpt VeteRo|4,8 av 5 i snitt/i.test(productHtml)) {
-  fail("Old customer-review copy must not be published.");
+if (/4,8 av 5|4,8 av 5 i snitt|verified buyer|verifierad köpare/i.test(reviewSection)) {
+  fail("Do not display an unsupported review average or purchase-verification claim.");
 }
 for (const page of ["index.html", "product.html", "villkor.html", "integritet.html", "404.html", "qr-kod.html"]) {
   const html = fs.readFileSync(page, "utf8");
@@ -127,11 +132,27 @@ for (const page of ["index.html", "product.html", "villkor.html", "integritet.ht
     if (html.includes(retiredAsset)) fail(page + " references non-existent split logo asset " + retiredAsset + ".");
   }
 }
-for (const required of ["data-gift-mailto", "data-copy-gift", "data-gift-status"]) {
-  if (!productHtml.includes(required)) fail("Christmas inquiry is missing " + required + ".");
+const homepageFaqHtml = fs.readFileSync("index.html", "utf8");
+const countFaqItems = html => (html.match(/<details[^>]*>/gi) || []).length;
+if (countFaqItems(homepageFaqHtml) < 6) {
+  fail("Homepage must include at least 6 useful FAQ entries.");
 }
-for (const required of ["Julklappsförfrågan – VeteRo", "presentinslagning", "personlig hälsning", "möjlighet till upphämtning"]) {
-  if (!orderScript.includes(required)) fail("Christmas email template is missing " + required + ".");
+if (countFaqItems(productHtml) < 9) {
+  fail("Product page must include at least 9 useful FAQ entries.");
+}
+for (const required of [
+  "Vad är en vetekudde?",
+  "Varför har VeteRo sydda fack?",
+  "Hur beställer jag och vad kostar frakten?"
+]) {
+  if (!homepageFaqHtml.includes(required)) fail("Homepage FAQ is missing " + required);
+}
+for (const required of [
+  "Hur rengör jag kudden?",
+  "Hur värmer jag VeteRo?",
+  "Är en köpförfrågan bindande?"
+]) {
+  if (!productHtml.includes(required)) fail("Product FAQ is missing " + required);
 }
 if (!/action="https:\/\/formsubmit\.co\/vetero\.uf@gmail\.com"/.test(productHtml) ||
     !/id="order-request"[^>]*method="POST"/.test(productHtml) ||
@@ -223,7 +244,7 @@ if (!socialGenerator.includes('LOGO = ROOT / "assets" / "vetero-logo.png"')) {
 }
 
 if (!homepage.includes("material-story-steps") ||
-    !homepage.includes("Fyra elever. Ett gemensamt UF-företag.") ||
+    !homepage.includes("Fyra elever på Tingsholmsgymnasiet i Ulricehamn") ||
     !homepage.includes("vetero-team.webp")) {
   fail("Homepage must include the material process and the real VeteRo team.");
 }

@@ -32,12 +32,12 @@ Den här filen innehåller endast sådant som kräver ett beslut, ett riktigt te
 
 ## 2. Statistik och externa tjänster
 - [ ] Välj om ni ska ha ett cookiefritt statistikverktyg, exempelvis GoatCounter eller Plausible. Inget statistikskript är installerat.
-- [ ] Välj eventuell formulärtjänst först efter att ni granskat kostnad, datalagring och personuppgiftsbiträdesvillkor. Nuvarande köpförfrågan öppnar besökarens eget e-postprogram.
+- [ ] Granska FormSubmit som formulärtjänst: villkor, eventuell kostnad, datalagring och personuppgiftsbiträdesvillkor. Tjänsten tar emot köpförfrågan och vidarebefordrar den via e-post. Testa ett riktigt formulärinskick och kontrollera att mejlet når inkorgen innan ni förlitar er på flödet.
 - [ ] Bekräfta Search Console-ägarskap via ert Google-konto om ni vill använda Google Search Console.
 
 ## 3. Domän, HTTPS och nätverk
-- [ ] Aktivera eller verifiera **Enforce HTTPS** i GitHub repository Settings → Pages. CI-kontrollen 30 november 2026 visade att `http://veterouf.com/` svarade 200 utan omdirigering till HTTPS.
-- [ ] Kontrollera varför GitHub Pages fallback-adressen `https://rnbp2zhfn6-stack.github.io/vetero-uf-site/` skickar vidare till HTTP på huvuddomänen. Använd inte den som säker reservlänk innan det är åtgärdat.
+- [ ] Bekräfta i GitHub repository Settings → Pages att **Enforce HTTPS** är aktivt. CI-kontrollen 7 december 2026 observerade att både `http://veterouf.com/` och GitHub Pages fallback-adressen omdirigerade till `https://veterouf.com/`; det bekräftar inte inställningen i kontrollpanelen.
+- [ ] Testa den anpassade domänen från skolans wifi, mobilnät och ett separat hemnät. CI testar bara en extern nätverksmiljö.
 - [ ] Bestäm om ni behöver egna HTTP-säkerhetsrubriker eller en reservvärd. CI såg inte HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy eller Permissions-Policy på huvuddomänen. Vanlig GitHub Pages-konfiguration ger inte samma kontroll över rubriker som en egen proxy/värd.
 - [ ] Testa åtkomst från skolans wifi, mobilnät och ett separat hemnät. GitHub Actions testar bara en extern nätverksmiljö.
 - [ ] Ändra inte DNS, nameservers, Cloudflare eller andra kontoinställningar utan uttryckligt beslut från gruppen.

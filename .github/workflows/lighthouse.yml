@@ -24,7 +24,7 @@ jobs:
       - name: Check links
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
         with:
-          args: --verbose --no-progress --include-fragments --exclude "https://www.instagram.com/**" .
+          args: --verbose --no-progress --include-fragments --exclude "https://www.instagram.com/**" --exclude "https://formsubmit.co/**" .
           fail: true
           failIfEmpty: false
         env:

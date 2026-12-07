@@ -5,7 +5,7 @@ Officiell webbplats för VeteRo UF i Ulricehamn.
 ## Webbplatsens filer
 
 - `index.html` – startsida med den interaktiva sektionen Jämför & testa VeteRo.
-- `product.html` – produktinformation, lokalt bildgalleri, FAQ och köpförfrågan.
+- `product.html` – produktinformation, kundbetyg, lokalt bildgalleri, FAQ och köpförfrågan.
 - `villkor.html` – köp- och leveransvillkor.
 - `integritet.html` – information om personuppgifter.
 - `qr-kod.html` – utskriftsvänlig QR-kod.
@@ -27,7 +27,7 @@ Ingen 3D-visare, AR-modell eller extern bild-/typsnittstjänst laddas av huvudsi
 
 ## Beställning
 
-Beställningsförfrågningar hanteras via e-post: [vetero.uf@gmail.com](mailto:vetero.uf@gmail.com). Formuläret öppnar besökarens eget e-postprogram. Webbplatsen skickar inte mejlet automatiskt. En köpförfrågan är inte bindande; köpet bekräftas separat när kunden och VeteRo UF har kommit överens.
+Beställningsförfrågningar skickas via formuläret på produktsidan och tas emot av FormSubmit, som vidarebefordrar uppgifterna till VeteRo via e-post. Formuläret har en reservadress om tjänsten inte fungerar. En köpförfrågan är inte bindande; köpet bekräftas separat när kunden och VeteRo UF har kommit överens. Se integritetssidan för information om FormSubmit.
 
 ## Kvalitetskontroll
 

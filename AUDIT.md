@@ -110,3 +110,21 @@ Inga mejl, DMs, inlägg, annonser eller utskick skapas eller publiceras automati
 - Mallen lovar inte presentinslagning, lagerstatus eller leveransdatum. Kunden måste själv skicka mejlet.
 - Automatisk kontroll validerar logotypresurserna som faktiskt finns, frånvaro av recensionscopy och julklappsmejlets innehåll/kopiering. Felaktiga hänvisningar till saknade split-logotyper är nu borttagna.
 - Ändringarna är gjorda i granskningsgrenen `refresh/brand-logo-and-gift-mail-2026-12-01`; riktiga bilduppdateringar och publicering behöver verifieras i CI innan de slås ihop.
+
+
+## Uppdatering – köpresa och kundbetyg, 7 december 2026
+
+- Startsidan leder nu från sin primära knapp till produktpanelen på produktsidan.
+- Startsidan förklarar knytbandens och fackens funktion mer konkret utan att lägga till medicinska eller mätbaserade påståenden.
+- Jämförelseillustrationen har fått tydligare förklaringar för båda alternativen. Den är fortsatt märkt som en förenklad principillustration.
+- Produktsidan visar individuella kundbetyg: Marika 5/5, Frida 5/5 och Inga-Lil 4,5/5. Inget snittbetyg eller strukturerad aggregateRating läggs till.
+- Marika och Fridas återkoppling återges sammanfattat, inte som ordagranna citat. Inga-Lils skriftliga kommentar har inte lagts till eftersom den inte ingick i underlaget.
+- Automatiska kontroller uppdateras så att de kontrollerar att tre kundkort visas, att den faktiska jämförelsereglagen testas och att CTA:n leder rätt.
+
+
+## Uppdatering – FormSubmit och länkkontroll, 7 december 2026
+
+- Integritetssidan länkar nu till FormSubmits aktuella integritetspolicy på https://formsubmit.io/privacy/, uppdaterad 5 november 2026.
+- Den tidigare uppgiften om en generell lagringstid på 30 dagar har tagits bort eftersom den inte kunde styrkas mot den aktuella integritetspolicyn.
+- Länkkontrollen undantar FormSubmits co-värd eftersom formulärets adress är en POST-endpoint och tjänsten svarade med HTTP 521 på automatiska GET-kontroller. Denna ändring bekräftar inte att formuläret tar emot eller levererar mejl.
+- Formulärets faktiska leverans måste testas genom en riktig köpförfrågan och kontroll av mottagen e-post.
