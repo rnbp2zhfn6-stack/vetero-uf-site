@@ -109,9 +109,12 @@ if (!orderScript.includes("data-order-quantity") ||
     /currentInquiry\.mailto|data-order-mailto/.test(orderScript)) {
   fail("Order script should only calculate the subtotal; submissions go through the form backend.");
 }
+const privacyHtml = fs.readFileSync("integritet.html", "utf8");
 if (!fs.existsSync("tack.html") ||
-    !fs.readFileSync("integritet.html", "utf8").includes("FormSubmit")) {
-  fail("The thank-you page and third-party processing disclosure are required.");
+    !privacyHtml.includes("FormSubmit") ||
+    !privacyHtml.includes("https://formsubmit.io/privacy/") ||
+    privacyHtml.includes("FormSubmit uppger att deras formulärdata sparas i 30 dagar")) {
+  fail("The thank-you page and current third-party processing disclosure are required.");
 }
 const reviewSection = productHtml.match(/<section class="customer-reviews-section"[\s\S]*?<\/section>/i)?.[0] || "";
 if (!reviewSection) fail("Product page must show the customer review section.");
