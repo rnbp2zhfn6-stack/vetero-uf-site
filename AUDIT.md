@@ -1,14 +1,15 @@
 # Granskning av VeteRo UF:s webbplats
 
-**Datum:** 30 november 2026  
+**Senast uppdaterad:** 7 december 2026  
 **Repository:** `rnbp2zhfn6-stack/vetero-uf-site`  
-**Granskning:** separat branch `review/public-site-review-2026-11-30`
+**Publicering:** `main` via GitHub Pages · https://veterouf.com/  
+**Senaste fullständiga kvalitetskontroll före merge:** GitHub Actions run `47843394988` · alla fyra jobb godkända.
 
 ## Sammanfattning
 
-Webbplatsen är fortfarande en statisk HTML/CSS/JavaScript-sida på GitHub Pages. Det är en rimlig grund för fyra huvudsidor. Ändringarna nedan är gjorda i granskningsgrenen. De är inte publicerade på `main`.
+VeteRo är en statisk HTML/CSS/JavaScript-webbplats på GitHub Pages med fyra huvudsidor. Den här filen samlar den tidigare tekniska granskningen och de senaste ändringarna av design, produktinformation, köpresa, förtroende och tillgänglighet. Senaste ändringspaketet har passerat länk-, domän-, Schema.org-, Playwright/axe- och Lighthouse-kontroller före publicering.
 
-## Genomförda ändringar i granskningsgrenen
+## Tidigare granskning och genomförda ändringar
 
 - Enhetlig huvudmeny på startsida, produktsida, villkor och integritet. Länkarna till startsidans sektioner använder absoluta URL:er.
 - Interna anteckningar om UF-rådgivare och ofärdiga integritetsuppgifter har tagits bort från kundsidorna. Okända uppgifter ligger i `TODO-FYLL-I.md`.
@@ -142,6 +143,10 @@ Den tidigare FormSubmit-lösningen är borttagen. Uppgifterna skickas inte till 
 - Förändringarna är gjorda med HTML och CSS utan externa bibliotek, nya tredjepartsskript eller video.
 - Playwright/axe och mobil-/desktopkontroller ska verifiera måttskissen, sektionen och den befintliga Gmail-first-funktionen före publicering.
 
+
+## Uppdatering – publicering, 7 december 2026
+
+Ändringarna i helhetsgranskningen har slagits ihop via PR #17 efter att samtliga fyra kvalitetsjobb passerat. GitHub Pages publicerar från `main`. Kontrollera den publika domänen efter varje merge.
 
 ## Uppdatering – helhetsgranskning och säljflöde, 7 december 2026
 
