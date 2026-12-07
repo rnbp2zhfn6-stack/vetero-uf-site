@@ -93,28 +93,44 @@ for (const file of [
 }
 
 const orderScript = fs.readFileSync("js/site-config.js", "utf8");
+const orderHandler = fs.readFileSync("js/order-request-fallback.js", "utf8");
 const productHtml = fs.readFileSync("product.html", "utf8");
-if (!/action="https:\/\/formsubmit\.co\/vetero\.uf@gmail\.com"/.test(productHtml) ||
-    !/id="order-request"[^>]*method="POST"/.test(productHtml) ||
-    !productHtml.includes('name="_next" value="https://veterouf.com/tack.html"') ||
-    !productHtml.includes('name="_honey"') ||
-    !productHtml.includes('name="_autoresponse"') ||
+const privacyHtml = fs.readFileSync("integritet.html", "utf8");
+const orderForm = productHtml.match(/<form\\b[^>]*id="order-request"[^>]*>/i)?.[0] || "";
+if (!orderForm.includes("data-order-request") ||
+    /\\baction\\s*=|\\bmethod\\s*=/i.test(orderForm) ||
     !/id="order-name"[^>]*required/.test(productHtml) ||
     !/id="order-email"[^>]*required/.test(productHtml) ||
-    !/id="order-privacy"[^>]*required/.test(productHtml)) {
-  fail("Product inquiry must use the configured POST backend, thank-you page, honeypot and required fields.");
+    !/id="order-privacy"[^>]*required/.test(productHtml) ||
+    !productHtml.includes("Fortsätt till Gmail")) {
+  fail("The order form must validate customer details and use the Gmail-first email flow without a form backend.");
+}
+if (/formsubmit/i.test(productHtml + orderHandler + privacyHtml)) {
+  fail("FormSubmit must be completely removed from the customer order flow and privacy page.");
+}
+for (const required of [
+  "https://mail.google.com/mail/?",
+  "Öppna i Gmail",
+  "mailto:vetero.uf@gmail.com",
+  "Öppna i annat e-postprogram",
+  "Kopiera mejlmallen",
+  "navigator.clipboard.writeText",
+  "window.open"
+]) {
+  if (!orderHandler.includes(required)) fail("Email order handler is missing " + required);
+}
+if (!orderHandler.includes("Färdig mejlmall") ||
+    !orderHandler.includes("Jag vill skicka en köpförfrågan:") ||
+    !orderHandler.includes("Köpförfrågan – VeteRo UF")) {
+  fail("Email fallback must include a complete, ready-to-send customer template.");
 }
 if (!orderScript.includes("data-order-quantity") ||
     !orderScript.includes("data-order-subtotal-label") ||
-    /currentInquiry\.mailto|data-order-mailto/.test(orderScript)) {
-  fail("Order script should only calculate the subtotal; submissions go through the form backend.");
+    /currentInquiry\\.mailto|data-order-mailto/.test(orderScript)) {
+  fail("Order script should only calculate the subtotal; the email handler prepares the message.");
 }
-const privacyHtml = fs.readFileSync("integritet.html", "utf8");
-if (!fs.existsSync("tack.html") ||
-    !privacyHtml.includes("FormSubmit") ||
-    !privacyHtml.includes("https://formsubmit.io/privacy/") ||
-    privacyHtml.includes("FormSubmit uppger att deras formulärdata sparas i 30 dagar")) {
-  fail("The thank-you page and current third-party processing disclosure are required.");
+if (/FormSubmit|formsubmit/i.test(privacyHtml)) {
+  fail("Privacy page must describe local email drafting, not an external form backend.");
 }
 const reviewSection = productHtml.match(/<section class="customer-reviews-section"[\s\S]*?<\/section>/i)?.[0] || "";
 if (!reviewSection) fail("Product page must show the customer review section.");
