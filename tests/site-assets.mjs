@@ -92,6 +92,21 @@ for (const file of [
   if (!fs.existsSync(file)) fail("Missing local asset " + file);
 }
 
+for (const page of ["index.html", "product.html"]) {
+  const html = fs.readFileSync(page, "utf8");
+  if (!html.includes('<link rel="preload" as="image" href="./assets/vetero-product-main.webp" fetchpriority="high">')) {
+    fail(page + " must preload the main product image used in the first viewport.");
+  }
+  if (!html.includes('<script defer src="./js/vetero-effects-config.js"></script>') ||
+      /<script src="\.\/js\/vetero-effects-config\.js"/.test(html)) {
+    fail(page + " must defer the non-critical effects configuration instead of blocking HTML parsing.");
+  }
+  if (!html.includes('document.documentElement.classList.remove("no-js")') ||
+      !html.includes('document.documentElement.classList.add("js")')) {
+    fail(page + " must preserve the early JavaScript/no-JavaScript layout switch.");
+  }
+}
+
 const orderScript = fs.readFileSync("js/site-config.js", "utf8");
 const orderHandler = fs.readFileSync("js/order-request-fallback.js", "utf8");
 const productHtml = fs.readFileSync("product.html", "utf8");
