@@ -7,6 +7,7 @@ const sourceFiles = [
   ...fs.readdirSync("js").filter(file => file.endsWith(".js")).map(file => path.join("js", file)),
   "site.css",
   "site-refresh.css",
+  "site-refinement.css",
   "sitemap.xml"
 ];
 
@@ -108,8 +109,8 @@ for (const page of ["index.html", "product.html"]) {
 }
 
 const homepageHtml = fs.readFileSync("index.html", "utf8");
-if (!homepageHtml.includes("<span>En vetekudde.</span><em>Genomtänkt inifrån och ut.</em>")) {
-  fail("Homepage must use the new product-led editorial headline.");
+if (!homepageHtml.includes("<span>En vetekudde.</span><em>Med knytband och sydda fack.</em>")) {
+  fail("Homepage must state the product and its two main construction features in the hero headline.");
 }
 for (const page of ["index.html", "product.html", "villkor.html", "integritet.html"]) {
   const html = fs.readFileSync(page, "utf8");
@@ -208,16 +209,17 @@ for (const page of ["index.html", "product.html", "villkor.html", "integritet.ht
 }
 const homepageFaqHtml = fs.readFileSync("index.html", "utf8");
 const countFaqItems = html => (html.match(/<details[^>]*>/gi) || []).length;
-if (countFaqItems(homepageFaqHtml) < 6) {
-  fail("Homepage must include at least 6 useful FAQ entries.");
+if (countFaqItems(homepageFaqHtml) < 4) {
+  fail("Homepage must include at least 4 useful FAQ entries without duplicating the product-page FAQ.");
 }
 if (countFaqItems(productHtml) < 9) {
   fail("Product page must include at least 9 useful FAQ entries.");
 }
 for (const required of [
-  "Vad är en vetekudde?",
   "Varför har VeteRo sydda fack?",
-  "Hur beställer jag och vad kostar frakten?"
+  "Kan jag använda den varm eller kall?",
+  "Var kommer materialet ifrån?",
+  "Hur beställer jag?"
 ]) {
   if (!homepageFaqHtml.includes(required)) fail("Homepage FAQ is missing " + required);
 }
