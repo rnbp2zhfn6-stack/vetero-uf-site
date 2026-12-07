@@ -113,11 +113,13 @@ if (!fs.existsSync("tack.html") ||
     !fs.readFileSync("integritet.html", "utf8").includes("FormSubmit")) {
   fail("The thank-you page and third-party processing disclosure are required.");
 }
-if (/customer-reviews-section|4,8 av 5|Marika · Kund|Frida · Kund|Inga-Lil · Kund/i.test(productHtml)) {
-  fail("Unverified customer testimonials or ratings must not be published.");
+const reviewSection = productHtml.match(/<section class="customer-reviews-section"[\\s\\S]*?<\\/section>/i)?.[0] || "";
+if (!reviewSection) fail("Product page must show the customer review section.");
+for (const required of ["Marika", "Frida", "Inga-Lil", "5/5", "4,5/5"]) {
+  if (!reviewSection.includes(required)) fail("Customer review section is missing " + required + ".");
 }
-if (/Det säger de som köpt VeteRo|Omdömena kommer från kunder som köpt VeteRo|4,8 av 5 i snitt/i.test(productHtml)) {
-  fail("Old customer-review copy must not be published.");
+if (/4,8 av 5|4,8 av 5 i snitt|verified buyer|verifierad köpare/i.test(reviewSection)) {
+  fail("Do not display an unsupported review average or purchase-verification claim.");
 }
 for (const page of ["index.html", "product.html", "villkor.html", "integritet.html", "404.html", "qr-kod.html"]) {
   const html = fs.readFileSync(page, "utf8");
