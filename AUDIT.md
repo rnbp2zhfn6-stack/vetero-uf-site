@@ -143,6 +143,21 @@ Den tidigare FormSubmit-lösningen är borttagen. Uppgifterna skickas inte till 
 - Playwright/axe och mobil-/desktopkontroller ska verifiera måttskissen, sektionen och den befintliga Gmail-first-funktionen före publicering.
 
 
+## Uppdatering – helhetsgranskning och säljflöde, 7 december 2026
+
+- Startsidan har fått två godkända kundcitat med betyg och tydliga länkar till produktsidan.
+- Startsidan förklarar nu pris, storlek, konstruktion och att köpförfrågan inte är bindande redan i heron.
+- Sociala länkar till Instagram och TikTok har lyfts från sidfoten till en egen, diskret sektion. Ingen extern feed bäddas in.
+- Produktsidans köpdel visar korta produktfakta och tre steg för köpförfrågan.
+- Kunden ser produktpriset för valt antal, en tydlig förklaring om frakt och en länk till integritetsinformationen. Den obligatoriska kryssrutan om att ha läst policyn har tagits bort; informationen finns kvar direkt vid formuläret.
+- Den tidigare generiska säkerhetslistan har ersatts med bekräftad information om användning och skötsel: örngott 40 °C enligt bruksanvisningen, innerkudden ska inte tvättas eller blötas och uppvärmning följer den medföljande bruksanvisningen.
+- Kundernas varierande tygmönster förklaras tydligt på produktsidan och i FAQ.
+- Köp- och leveransvillkoren beskriver nu den faktiska Gmail-/mejlprocessen i rätt ordning.
+- Nya regressionstester täcker kundcitat, sociala länkar, köpförfrågans steg och att mejlutkastet inte påstår att kunden kryssat i en integritetsruta.
+- Kundservice-svarsmallar har skapats internt. De innehåller platshållare för frakt, betalning, leverans och tillgänglighet som gruppen måste fylla i innan användning.
+
+Begränsning: ingen konverteringsdata eller riktig besökarstatistik finns installerad. Prioriteringarna bygger därför på en granskning av innehåll, kod, användarflöde och etablerad e-handels-UX-forskning, inte på uppmätta köpresultat.
+
 ## Uppdatering – mobil laddningsprioritet, 7 december 2026
 
 Lighthouse-körningen från 7 december visade 92–93 i mobil prestanda på produkt- och startsidan, med LCP omkring 3,1–3,2 sekunder i den lokala testmiljön. Desktop nådde 100 i prestanda. LCP-värdena ligger över målet 2,5 sekunder och bör därför förbättras, även om den lokala mätningen inte är samma sak som fältdata från riktiga besök.
