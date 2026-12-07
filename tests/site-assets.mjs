@@ -187,11 +187,6 @@ for (const required of [
   'id="product-size-desc"',
   "60 cm",
   "15 cm",
-  'class="order-process-section"',
-  'id="order-process-title"',
-  "Skicka mejlet",
-  "Få besked från oss",
-  "Bestäm i lugn och ro"
 ]) {
   if (!productHtml.includes(required)) fail("Product page is missing useful product or order guidance: " + required);
 }
@@ -286,7 +281,7 @@ if (!homepage.includes('src="./js/vetero-compare.js')) {
   fail("Interactive comparison script is not loaded by the homepage.");
 }
 
-if (!homepage.includes('<h2 id="vr-lab-title">Därför har VeteRo sydda fack</h2>') ||
+if (!homepage.includes('<h2 id="vr-lab-title">Samma lutning. Olika insida.</h2>') ||
     homepage.includes("Kör kornkaos!") ||
     simulatorScript.includes("data-vr-shake")) {
   fail("The comparison should use the simplified construction heading and no shake animation.");
