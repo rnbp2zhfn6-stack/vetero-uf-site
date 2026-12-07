@@ -113,7 +113,9 @@ if (!homepageHtml.includes("<span>En vetekudde.</span><em>Genomtänkt inifrån o
 }
 for (const page of ["index.html", "product.html", "villkor.html", "integritet.html"]) {
   const html = fs.readFileSync(page, "utf8");
-  const nav = html.match(/<nav class="nav" id="main-nav"[\\s\\S]*?<\\/nav>/)?.[0] || "";
+  const navStart = html.indexOf('<nav class="nav" id="main-nav"');
+  const navEnd = html.indexOf("</nav>", navStart);
+  const nav = navStart >= 0 && navEnd >= 0 ? html.slice(navStart, navEnd + 6) : "";
   const links = [...nav.matchAll(/<a href="([^"]+)"/g)].map(match => match[1]);
   const expected = [
     "https://veterouf.com/product.html",
