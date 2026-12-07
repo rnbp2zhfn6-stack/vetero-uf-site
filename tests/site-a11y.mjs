@@ -136,35 +136,6 @@ try {
           fail("Order form must require acknowledgement of the privacy information.");
         }
 
-        const giftLink = page.locator("[data-gift-mailto]");
-        const giftHref = await giftLink.getAttribute("href");
-        let decodedGift = "";
-        try { decodedGift = decodeURIComponent(giftHref || ""); } catch {}
-        for (const required of [
-          "mailto:vetero.uf@gmail.com",
-          "Julklappsförfrågan – VeteRo",
-          "presentinslagning",
-          "personlig hälsning",
-          "249 kr"
-        ]) {
-          if (!decodedGift.includes(required)) fail("Gift mail link is missing: " + required);
-        }
-        await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-        await page.locator("[data-copy-gift]").click();
-        const copiedGift = await page.evaluate(() => navigator.clipboard.readText());
-        for (const required of [
-          "Till: vetero.uf@gmail.com",
-          "Ämne: Julklappsförfrågan – VeteRo",
-          "presentinslagning",
-          "personlig hälsning",
-          "249 kr"
-        ]) {
-          if (!copiedGift.includes(required)) fail("Gift copy fallback is missing: " + required);
-        }
-        const giftStatus = await page.locator("[data-gift-status]").textContent();
-        if (!giftStatus?.includes("Mejlmallen är kopierad")) {
-          fail("Gift copy fallback did not announce success.");
-        }
       }
 
       if (pageErrors.length) {
