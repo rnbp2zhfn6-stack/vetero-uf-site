@@ -69,7 +69,7 @@ if (form) {
       });
 
       const result = await response.json().catch(() => null);
-      if (!response.ok || !result || result.success !== "true") {
+      if (!response.ok || !result || !(result.success === true || result.success === "true")) {
         throw new Error("Formulärtjänsten bekräftade inte mottagandet.");
       }
 
