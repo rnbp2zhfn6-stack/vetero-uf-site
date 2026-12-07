@@ -102,6 +102,15 @@ try {
       }
 
       if (pageInfo.name === "produkt" && viewport.name === "mobil-390") {
+        const sizeDiagram = page.locator(".product-size-diagram");
+        if (!(await sizeDiagram.isVisible()) ||
+            !(await sizeDiagram.locator("svg[aria-labelledby]").count())) {
+          fail("The product dimension diagram must be visible and accessible on mobile.");
+        }
+        const orderSteps = page.locator(".order-process-section .order-process-step");
+        if (await orderSteps.count() !== 3) {
+          fail("Product page must explain the three steps from inquiry to purchase.");
+        }
         const reviewCards = page.locator(".customer-reviews-section .customer-review-card");
         if (await reviewCards.count() !== 3) fail("Product page must display all three customer review cards.");
         for (const reviewer of ["Marika", "Frida", "Inga-Lil"]) {
@@ -133,6 +142,15 @@ try {
         const otherMailLink = status.locator('a[href^="mailto:"]');
         const template = status.locator(".order-request-template");
         if (await gmailLink.count() !== 1) fail("Gmail must be the primary email option.");
+        const gmailHref = await gmailLink.getAttribute("href");
+        const gmailUrl = new URL(gmailHref);
+        const gmailBody = gmailUrl.searchParams.get("body") || "";
+        if (gmailUrl.searchParams.get("to") !== "vetero.uf@gmail.com" ||
+            !gmailBody.includes("Testköpare") ||
+            !gmailBody.includes("Antal kuddar: 2") ||
+            !gmailBody.includes("498 kr")) {
+          fail("Gmail draft must include the correct recipient, customer details, quantity and calculated total."); 
+        }
         if (await otherMailLink.count() !== 1) fail("A default email app fallback must be available.");
         if (!(await template.inputValue()).includes("Testköpare") ||
             !(await template.inputValue()).includes("498 kr")) {
