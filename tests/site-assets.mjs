@@ -228,7 +228,7 @@ for (const required of [
 }
 for (const required of [
   "Hur rengör jag kudden?",
-  "Hur värmer jag VeteRo?",
+  "Hur värmer jag vetekudden?",
   "Är en köpförfrågan bindande?"
 ]) {
   if (!productHtml.includes(required)) fail("Product FAQ is missing " + required);
