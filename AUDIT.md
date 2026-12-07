@@ -120,3 +120,11 @@ Inga mejl, DMs, inlägg, annonser eller utskick skapas eller publiceras automati
 - Produktsidan visar individuella kundbetyg: Marika 5/5, Frida 5/5 och Inga-Lil 4,5/5. Inget snittbetyg eller strukturerad aggregateRating läggs till.
 - Marika och Fridas återkoppling återges sammanfattat, inte som ordagranna citat. Inga-Lils skriftliga kommentar har inte lagts till eftersom den inte ingick i underlaget.
 - Automatiska kontroller uppdateras så att de kontrollerar att tre kundkort visas, att den faktiska jämförelsereglagen testas och att CTA:n leder rätt.
+
+
+## Uppdatering – FormSubmit och länkkontroll, 7 december 2026
+
+- Integritetssidan länkar nu till FormSubmits aktuella integritetspolicy på https://formsubmit.io/privacy/, uppdaterad 5 november 2026.
+- Den tidigare uppgiften om en generell lagringstid på 30 dagar har tagits bort eftersom den inte kunde styrkas mot den aktuella integritetspolicyn.
+- Länkkontrollen undantar FormSubmits co-värd eftersom formulärets adress är en POST-endpoint och tjänsten svarade med HTTP 521 på automatiska GET-kontroller. Denna ändring bekräftar inte att formuläret tar emot eller levererar mejl.
+- Formulärets faktiska leverans måste testas genom en riktig köpförfrågan och kontroll av mottagen e-post.
