@@ -22,7 +22,7 @@ Den här filen innehåller endast sådant som kräver ett beslut, ett riktigt te
 - [ ] Kontrollera vilka uppgifter om skatt/moms som ska anges för UF-företaget.
 
 ### Produkt och säkerhet
-- [ ] Bekräfta tvättråd för örngottet och hur innerkudden ska hanteras.
+- [x] Tvättråd bekräftat av gruppen: ta ut innerkudden. Örngottet tvättas i 40 °C enligt bruksanvisningen; innerkudden med vete ska inte tvättas eller blötas.
 - [ ] Mät hur länge värmen håller under en dokumenterad och upprepad metod innan någon tid anges offentligt.
 - [ ] Bekräfta uppvärmningsinstruktioner för just VeteRo från den godkända bruksanvisningen: mikro, effekt, tid, eventuell paus och övriga villkor.
 - [ ] Bekräfta om ugn får användas och i så fall exakt metod.
