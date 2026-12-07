@@ -131,6 +131,9 @@ for (const page of ["index.html", "product.html", "villkor.html", "integritet.ht
 const orderScript = fs.readFileSync("js/site-config.js", "utf8");
 const orderHandler = fs.readFileSync("js/order-request-fallback.js", "utf8");
 const productHtml = fs.readFileSync("product.html", "utf8");
+if (/\bundefined\b/.test(productHtml)) {
+  fail("Product page must not contain a stray undefined token.");
+}
 if (!productHtml.includes('data-product-main src="./assets/vetero-product-main.webp"') ||
     !/<img[^>]*data-product-main[^>]*fetchpriority="high"/.test(productHtml)) {
   fail("The main product image must have high fetch priority to match its preload.");
