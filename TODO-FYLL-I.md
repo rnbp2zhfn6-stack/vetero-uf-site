@@ -32,7 +32,7 @@ Den här filen innehåller endast sådant som kräver ett beslut, ett riktigt te
 
 ## 2. Statistik och externa tjänster
 - [ ] Välj om ni ska ha ett cookiefritt statistikverktyg, exempelvis GoatCounter eller Plausible. Inget statistikskript är installerat.
-- [ ] Granska FormSubmit som formulärtjänst: villkor, eventuell kostnad, datalagring och personuppgiftsbiträdesvillkor. Tjänsten tar emot köpförfrågan och vidarebefordrar den via e-post. Testa ett riktigt formulärinskick och kontrollera att mejlet når inkorgen innan ni förlitar er på flödet.
+- [ ] Testa köpförfrågan från en riktig mobil och dator: kontrollera att Gmail öppnas med rätt mottagare, ämne, namn, e-post, antal och meddelande. Skicka ett testmejl och kontrollera att det kommer fram. Testa även länken till annat e-postprogram och kopieringsmallen om Gmail inte används.
 - [ ] Bekräfta Search Console-ägarskap via ert Google-konto om ni vill använda Google Search Console.
 
 ## 3. Domän, HTTPS och nätverk
