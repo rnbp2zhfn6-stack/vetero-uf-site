@@ -9,7 +9,7 @@ Hej [kundens namn],
 Tack för din beställning av VeteRo.
 
 **Beställning**
-- Produkt: VeteRo vetekudde, 15 × 60 cm
+- Produkt: Vetekudde med knytband, 15 × 60 cm
 - Antal: [antal]
 - Pris per styck: [pris]
 - Frakt: [fraktkostnad eller överenskommen upphämtning]
