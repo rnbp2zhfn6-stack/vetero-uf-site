@@ -48,7 +48,7 @@
     const middle = 110;
     const bottom = 184;
     const columns = 8;
-    const grainsPerCompartment = 4;
+    const grainsPerCompartment = 8;
     const cellWidth = (right - left) / columns;
 
     for (let i = 0; i < columns * 2 * grainsPerCompartment; i += 1) {
@@ -136,10 +136,10 @@
     }
     if (status) {
       if (value === 0) {
-        status.textContent = "Kuddarna ligger plant. Dra reglaget för att ändra lutningen.";
+        status.textContent = "Kuddarna ligger plant. Dra reglaget för att jämföra hur fyllningen rör sig.";
       } else {
         const direction = value > 0 ? "höger" : "vänster";
-        status.textContent = `När kuddarna lutar åt ${direction} kan vetet i kudden utan fack röra sig mot den lägre änden. I VeteRo begränsar facken hur fyllningen kan förflyttas.`;
+        status.textContent = `När kuddarna lutar åt ${direction} kan vetet i kudden utan fack samlas mot den lägre änden. VeteRos fack delar upp fyllningen och begränsar hur långt den kan förflyttas.`;
       }
     }
   }
