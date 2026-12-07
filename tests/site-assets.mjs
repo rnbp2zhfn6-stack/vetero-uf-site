@@ -248,7 +248,7 @@ if (!productHtml.includes("<h1>Vetekudde med knytband</h1>")) {
 }
 
 for (const required of [
-  "Varför har VeteRo sydda fack?",
+  "Varför har vetekudden sydda fack?",
   "Kan jag använda den varm eller kall?",
   "Var kommer materialet ifrån?",
   "Hur beställer jag?"
