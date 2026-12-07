@@ -107,6 +107,24 @@ for (const page of ["index.html", "product.html"]) {
   }
 }
 
+const homepageHtml = fs.readFileSync("index.html", "utf8");
+if (!homepageHtml.includes("<span>En vetekudde.</span><em>Genomtänkt inifrån och ut.</em>")) {
+  fail("Homepage must use the new product-led editorial headline.");
+}
+for (const page of ["index.html", "product.html", "villkor.html", "integritet.html"]) {
+  const html = fs.readFileSync(page, "utf8");
+  const nav = html.match(/<nav class="nav" id="main-nav"[\\s\\S]*?<\\/nav>/)?.[0] || "";
+  const links = [...nav.matchAll(/<a href="([^"]+)"/g)].map(match => match[1]);
+  const expected = [
+    "https://veterouf.com/product.html",
+    "https://veterouf.com/index.html#kornen",
+    "https://veterouf.com/index.html#material",
+    "https://veterouf.com/index.html#om-oss"
+  ];
+  if (JSON.stringify(links) !== JSON.stringify(expected)) {
+    fail(page + " must use the reduced four-link main navigation.");
+  }
+}
 const orderScript = fs.readFileSync("js/site-config.js", "utf8");
 const orderHandler = fs.readFileSync("js/order-request-fallback.js", "utf8");
 const productHtml = fs.readFileSync("product.html", "utf8");
