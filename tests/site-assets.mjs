@@ -96,9 +96,12 @@ const orderScript = fs.readFileSync("js/site-config.js", "utf8");
 const orderHandler = fs.readFileSync("js/order-request-fallback.js", "utf8");
 const productHtml = fs.readFileSync("product.html", "utf8");
 const privacyHtml = fs.readFileSync("integritet.html", "utf8");
-const orderForm = productHtml.match(/<form\\b[^>]*id="order-request"[^>]*>/i)?.[0] || "";
+const formStart = productHtml.indexOf('<form class="order-request-form"');
+const formEnd = productHtml.indexOf(">", formStart);
+const orderForm = formStart >= 0 && formEnd >= 0 ? productHtml.slice(formStart, formEnd + 1) : "";
 if (!orderForm.includes("data-order-request") ||
-    /\\baction\\s*=|\\bmethod\\s*=/i.test(orderForm) ||
+    orderForm.includes("action=") ||
+    orderForm.includes("method=") ||
     !/id="order-name"[^>]*required/.test(productHtml) ||
     !/id="order-email"[^>]*required/.test(productHtml) ||
     !/id="order-privacy"[^>]*required/.test(productHtml) ||
