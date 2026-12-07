@@ -121,7 +121,7 @@ try {
         }
         const inquiryNote = page.locator(".order-email-note");
         const inquiryText = await inquiryNote.innerText();
-        if (!inquiryNote.isVisible() ||
+        if (!(await inquiryNote.isVisible()) ||
             !inquiryText.includes("tryck själv på Skicka") ||
             !inquiryText.includes("inte bindande")) {
           fail("Product page must explain that the customer sends the email and the inquiry is non-binding.");
