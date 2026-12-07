@@ -294,8 +294,8 @@ if (!homepage.includes('<h2 id="vr-lab-title">Samma lutning. Olika insida.</h2>'
 
 
 const termsHtml = fs.readFileSync("villkor.html", "utf8");
-const privacyHtml = fs.readFileSync("integritet.html", "utf8");
-for (const [pageName, html] of [["villkor.html", termsHtml], ["integritet.html", privacyHtml]]) {
+const privacyPageContent = fs.readFileSync("integritet.html", "utf8");
+for (const [pageName, html] of [["villkor.html", termsHtml], ["integritet.html", privacyPageContent]]) {
   if (!html.includes('class="header-cta" href="https://veterouf.com/product.html#order-request">Fråga om kudden')) {
     fail(pageName + " must describe the real non-binding inquiry flow in the header CTA.");
   }
