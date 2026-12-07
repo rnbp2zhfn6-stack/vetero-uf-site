@@ -50,3 +50,16 @@ GitHub Actions-runnern fick:
 Följande headers saknades i HTTPS-svaret: Strict-Transport-Security, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy och Permissions-Policy.
 
 **Åtgärd som krävs:** kontrollera och aktivera/verifiera Enforce HTTPS i GitHub repository Settings → Pages. Detta är inte ändrat från den här arbetsgrenen. Ändra inte DNS, Cloudflare eller kontoinställningar utan gruppens uttryckliga godkännande.
+
+
+## Faktiskt testresultat – 7 december 2026
+
+GitHub Actions-runnern fick:
+- `https://veterouf.com/`: HTTP 200, slutadress `https://veterouf.com/`.
+- `http://veterouf.com/`: HTTP 200 efter omdirigering till `https://veterouf.com/`.
+- `https://www.veterouf.com/`: HTTP 200, slutadress `https://veterouf.com/`.
+- GitHub Pages fallback-URL: HTTP 200, slutadress `https://veterouf.com/`.
+
+Följande response headers saknades fortsatt: Strict-Transport-Security, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy och Permissions-Policy.
+
+Det observerade HTTPS-beteendet är bättre än resultatet från 30 november. Kontrollera ändå Enforce HTTPS direkt i GitHub Pages-inställningarna. Den här granskningen har inte ändrat kontoinställningar eller DNS. Vanlig GitHub Pages-konfiguration ger inte samma kontroll över egna response headers som en egen proxy eller värd.
