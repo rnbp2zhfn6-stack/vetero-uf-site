@@ -328,7 +328,7 @@ for (const [index, entry] of sitemapEntries.entries()) {
     fail("Sitemap entry #" + (index + 1) + " is missing a valid lastmod date.");
   }
 }
-const sitemapDates = [...sitemap.matchAll(/<lastmod>(\\d{4}-\\d{2}-\\d{2})<\\/lastmod>/gi)].map(match => match[1]);
+const sitemapDates = [...sitemap.matchAll(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/gi)].map(match => match[1]);
 if (sitemapDates.length !== sitemapEntries.length || sitemapDates.some(date => date !== "2026-12-07")) {
   fail("Sitemap lastmod dates must match the current content update.");
 }
