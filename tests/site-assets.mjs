@@ -7,6 +7,7 @@ const sourceFiles = [
   ...fs.readdirSync("js").filter(file => file.endsWith(".js")).map(file => path.join("js", file)),
   "site.css",
   "site-refresh.css",
+  "site-refinement.css",
   "sitemap.xml"
 ];
 
@@ -107,9 +108,32 @@ for (const page of ["index.html", "product.html"]) {
   }
 }
 
+const homepageHtml = fs.readFileSync("index.html", "utf8");
+if (!homepageHtml.includes("<span>En vetekudde.</span><em>Med knytband och sydda fack.</em>")) {
+  fail("Homepage must state the product and its two main construction features in the hero headline.");
+}
+for (const page of ["index.html", "product.html", "villkor.html", "integritet.html"]) {
+  const html = fs.readFileSync(page, "utf8");
+  const navStart = html.indexOf('<nav class="nav" id="main-nav"');
+  const navEnd = html.indexOf("</nav>", navStart);
+  const nav = navStart >= 0 && navEnd >= 0 ? html.slice(navStart, navEnd + 6) : "";
+  const links = [...nav.matchAll(/<a href="([^"]+)"/g)].map(match => match[1]);
+  const expected = [
+    "https://veterouf.com/product.html",
+    "https://veterouf.com/index.html#kornen",
+    "https://veterouf.com/index.html#material",
+    "https://veterouf.com/index.html#om-oss"
+  ];
+  if (JSON.stringify(links) !== JSON.stringify(expected)) {
+    fail(page + " must use the reduced four-link main navigation.");
+  }
+}
 const orderScript = fs.readFileSync("js/site-config.js", "utf8");
 const orderHandler = fs.readFileSync("js/order-request-fallback.js", "utf8");
 const productHtml = fs.readFileSync("product.html", "utf8");
+if (/\bundefined\b/.test(productHtml)) {
+  fail("Product page must not contain a stray undefined token.");
+}
 if (!productHtml.includes('data-product-main src="./assets/vetero-product-main.webp"') ||
     !/<img[^>]*data-product-main[^>]*fetchpriority="high"/.test(productHtml)) {
   fail("The main product image must have high fetch priority to match its preload.");
@@ -167,11 +191,6 @@ for (const required of [
   'id="product-size-desc"',
   "60 cm",
   "15 cm",
-  'class="order-process-section"',
-  'id="order-process-title"',
-  "Skicka mejlet",
-  "Få besked från oss",
-  "Bestäm i lugn och ro"
 ]) {
   if (!productHtml.includes(required)) fail("Product page is missing useful product or order guidance: " + required);
 }
@@ -193,16 +212,17 @@ for (const page of ["index.html", "product.html", "villkor.html", "integritet.ht
 }
 const homepageFaqHtml = fs.readFileSync("index.html", "utf8");
 const countFaqItems = html => (html.match(/<details[^>]*>/gi) || []).length;
-if (countFaqItems(homepageFaqHtml) < 6) {
-  fail("Homepage must include at least 6 useful FAQ entries.");
+if (countFaqItems(homepageFaqHtml) < 4) {
+  fail("Homepage must include at least 4 useful FAQ entries without duplicating the product-page FAQ.");
 }
 if (countFaqItems(productHtml) < 9) {
   fail("Product page must include at least 9 useful FAQ entries.");
 }
 for (const required of [
-  "Vad är en vetekudde?",
   "Varför har VeteRo sydda fack?",
-  "Hur beställer jag och vad kostar frakten?"
+  "Kan jag använda den varm eller kall?",
+  "Var kommer materialet ifrån?",
+  "Hur beställer jag?"
 ]) {
   if (!homepageFaqHtml.includes(required)) fail("Homepage FAQ is missing " + required);
 }
@@ -266,7 +286,7 @@ if (!homepage.includes('src="./js/vetero-compare.js')) {
   fail("Interactive comparison script is not loaded by the homepage.");
 }
 
-if (!homepage.includes('<h2 id="vr-lab-title">Därför har VeteRo sydda fack</h2>') ||
+if (!homepage.includes('<h2 id="vr-lab-title">Samma lutning. Olika insida.</h2>') ||
     homepage.includes("Kör kornkaos!") ||
     simulatorScript.includes("data-vr-shake")) {
   fail("The comparison should use the simplified construction heading and no shake animation.");

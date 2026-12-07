@@ -16,13 +16,10 @@ const viewports = [
   { name: "dator-1440", width: 1440, height: 900 }
 ];
 const expectedNav = [
-  "https://veterouf.com/index.html#hem",
   "https://veterouf.com/product.html",
   "https://veterouf.com/index.html#kornen",
   "https://veterouf.com/index.html#material",
-  "https://veterouf.com/index.html#om-oss",
-  "https://veterouf.com/index.html#faq",
-  "https://veterouf.com/index.html#kontakt"
+  "https://veterouf.com/index.html#om-oss"
 ];
 
 fs.mkdirSync("test-results/screenshots", { recursive: true });
@@ -122,9 +119,17 @@ try {
             !(await sizeDiagram.locator("svg[aria-labelledby]").count())) {
           fail("The product dimension diagram must be visible and accessible on mobile.");
         }
-        const orderSteps = page.locator(".order-process-section .order-process-step");
-        if (await orderSteps.count() !== 3) {
-          fail("Product page must explain the three steps from inquiry to purchase.");
+        const purchaseTop = await page.locator("#bestall").evaluate(node => node.getBoundingClientRect().top + window.scrollY);
+        const eventPhotoTop = await page.locator(".product-event-section").evaluate(node => node.getBoundingClientRect().top + window.scrollY);
+        if (eventPhotoTop <= purchaseTop || await page.locator(".product-layout .product-event-photo").count()) {
+          fail("The mobile purchase panel must appear before the secondary market photo.");
+        }
+        const inquiryNote = page.locator(".order-email-note");
+        const inquiryText = await inquiryNote.innerText();
+        if (!(await inquiryNote.isVisible()) ||
+            !inquiryText.includes("tryck själv på Skicka") ||
+            !inquiryText.includes("inte bindande")) {
+          fail("Product page must explain that the customer sends the email and the inquiry is non-binding.");
         }
         const reviewCards = page.locator(".customer-reviews-section .customer-review-card");
         if (await reviewCards.count() !== 3) fail("Product page must display all three customer review cards.");
