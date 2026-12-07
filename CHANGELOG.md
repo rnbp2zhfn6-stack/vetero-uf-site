@@ -204,3 +204,13 @@
 - Lagt till köpförfrågegenerator för 1, 2 eller 3+ kuddar, prisindikation, färdig mailto-länk och kopiering av mejladress/ämne/meddelande.
 - Utökat CI med webbläsartester för reglage, scenarier, materiallager, prisräkning, mejllänk och kopiering.
 - Alla kundmejl startas av besökaren själv. Ingen automatisk beställning, sändning eller extern formulärtjänst används.
+
+
+## 7 december 2026 – Gmail först i köpförfrågan
+
+- Tagit bort FormSubmit helt från köpförfrågan och integritetssidan.
+- Formuläret skapar nu ett färdigt mejl och öppnar Gmail med mottagare, ämne och uppgifter ifyllda.
+- Kunden måste själv trycka på Skicka; webbplatsen skickar inga mejl automatiskt.
+- Lagt till reservväg via kundens vanliga e-postprogram samt en komplett kopierbar mejlmall.
+- Uppdaterat integritetstexten så att det framgår att uppgifter förs till Google när Gmail-utkastet öppnas.
+- Lagt till webbläsartester för Gmail-länken, alternativ e-postapp, kopierbar mall och frånvaro av externt formulärbackend.

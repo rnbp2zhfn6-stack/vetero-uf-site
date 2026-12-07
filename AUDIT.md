@@ -128,3 +128,8 @@ Inga mejl, DMs, inlägg, annonser eller utskick skapas eller publiceras automati
 - Den tidigare uppgiften om en generell lagringstid på 30 dagar har tagits bort eftersom den inte kunde styrkas mot den aktuella integritetspolicyn.
 - Länkkontrollen undantar FormSubmits co-värd eftersom formulärets adress är en POST-endpoint och tjänsten svarade med HTTP 521 på automatiska GET-kontroller. Denna ändring bekräftar inte att formuläret tar emot eller levererar mejl.
 - Formulärets faktiska leverans måste testas genom en riktig köpförfrågan och kontroll av mottagen e-post.
+
+
+## Uppdatering – köpförfrågan utan FormSubmit, 7 december 2026
+
+Den tidigare FormSubmit-lösningen är borttagen. Uppgifterna skickas inte till en tredjepartsformulärtjänst. Kundens webbläsare skapar i stället ett färdigifyllt Gmail-utkast som förstahandsval. Kunden måste själv trycka på Skicka. För kunder som inte använder Gmail finns en länk till standard-e-postprogrammet och en kopierbar mejlmall. Integritetssidan beskriver att uppgifterna går till Google när Gmail-utkastet öppnas. Automatisk e-postleverans från webbplatsen ingår inte.

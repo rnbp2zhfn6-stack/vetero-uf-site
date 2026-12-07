@@ -109,31 +109,37 @@ try {
             fail("Product page review section is missing " + reviewer + ".");
           }
         }
-        const name = page.locator("#order-name");
-        const email = page.locator("#order-email");
-        const message = page.locator("#order-message");
-        await name.fill("Testköpare");
-        await email.fill("test@example.com");
-        await message.fill("Testmeddelande från automatisk kontroll.");
-
-        const form = page.locator("#order-request");
-        const formAction = await form.getAttribute("action");
-        const formMethod = await form.getAttribute("method");
-        if (formAction !== "https://formsubmit.co/vetero.uf@gmail.com" ||
-            formMethod?.toLowerCase() !== "post") {
-          fail("Order form does not use the configured POST form backend.");
-        }
         await page.locator("#order-name").fill("Testköpare");
         await page.locator("#order-email").fill("test@example.com");
         await page.locator("#order-message").fill("Testmeddelande från automatisk kontroll.");
         await page.locator("#order-quantity").selectOption("2");
+        await page.locator("#order-privacy").check();
+
+        const form = page.locator("#order-request");
+        if (await form.getAttribute("action") || await form.getAttribute("method")) {
+          fail("Order form must not post customer details to an external form service.");
+        }
         const total = await page.locator("[data-order-subtotal]").inputValue();
         const shownTotal = await page.locator("[data-order-subtotal-label]").textContent();
         if (total !== "498 kr" || !shownTotal?.includes("498 kr")) {
           fail("Order form did not update the total product price for two cushions.");
         }
-        if ((await page.locator("#order-privacy").getAttribute("required")) === null) {
-          fail("Order form must require acknowledgement of the privacy information.");
+
+        await page.route("https://mail.google.com/**", route => route.abort());
+        await form.locator('button[type="submit"]').click();
+        const status = page.locator(".order-request-status");
+        if (!(await status.isVisible())) fail("Submitting the form did not create an email draft status.");
+        const gmailLink = status.locator('a[href^="https://mail.google.com/mail/"]');
+        const otherMailLink = status.locator('a[href^="mailto:"]');
+        const template = status.locator(".order-request-template");
+        if (await gmailLink.count() !== 1) fail("Gmail must be the primary email option.");
+        if (await otherMailLink.count() !== 1) fail("A default email app fallback must be available.");
+        if (!(await template.inputValue()).includes("Testköpare") ||
+            !(await template.inputValue()).includes("498 kr")) {
+          fail("The ready-to-send email template is missing customer or subtotal details.");
+        }
+        if (await status.locator(".order-request-copy-button").count() !== 1) {
+          fail("The copyable email template fallback is missing.");
         }
 
       }
@@ -204,4 +210,4 @@ if (failures) {
   console.error("Website browser checks failed: " + failures + " issue(s).");
   process.exit(1);
 }
-console.log("Responsive screenshots, horizontal overflow, menu keyboard support, current comparison controls, order email/copy fallback, and axe checks passed.");
+console.log("Responsive screenshots, horizontal overflow, menu keyboard support, current comparison controls, Gmail-first order email, mailto/copy fallback, and axe checks passed.");

@@ -149,3 +149,100 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-secondary-link { transition: none !important; }
 }
+
+
+/* Clear, usable customer email flow: Gmail first, no external form service. */
+.order-email-note {
+  max-width: 430px;
+  margin: 14px 0 12px;
+  color: #536153;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.order-request-status {
+  margin-top: 20px;
+  padding: clamp(18px, 3vw, 24px);
+  color: #354638;
+  background: #f5f2e9;
+  border: 1px solid rgba(53,70,56,.2);
+  border-radius: 5px;
+}
+.order-request-status[hidden] { display: none !important; }
+.order-request-status h3 {
+  margin: 0 0 8px;
+  font: 500 23px/1.2 Georgia, "Times New Roman", serif;
+}
+.order-request-status > p {
+  margin: 0 0 14px;
+  color: #536153;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.order-request-status-actions {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  margin: 15px 0 18px;
+}
+.order-request-status-actions .button {
+  min-height: 48px;
+  justify-content: center;
+}
+.order-request-secondary-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  color: #354638;
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.order-request-template-label {
+  display: grid;
+  gap: 8px;
+  color: #354638;
+  font-size: 12px;
+  font-weight: 700;
+}
+.order-request-template {
+  width: 100%;
+  min-height: 190px;
+  padding: 12px;
+  color: #29332b;
+  background: #fffefa;
+  border: 1px solid rgba(53,70,56,.22);
+  border-radius: 3px;
+  font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+  resize: vertical;
+}
+.order-request-copy-button {
+  min-height: 42px;
+  margin-top: 10px;
+  padding: 9px 14px;
+  color: #354638;
+  background: transparent;
+  border: 1px solid rgba(53,70,56,.35);
+  border-radius: 3px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.order-request-copy-button:hover {
+  background: rgba(53,70,56,.06);
+}
+.order-request-copy-button:focus-visible,
+.order-request-secondary-link:focus-visible,
+.order-request-status a:focus-visible {
+  outline: 3px solid #9a8254;
+  outline-offset: 3px;
+}
+@media (max-width: 560px) {
+  .order-request-status { padding: 16px; }
+  .order-request-status-actions { width: 100%; }
+  .order-request-status-actions .button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .order-request-status * { scroll-behavior: auto !important; }
+}

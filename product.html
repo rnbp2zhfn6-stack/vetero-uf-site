@@ -65,12 +65,7 @@
     <p class="product-spec">15 × 60 cm</p>
 
     <p class="product-guide-note"><strong>Bruksanvisning ingår vid köp.</strong></p>
-    <form class="order-request-form" id="order-request" data-order-request action="https://formsubmit.co/vetero.uf@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="Ny köpförfrågan från veterouf.com">
-      <input type="hidden" name="_next" value="https://veterouf.com/tack.html">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_autoresponse" value="Tack för din köpförfrågan till VeteRo. Vi har tagit emot ditt meddelande och återkommer med information om tillgänglighet, frakt och betalning. Detta är en mottagningsbekräftelse, inte en orderbekräftelse.">
-      <input type="text" name="_honey" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <form class="order-request-form" id="order-request" data-order-request>
       <input type="hidden" name="produkt" value="VeteRo vetekudde 15 × 60 cm">
       <input type="hidden" name="produktpris" value="249 kr per kudde">
       <div class="order-request-heading">
@@ -84,11 +79,12 @@
       <p class="order-subtotal-line">Produktpris: <strong data-order-subtotal-label>249 kr</strong> <span>Frakt meddelas innan du bestämmer dig.</span></p>
       <div class="form-field"><label for="order-message">Meddelande <span>(valfritt)</span></label><textarea id="order-message" name="message" rows="3" maxlength="600" placeholder="Skriv gärna om du har någon fråga."></textarea></div>
       <div class="form-consent"><input id="order-privacy" name="integritetsinformation_läst" type="checkbox" value="Ja" required><label for="order-privacy">Jag har läst <a href="./integritet.html" target="_blank" rel="noopener noreferrer">informationen om personuppgifter</a>.</label></div>
-      <button class="button buy-button" type="submit">Skicka köpförfrågan</button>
+      <p class="order-email-note">Gmail öppnas med ett färdigt mejl. Kontrollera uppgifterna och tryck själv på Skicka för att nå oss.</p>
+      <button class="button buy-button" type="submit">Fortsätt till Gmail</button>
       <p class="form-privacy-note">Förfrågan är inte bindande. Vi bekräftar pris och tillgänglighet innan du bestämmer dig.</p>
-      <noscript><p class="form-noscript-note">Formuläret fungerar även utan JavaScript. Produktpriset visas för en kudde; ange önskat antal i meddelandet om du beställer fler.</p></noscript>
+      <noscript><p class="form-noscript-note">För att skicka en förfrågan behöver du e-post. Mejla <a href="mailto:vetero.uf@gmail.com">vetero.uf@gmail.com</a> och ange namn, e-postadress, antal kuddar och eventuella frågor.</p></noscript>
     </form>
-    <div class="order-fallback-actions"><p class="order-fallback-note">Fungerar inte formuläret? Mejla oss direkt på <a href="mailto:vetero.uf@gmail.com">vetero.uf@gmail.com</a>.</p></div>
+    
   </section>
 </div></div>
 
@@ -208,7 +204,7 @@
 
 <div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="Produktbild" aria-hidden="true" tabindex="-1"><button type="button" data-lightbox-close aria-label="Stäng bild">×</button><img data-lightbox-image alt="Två VeteRo-örngott med knytband fotograferade i en varm hemmiljö" width="720" height="1280"></div>
 <script type="module" src="./js/vetero-storefront.js?v=20261129-team-photo-1"></script>
-<script defer src="./js/order-request-fallback.js?v=20261207-mail-fallback-1"></script>
+<script defer src="./js/order-request-fallback.js?v=20261207-gmail-first-1"></script>
 <script type="module" src="./js/vetero-effects.js?v=20261129-comparison-fix-2"></script>
 <script defer src="./js/site-config.js?v=20261202-gift-template-1"></script>
 <script type="application/ld+json" id="product-jsonld">{

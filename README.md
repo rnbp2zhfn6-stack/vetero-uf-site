@@ -27,7 +27,7 @@ Ingen 3D-visare, AR-modell eller extern bild-/typsnittstjänst laddas av huvudsi
 
 ## Beställning
 
-Beställningsförfrågningar skickas via formuläret på produktsidan och tas emot av FormSubmit, som vidarebefordrar uppgifterna till VeteRo via e-post. Formuläret har en reservadress om tjänsten inte fungerar. En köpförfrågan är inte bindande; köpet bekräftas separat när kunden och VeteRo UF har kommit överens. Se integritetssidan för information om FormSubmit.
+Beställningsförfrågningar skapar ett färdigt mejl från formuläret på produktsidan. Gmail öppnas först med uppgifterna ifyllda. Om kunden inte använder Gmail finns en länk till ett annat e-postprogram och en kopierbar mejlmall. Inget skickas automatiskt: kunden måste själv trycka på Skicka i sin e-posttjänst. En köpförfrågan är inte bindande; köpet bekräftas separat när kunden och VeteRo UF har kommit överens.
 
 ## Kvalitetskontroll
 
