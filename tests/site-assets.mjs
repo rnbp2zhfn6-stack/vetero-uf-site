@@ -113,7 +113,7 @@ if (!fs.existsSync("tack.html") ||
     !fs.readFileSync("integritet.html", "utf8").includes("FormSubmit")) {
   fail("The thank-you page and third-party processing disclosure are required.");
 }
-const reviewSection = productHtml.match(/<section class="customer-reviews-section"[\\s\\S]*?<\\/section>/i)?.[0] || "";
+const reviewSection = productHtml.match(/<section class="customer-reviews-section"[\s\S]*?<\/section>/i)?.[0] || "";
 if (!reviewSection) fail("Product page must show the customer review section.");
 for (const required of ["Marika", "Frida", "Inga-Lil", "5/5", "4,5/5"]) {
   if (!reviewSection.includes(required)) fail("Customer review section is missing " + required + ".");
