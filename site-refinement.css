@@ -777,3 +777,102 @@
 .product-real-photo img {
   filter: brightness(1.10) saturate(.94) drop-shadow(0 10px 16px rgba(47,54,43,.08));
 }
+
+
+/* Mobile hero: show the complete original portrait photograph instead of cropping the cushion. */
+@media (max-width: 760px) {
+  .hero-product-photo {
+    aspect-ratio: auto;
+    max-height: none;
+    overflow: visible;
+    background: transparent;
+  }
+  .hero-product-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: initial;
+    object-position: center;
+  }
+}
+
+/* Customer feedback: show the actual words, not only star scores. */
+.customer-reviews-section {
+  padding-block: clamp(42px, 5.5vw, 66px);
+  background: #F5F2E9;
+}
+.customer-reviews-heading {
+  max-width: 720px;
+  margin-bottom: 24px;
+}
+.customer-reviews-heading h2 {
+  margin: 10px 0 0;
+  color: #28372c;
+  font: 400 clamp(32px, 4vw, 44px)/1.08 Georgia, "Times New Roman", serif;
+  letter-spacing: -.04em;
+}
+.customer-reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  border: 0;
+}
+.customer-review-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  min-height: 210px;
+  padding: clamp(20px, 2.4vw, 28px);
+  border: 1px solid rgba(53,70,56,.16);
+  background: #FFFEFA;
+}
+.customer-review-card .review-rating { gap: 9px; }
+.review-quote {
+  margin: 20px 0 22px;
+  color: #354638;
+  font: 400 clamp(18px, 2vw, 22px)/1.45 Georgia, "Times New Roman", serif;
+  letter-spacing: -.015em;
+}
+.customer-review-card .review-author {
+  margin-top: auto;
+  color: #5f6b60;
+  font-size: 11px;
+  letter-spacing: .025em;
+  text-transform: none;
+}
+.customer-review-card-rating-only {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  gap: 14px;
+  padding: 13px 0;
+  border: 0;
+  border-top: 1px solid rgba(53,70,56,.18);
+  background: transparent;
+}
+.customer-review-card-rating-only .review-author { margin: 0; }
+.product-final-cta-section {
+  padding: 0 0 clamp(50px, 7vw, 78px);
+}
+.product-final-cta-section .product-bottom-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 0;
+}
+@media (max-width: 760px) {
+  .customer-reviews-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .customer-review-card { min-height: 0; padding: 20px; }
+  .customer-review-card-rating-only {
+    grid-column: auto;
+    flex-direction: row;
+    padding: 14px 0;
+    border: 0;
+    border-top: 1px solid rgba(53,70,56,.18);
+    background: transparent;
+  }
+  .review-quote { margin: 15px 0 18px; font-size: 20px; }
+}

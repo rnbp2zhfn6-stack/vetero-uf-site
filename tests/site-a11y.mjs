@@ -142,6 +142,15 @@ try {
             fail("Product page review section is missing " + reviewer + ".");
           }
         }
+        const reviewText = await page.locator(".customer-reviews-section").innerText();
+        for (const phrase of ["Älskar kudden.", "Mycket bättre än vanliga.", "Älskar knytningen", "när man ska hämta kaffe"]) {
+          if (!reviewText.includes(phrase)) fail("Product page is missing customer wording: " + phrase);
+        }
+        const marketPhotoAfterFaq = await page.locator(".product-faq-section").evaluate(faq => {
+          const marketPhoto = document.querySelector(".product-event-section");
+          return Boolean(marketPhoto && (faq.compareDocumentPosition(marketPhoto) & Node.DOCUMENT_POSITION_FOLLOWING));
+        });
+        if (!marketPhotoAfterFaq) fail("The market photo should follow the product information and FAQ.");
         await page.locator("#order-name").fill("Testköpare");
         await page.locator("#order-email").fill("test@example.com");
         await page.locator("#order-message").fill("Testmeddelande från automatisk kontroll.");
