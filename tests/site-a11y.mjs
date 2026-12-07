@@ -102,6 +102,13 @@ try {
       }
 
       if (pageInfo.name === "produkt" && viewport.name === "mobil-390") {
+        const reviewCards = page.locator(".customer-reviews-section .customer-review-card");
+        if (await reviewCards.count() !== 3) fail("Product page must display all three customer review cards.");
+        for (const reviewer of ["Marika", "Frida", "Inga-Lil"]) {
+          if (!(await page.locator(".customer-reviews-section").innerText()).includes(reviewer)) {
+            fail("Product page review section is missing " + reviewer + ".");
+          }
+        }
         const name = page.locator("#order-name");
         const email = page.locator("#order-email");
         const message = page.locator("#order-message");
@@ -185,6 +192,11 @@ try {
     fail("Mobile menu did not close with Escape.");
   }
 
+  const heroProductLink = home.locator(".hero-actions a.button");
+  if (!(await heroProductLink.getAttribute("href"))?.includes("./product.html#bestall")) {
+    fail("Homepage primary CTA should lead to the product purchase panel.");
+  }
+
   const slider = home.locator("#vr-angle");
   await slider.focus();
   const before = await slider.inputValue();
@@ -196,9 +208,10 @@ try {
   }
 
   const lab = home.locator("[data-vr-lab]");
-  await home.locator("[data-vr-shake]").click();
+  await slider.focus();
+  await home.keyboard.press("End");
   if (await slider.inputValue() !== "12") {
-    fail("Comparison shake action did not set the expected tilt.");
+    fail("Comparison slider did not reach its maximum tilt with the keyboard.");
   }
   await home.locator("[data-vr-reset]").click();
   if (await slider.inputValue() !== "0") {
