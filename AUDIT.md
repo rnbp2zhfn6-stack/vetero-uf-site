@@ -133,3 +133,11 @@ Inga mejl, DMs, inlägg, annonser eller utskick skapas eller publiceras automati
 ## Uppdatering – köpförfrågan utan FormSubmit, 7 december 2026
 
 Den tidigare FormSubmit-lösningen är borttagen. Uppgifterna skickas inte till en tredjepartsformulärtjänst. Kundens webbläsare skapar i stället ett färdigifyllt Gmail-utkast som förstahandsval. Kunden måste själv trycka på Skicka. För kunder som inte använder Gmail finns en länk till standard-e-postprogrammet och en kopierbar mejlmall. Integritetssidan beskriver att uppgifterna går till Google när Gmail-utkastet öppnas. Automatisk e-postleverans från webbplatsen ingår inte.
+
+
+## Uppdatering – produktförståelse och tydligare köpresa, 7 december 2026
+
+- Produktsidan visar nu en enkel måttskiss med förhållandet 60 × 15 cm. Den är en diagramillustration, inte ett produktfoto.
+- En separat sektion beskriver de tre faktiska stegen i köpförfrågan: kunden öppnar och skickar mejlet själv, VeteRo återkommer med tillgänglighet/frakt/totalpris och köpet bekräftas först efter överenskommelse.
+- Förändringarna är gjorda med HTML och CSS utan externa bibliotek, nya tredjepartsskript eller video.
+- Playwright/axe och mobil-/desktopkontroller ska verifiera måttskissen, sektionen och den befintliga Gmail-first-funktionen före publicering.

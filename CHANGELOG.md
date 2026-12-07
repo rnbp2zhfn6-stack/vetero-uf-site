@@ -214,3 +214,11 @@
 - Lagt till reservväg via kundens vanliga e-postprogram samt en komplett kopierbar mejlmall.
 - Uppdaterat integritetstexten så att det framgår att uppgifter förs till Google när Gmail-utkastet öppnas.
 - Lagt till webbläsartester för Gmail-länken, alternativ e-postapp, kopierbar mall och frånvaro av externt formulärbackend.
+
+
+## 7 december 2026 – produktförståelse och köpflöde
+
+- Lagt till en enkel måttskiss som visar VeteRos faktiska proportioner, 15 cm bred och 60 cm lång.
+- Lagt till en kort trestegsförklaring av köpförfrågan: skicka mejlet, få besked om tillgänglighet/frakt/totalpris och ta sedan ställning.
+- Håller produktens mått och köpprocess synliga utan nya externa bibliotek, video eller tunga effekter.
+- Utökat testerna för måttskissens tillgängliga SVG, stegen och formulärets mobilvy.

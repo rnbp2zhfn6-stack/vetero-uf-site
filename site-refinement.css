@@ -246,3 +246,106 @@
 @media (prefers-reduced-motion: reduce) {
   .order-request-status * { scroll-behavior: auto !important; }
 }
+
+
+/* Product page: practical dimensions and a transparent three-step inquiry path. */
+.product-size-diagram {
+  max-width: 430px;
+  margin: 14px 0 18px;
+  padding: 13px 15px 10px;
+  background: #f7f4ec;
+  border: 1px solid rgba(53,70,56,.12);
+  border-radius: 3px;
+}
+.product-size-diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.size-measure-line {
+  fill: none;
+  stroke: #71806f;
+  stroke-width: 1.5;
+}
+.size-measure-label {
+  fill: #354638;
+  font: 600 13px/1.2 Arial, sans-serif;
+}
+.size-cushion-shape {
+  fill: #ded8c9;
+  stroke: #7d8776;
+  stroke-width: 1.5;
+}
+.product-size-diagram figcaption {
+  margin-top: 2px;
+  color: #647064;
+  font-size: 10px;
+  line-height: 1.45;
+  text-align: center;
+  letter-spacing: .015em;
+}
+.order-process-section {
+  padding-block: clamp(38px, 5vw, 58px);
+  background: #f7f4ec;
+  border-top: 1px solid rgba(53,70,56,.08);
+  border-bottom: 1px solid rgba(53,70,56,.08);
+}
+.order-process-heading {
+  max-width: 620px;
+  margin-bottom: 22px;
+}
+.order-process-heading h2 {
+  margin: 8px 0 0;
+  color: #354638;
+  font: 500 clamp(25px, 3vw, 34px)/1.15 Georgia, "Times New Roman", serif;
+  letter-spacing: -.02em;
+}
+.order-process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(53,70,56,.2);
+}
+.order-process-step {
+  min-width: 0;
+  padding: 18px 22px 4px 0;
+}
+.order-process-step + .order-process-step {
+  padding-left: 22px;
+  border-left: 1px solid rgba(53,70,56,.16);
+}
+.order-process-number {
+  color: #756849;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+.order-process-step h3 {
+  margin: 10px 0 6px;
+  color: #354638;
+  font: 500 18px/1.2 Georgia, "Times New Roman", serif;
+}
+.order-process-step p {
+  max-width: 285px;
+  margin: 0;
+  color: #5f6a60;
+  font-size: 12px;
+  line-height: 1.65;
+}
+@media (max-width: 680px) {
+  .order-process-grid { grid-template-columns: minmax(0, 1fr); }
+  .order-process-step,
+  .order-process-step + .order-process-step {
+    padding: 15px 0;
+    border-left: 0;
+  }
+  .order-process-step + .order-process-step {
+    border-top: 1px solid rgba(53,70,56,.13);
+  }
+  .order-process-step h3 { margin-top: 7px; }
+  .product-size-diagram { max-width: none; }
+}
