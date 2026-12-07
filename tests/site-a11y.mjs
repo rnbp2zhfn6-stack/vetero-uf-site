@@ -119,6 +119,11 @@ try {
             !(await sizeDiagram.locator("svg[aria-labelledby]").count())) {
           fail("The product dimension diagram must be visible and accessible on mobile.");
         }
+        const purchaseTop = await page.locator("#bestall").evaluate(node => node.getBoundingClientRect().top + window.scrollY);
+        const eventPhotoTop = await page.locator(".product-event-section").evaluate(node => node.getBoundingClientRect().top + window.scrollY);
+        if (eventPhotoTop <= purchaseTop || await page.locator(".product-layout .product-event-photo").count()) {
+          fail("The mobile purchase panel must appear before the secondary market photo.");
+        }
         const inquiryNote = page.locator(".order-email-note");
         const inquiryText = await inquiryNote.innerText();
         if (!(await inquiryNote.isVisible()) ||
