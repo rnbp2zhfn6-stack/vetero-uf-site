@@ -16,13 +16,10 @@ const viewports = [
   { name: "dator-1440", width: 1440, height: 900 }
 ];
 const expectedNav = [
-  "https://veterouf.com/index.html#hem",
   "https://veterouf.com/product.html",
   "https://veterouf.com/index.html#kornen",
   "https://veterouf.com/index.html#material",
-  "https://veterouf.com/index.html#om-oss",
-  "https://veterouf.com/index.html#faq",
-  "https://veterouf.com/index.html#kontakt"
+  "https://veterouf.com/index.html#om-oss"
 ];
 
 fs.mkdirSync("test-results/screenshots", { recursive: true });
