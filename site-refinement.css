@@ -657,3 +657,47 @@
 .product-intro-explainer-top figcaption .eyebrow { color: #586458; }
 
 .product-event-photo figcaption .eyebrow { color: #4F5B4D; }
+
+
+/* Reference-led refinements: clear page hierarchy and compact, factual ratings. */
+.product-intro-explainer-top h1 {
+  margin: 8px 0 10px;
+  color: #28372c;
+  font: 400 clamp(36px, 4vw, 48px)/1.04 Georgia, "Times New Roman", serif;
+  letter-spacing: -.05em;
+}
+.customer-reviews-section {
+  background: #F5F2E9;
+  border-top: 1px solid rgba(53,70,56,.14);
+  border-bottom: 1px solid rgba(53,70,56,.14);
+}
+.customer-reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid rgba(53,70,56,.2);
+  border-bottom: 1px solid rgba(53,70,56,.2);
+}
+.customer-review-card {
+  min-height: 0;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  border: 0;
+  border-right: 1px solid rgba(53,70,56,.16);
+  background: transparent;
+}
+.customer-review-card:last-child { border-right: 0; }
+.customer-review-card .review-author { margin: 0; }
+@media (max-width: 760px) {
+  .customer-reviews-grid { grid-template-columns: minmax(0,1fr); }
+  .customer-review-card,
+  .customer-review-card:last-child {
+    padding: 15px 0;
+    border-right: 0;
+    border-bottom: 1px solid rgba(53,70,56,.16);
+  }
+  .customer-review-card:last-child { border-bottom: 0; }
+}
