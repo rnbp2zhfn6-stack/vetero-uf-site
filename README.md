@@ -54,6 +54,7 @@ Konfiguration:
 - `EFFECTS.md` – interaktioner och tillgänglighet.
 - `CHANGELOG.md` – ändringshistorik.
 - `TODO-FYLL-I.md` – beslut och tester som VeteRo-gruppen behöver slutföra.
+- `marknadsforing/kundservice-mallar.md` – interna mejlsvar för kundfrågor, prisförslag och omdömen.
 - `SECURITY-AUDIT.md` – domän, HTTPS och säkerhetsrubriker.
 - `SKILLS-REVIEW.md` – granskning av föreslagna Claude Code-skills.
 

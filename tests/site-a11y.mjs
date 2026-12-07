@@ -117,6 +117,22 @@ try {
         }
       }
 
+      if (pageInfo.name === "startsida" && viewport.name === "mobil-390") {
+        const homeReviewCards = page.locator(".home-review-card");
+        if (await homeReviewCards.count() !== 2) fail("Homepage must show two genuine customer quotes.");
+        const homeReviewText = await page.locator(".home-reviews-section").innerText();
+        for (const phrase of ["Älskar kudden.", "Mycket bättre än vanliga.", "Älskar knytningen"]) {
+          if (!homeReviewText.includes(phrase)) fail("Homepage is missing customer wording: " + phrase);
+        }
+        if (await page.locator(".social-links a[href*='instagram.com']").count() !== 1 ||
+            await page.locator(".social-links a[href*='tiktok.com']").count() !== 1) {
+          fail("Homepage must include working Instagram and TikTok links.");
+        }
+        if (!(await page.locator(".hero-order-note").isVisible())) {
+          fail("Homepage hero must explain that the inquiry is non-binding and shipping is confirmed by email.");
+        }
+      }
+
       if (pageInfo.name === "produkt" && viewport.name === "mobil-390") {
         const sizeDiagram = page.locator(".product-size-diagram");
         if (!(await sizeDiagram.isVisible()) ||
@@ -155,7 +171,16 @@ try {
         await page.locator("#order-email").fill("test@example.com");
         await page.locator("#order-message").fill("Testmeddelande från automatisk kontroll.");
         await page.locator("#order-quantity").selectOption("2");
-        await page.locator("#order-privacy").check();
+        const privacyNote = page.locator(".form-privacy-note");
+        if (!(await privacyNote.isVisible()) ||
+            !(await privacyNote.locator('a[href="./integritet.html"]').count())) {
+          fail("The order form must link clearly to the privacy information without a mandatory read-checkbox.");
+        }
+        if (await page.locator("#order-privacy").count()) {
+          fail("The purchase inquiry must not block submission on a pseudo-consent checkbox.");
+        }
+        const orderSteps = page.locator(".order-process li");
+        if (await orderSteps.count() !== 3) fail("The purchase inquiry must explain its three steps.");
 
         const form = page.locator("#order-request");
         if (await form.getAttribute("action") || await form.getAttribute("method")) {
@@ -181,8 +206,9 @@ try {
         if (gmailUrl.searchParams.get("to") !== "vetero.uf@gmail.com" ||
             !gmailBody.includes("Testköpare") ||
             !gmailBody.includes("Antal kuddar: 2") ||
-            !gmailBody.includes("498 kr")) {
-          fail("Gmail draft must include the correct recipient, customer details, quantity and calculated total."); 
+            !gmailBody.includes("498 kr") ||
+            gmailBody.includes("Jag har läst informationen om personuppgifter.")) {
+          fail("Gmail draft must include customer details and the calculated total without claiming an unchecked privacy acknowledgment.");
         }
         if (await otherMailLink.count() !== 1) fail("A default email app fallback must be available.");
         if (!(await template.inputValue()).includes("Testköpare") ||

@@ -51,8 +51,8 @@ Den här filen innehåller endast sådant som kräver ett beslut, ett riktigt te
 - [ ] Ta riktiga detaljbilder på sömmar, knytband och innerkudde om ni vill utveckla produktvisningen ytterligare.
 
 ## 5. Publicering och marknadsföring
-- [ ] Granska granskningsgrenen och godkänn eller begär ändringar innan något slås ihop till `main`.
-- [ ] Kontrollera GitHub Pages efter en framtida merge till `main`; den här granskningsgrenen är inte live.
+- [ ] Kontrollera den publicerade domänen efter varje merge till `main`, inklusive produktsida, formulär och mobilens köpfält.
 - [ ] Granska `marknadsforing/innehallskalender.md` innan någon text eller video publiceras.
+- [ ] Gå igenom kundservicemallarna i `marknadsforing/kundservice-mallar.md` och fyll bara i frakt, betalning, lager och leverans när gruppen har bestämt uppgifterna.
 - [ ] Fyll i och godkänn `marknadsforing/orderbekraftelse-mall.md` innan den används.
-- [ ] Inga inlägg, annonser, DMs, e-postutskick eller andra meddelanden får skickas utan uttryckligt mänskligt godkännande.
+- [ ] Inga inlägg, annonser, DMs, e-postutskick eller kundsvar skickas automatiskt. En ansvarig i gruppen ska kontrollera innehållet innan det skickas.

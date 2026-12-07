@@ -1,14 +1,15 @@
 # Granskning av VeteRo UF:s webbplats
 
-**Datum:** 30 november 2026  
+**Senast uppdaterad:** 7 december 2026  
 **Repository:** `rnbp2zhfn6-stack/vetero-uf-site`  
-**Granskning:** separat branch `review/public-site-review-2026-11-30`
+**Publicering:** `main` via GitHub Pages · https://veterouf.com/  
+**Senaste fullständiga kvalitetskontroll före merge:** GitHub Actions run `47843394988` · alla fyra jobb godkända.
 
 ## Sammanfattning
 
-Webbplatsen är fortfarande en statisk HTML/CSS/JavaScript-sida på GitHub Pages. Det är en rimlig grund för fyra huvudsidor. Ändringarna nedan är gjorda i granskningsgrenen. De är inte publicerade på `main`.
+VeteRo är en statisk HTML/CSS/JavaScript-webbplats på GitHub Pages med fyra huvudsidor. Den här filen samlar den tidigare tekniska granskningen och de senaste ändringarna av design, produktinformation, köpresa, förtroende och tillgänglighet. Senaste ändringspaketet har passerat länk-, domän-, Schema.org-, Playwright/axe- och Lighthouse-kontroller före publicering.
 
-## Genomförda ändringar i granskningsgrenen
+## Tidigare granskning och genomförda ändringar
 
 - Enhetlig huvudmeny på startsida, produktsida, villkor och integritet. Länkarna till startsidans sektioner använder absoluta URL:er.
 - Interna anteckningar om UF-rådgivare och ofärdiga integritetsuppgifter har tagits bort från kundsidorna. Okända uppgifter ligger i `TODO-FYLL-I.md`.
@@ -142,6 +143,25 @@ Den tidigare FormSubmit-lösningen är borttagen. Uppgifterna skickas inte till 
 - Förändringarna är gjorda med HTML och CSS utan externa bibliotek, nya tredjepartsskript eller video.
 - Playwright/axe och mobil-/desktopkontroller ska verifiera måttskissen, sektionen och den befintliga Gmail-first-funktionen före publicering.
 
+
+## Uppdatering – publicering, 7 december 2026
+
+Ändringarna i helhetsgranskningen har slagits ihop via PR #17 efter att samtliga fyra kvalitetsjobb passerat. GitHub Pages publicerar från `main`. Kontrollera den publika domänen efter varje merge.
+
+## Uppdatering – helhetsgranskning och säljflöde, 7 december 2026
+
+- Startsidan har fått två godkända kundcitat med betyg och tydliga länkar till produktsidan.
+- Startsidan förklarar nu pris, storlek, konstruktion och att köpförfrågan inte är bindande redan i heron.
+- Sociala länkar till Instagram och TikTok har lyfts från sidfoten till en egen, diskret sektion. Ingen extern feed bäddas in.
+- Produktsidans köpdel visar korta produktfakta och tre steg för köpförfrågan.
+- Kunden ser produktpriset för valt antal, en tydlig förklaring om frakt och en länk till integritetsinformationen. Den obligatoriska kryssrutan om att ha läst policyn har tagits bort; informationen finns kvar direkt vid formuläret.
+- Den tidigare generiska säkerhetslistan har ersatts med bekräftad information om användning och skötsel: örngott 40 °C enligt bruksanvisningen, innerkudden ska inte tvättas eller blötas och uppvärmning följer den medföljande bruksanvisningen.
+- Kundernas varierande tygmönster förklaras tydligt på produktsidan och i FAQ.
+- Köp- och leveransvillkoren beskriver nu den faktiska Gmail-/mejlprocessen i rätt ordning.
+- Nya regressionstester täcker kundcitat, sociala länkar, köpförfrågans steg och att mejlutkastet inte påstår att kunden kryssat i en integritetsruta.
+- Kundservice-svarsmallar har skapats internt. De innehåller platshållare för frakt, betalning, leverans och tillgänglighet som gruppen måste fylla i innan användning.
+
+Begränsning: ingen konverteringsdata eller riktig besökarstatistik finns installerad. Prioriteringarna bygger därför på en granskning av innehåll, kod, användarflöde och etablerad e-handels-UX-forskning, inte på uppmätta köpresultat.
 
 ## Uppdatering – mobil laddningsprioritet, 7 december 2026
 

@@ -153,9 +153,10 @@ if (!orderForm.includes("data-order-request") ||
     orderForm.includes("method=") ||
     !/id="order-name"[^>]*required/.test(productHtml) ||
     !/id="order-email"[^>]*required/.test(productHtml) ||
-    !/id="order-privacy"[^>]*required/.test(productHtml) ||
+    productHtml.includes('id="order-privacy"') ||
+    !productHtml.includes('class="form-privacy-note"') ||
     !productHtml.includes("Fortsätt till Gmail")) {
-  fail("The order form must validate customer details and use the Gmail-first email flow without a form backend.");
+  fail("The order form must validate customer details, link to privacy information and use the Gmail-first flow without a form backend or pseudo-consent checkbox.");
 }
 if (/formsubmit/i.test(productHtml + orderHandler + privacyHtml)) {
   fail("FormSubmit must be completely removed from the customer order flow and privacy page.");
