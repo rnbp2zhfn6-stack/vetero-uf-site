@@ -1,12 +1,106 @@
 <!doctype html>
-<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VeteRo UF – QR-kod</title><meta name="description" content="Skanna QR-koden för att besöka VeteRo UF. Vetekuddar med knytband, sydda i Ulricehamn."><meta name="theme-color" content="#f8f7f2"><link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./assets/vetero-logo.png"><meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="./site.css"><link rel="stylesheet" href="./site-refresh.css?v=20261202-brand-gift-cleanup-1"><style>
-body{min-height:100vh;display:grid;place-items:center;background:#f7f5f0;padding:24px}
-.qr-print{width:min(100%,520px);padding:36px;text-align:center;background:#fff;border:1px solid #ded9ce;border-radius:20px}
-.qr-print img{width:min(100%,340px);margin:20px auto}
-.qr-print h1{font:500 34px Georgia,serif;margin:12px 0}
-.qr-print p{color:#696d64}
-@media print{body{background:#fff;padding:0}.qr-print{border:0;box-shadow:none}}
-</style></head>
-<body><main class="qr-print"><img class="qr-brand-logo" src="./assets/vetero-logo.png" alt="VeteRo UF:s logotyp" width="190" height="143"><h1>VeteRo UF</h1><p>Skanna koden för att besöka veterouf.com</p><img src="./vetero-qr.svg" alt="QR-kod till VeteRo UF:s webbplats" width="990" height="990"><p>veterouf.com</p><button type="button" onclick="window.print()">Skriv ut QR-koden</button></main></body></html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VeteRo UF – QR-kod</title>
+  <meta name="description" content="Skanna QR-koden för att besöka VeteRo UF. Vetekudde med knytband och sydda fack, tillverkad i Ulricehamn.">
+  <meta name="theme-color" content="#F5F2E9">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/vetero-logo.png">
+  <link rel="stylesheet" href="./site.css">
+  <link rel="stylesheet" href="./site-refresh.css?v=20261202-brand-gift-cleanup-1">
+  <style>
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      background: var(--paper);
+    }
+    .qr-print {
+      width: min(100%, 560px);
+      padding: clamp(24px, 6vw, 48px);
+      text-align: center;
+      background: var(--paper);
+      border-top: 1px solid rgba(53,70,56,.24);
+      border-bottom: 1px solid rgba(53,70,56,.24);
+    }
+    .qr-brand-logo {
+      width: min(100%, 180px);
+      max-height: 128px;
+      object-fit: contain;
+      margin: 0 auto 18px;
+    }
+    .qr-print .eyebrow { margin: 0 0 12px; }
+    .qr-print h1 {
+      margin: 0 0 10px;
+      color: var(--green);
+      font: 400 clamp(34px, 7vw, 46px)/1.08 Georgia, "Times New Roman", serif;
+      letter-spacing: -.045em;
+    }
+    .qr-print .qr-tagline {
+      max-width: 360px;
+      margin: 0 auto 10px;
+      color: var(--green);
+      font: 400 20px/1.35 Georgia, "Times New Roman", serif;
+    }
+    .qr-print p:not(.eyebrow):not(.qr-tagline) {
+      max-width: 370px;
+      margin: 0 auto 22px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .qr-code-frame {
+      width: min(100%, 330px);
+      margin: 0 auto 18px;
+      padding: 12px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+    .qr-code-frame img { width: 100%; height: auto; margin: 0; }
+    .qr-url {
+      display: block;
+      margin: 0 auto 18px;
+      color: var(--green);
+      font-size: 12px;
+      letter-spacing: .06em;
+    }
+    .qr-print button {
+      min-height: 44px;
+      padding: 0 18px;
+      border: 1px solid var(--green);
+      border-radius: 2px;
+      background: var(--green);
+      color: #fff;
+      font: 600 12px var(--sans);
+      cursor: pointer;
+    }
+    .qr-print button:focus-visible {
+      outline: 3px solid var(--sage);
+      outline-offset: 3px;
+    }
+    @media print {
+      body { min-height: auto; padding: 0; background: #fff; }
+      .qr-print { width: 100%; max-width: 560px; border: 0; }
+      .qr-print button { display: none; }
+    }
+  </style>
+</head>
+<body>
+<main class="qr-print">
+  <img class="qr-brand-logo" src="./assets/vetero-logo.png" alt="VeteRo UF:s logotyp" width="190" height="143">
+  <p class="eyebrow">Tillverkad i Ulricehamn</p>
+  <h1>VeteRo</h1>
+  <p class="qr-tagline">En vetekudde. Med knytband och sydda fack.</p>
+  <p>Skanna koden för att se hur kudden är uppbyggd och hur du gör en köpförfrågan.</p>
+  <div class="qr-code-frame">
+    <img src="./vetero-qr.svg" alt="QR-kod till VeteRo UF:s webbplats" width="990" height="990">
+  </div>
+  <span class="qr-url">veterouf.com</span>
+  <button type="button" onclick="window.print()">Skriv ut QR-koden</button>
+</main>
+</body>
+</html>

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const pages = ["index.html", "product.html", "villkor.html", "integritet.html", "tack.html"];
+const pages = ["index.html", "product.html", "villkor.html", "integritet.html", "tack.html", "404.html", "qr-kod.html"];
 const sourceFiles = [
   ...pages,
   ...fs.readdirSync("js").filter(file => file.endsWith(".js")).map(file => path.join("js", file)),
@@ -292,6 +292,34 @@ if (!homepage.includes('<h2 id="vr-lab-title">Samma lutning. Olika insida.</h2>'
   fail("The comparison should use the simplified construction heading and no shake animation.");
 }
 
+
+const termsHtml = fs.readFileSync("villkor.html", "utf8");
+const privacyPageContent = fs.readFileSync("integritet.html", "utf8");
+for (const [pageName, html] of [["villkor.html", termsHtml], ["integritet.html", privacyPageContent]]) {
+  if (!html.includes('class="header-cta" href="https://veterouf.com/product.html#order-request">Fråga om kudden')) {
+    fail(pageName + " must describe the real non-binding inquiry flow in the header CTA.");
+  }
+  if (/class="header-cta"[^>]*>Beställ/.test(html)) {
+    fail(pageName + " must not suggest a direct checkout.");
+  }
+}
+const qrHtml = fs.readFileSync("qr-kod.html", "utf8");
+if (!qrHtml.includes('name="robots" content="noindex, nofollow"') ||
+    !qrHtml.includes("Skanna koden för att se hur kudden är uppbyggd")) {
+  fail("The print QR page must remain noindex and clearly explain the QR destination.");
+}
+const notFoundHtml = fs.readFileSync("404.html", "utf8");
+if (!notFoundHtml.includes('name="robots" content="noindex, nofollow"') ||
+    !notFoundHtml.includes("Till startsidan") ||
+    !notFoundHtml.includes("Se vetekudden")) {
+  fail("The 404 page must be noindex and offer useful recovery paths.");
+}
+const thanksHtml = fs.readFileSync("tack.html", "utf8");
+if (!thanksHtml.includes("VeteRo får förfrågan först när du själv trycker på Skicka") ||
+    thanksHtml.includes("Tack för din förfrågan.")) {
+  fail("The fallback thank-you page must not claim the inquiry was received automatically.");
+}
+
 const sitemap = fs.readFileSync("sitemap.xml", "utf8");
 if (/static\.wixstatic\.com/i.test(sitemap)) fail("Sitemap still contains Wix images.");
 const sitemapEntries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/gi)].map(match => match[1]);
@@ -299,6 +327,10 @@ for (const [index, entry] of sitemapEntries.entries()) {
   if (!/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(entry)) {
     fail("Sitemap entry #" + (index + 1) + " is missing a valid lastmod date.");
   }
+}
+const sitemapDates = [...sitemap.matchAll(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/gi)].map(match => match[1]);
+if (sitemapDates.length !== sitemapEntries.length || sitemapDates.some(date => date !== "2026-12-07")) {
+  fail("Sitemap lastmod dates must match the current content update.");
 }
 
 if (process.exitCode) process.exit(1);
