@@ -1,3 +1,10 @@
+## 7 december 2026 – Produktflöde och mobil bildvisning
+
+- Flyttat kundomdömen närmare köpförfrågan och återgett de kundkommentarer som VeteRo fått.
+- Flyttat marknadsbilden efter produktfakta och vanliga frågor så att produktinformationen får ett tydligare flöde.
+- Låtit startsidans mobilbild behålla sitt ursprungliga stående bildförhållande i stället för att beskära produkten.
+- Uppdaterat sidans visuella version och lagt till regressionstester för kundernas ord och sidordningen.
+
 ## 7 december 2026 – bekräftade produktfakta\n- Uppdaterat innerkuddens indelning till exakt 2 × 6 fack i webbtext, produktdata och jämförelseillustrationer.\n- Lagt in tvättrådet: ta ut innerkudden och tvätta örngottet i 40 °C enligt bruksanvisningen. Innerkudden ska inte tvättas eller blötas.\n- Ändrat FAQ-frågan till ”Hur värmer jag vetekudden?” och hänvisar till bruksanvisningen utan att hitta på tider.\n- Ändrat produktens synliga namn från VeteRo till ”Vetekudde med knytband”; VeteRo står kvar som varumärke.\n\n## 7 december 2026 – tydligare köpresa och kundbetyg
 - Förtydligat startsidans huvudbudskap: knytband, sydda fack och varm/kall användning framgår utan upprepning.
 - Ändrat startsidans primära knapp så att den leder till produktens köpsektion, inte direkt till formuläret.
