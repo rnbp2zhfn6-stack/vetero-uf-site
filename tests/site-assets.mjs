@@ -110,6 +110,16 @@ for (const page of ["index.html", "product.html"]) {
 const orderScript = fs.readFileSync("js/site-config.js", "utf8");
 const orderHandler = fs.readFileSync("js/order-request-fallback.js", "utf8");
 const productHtml = fs.readFileSync("product.html", "utf8");
+if (!productHtml.includes('data-product-main src="./assets/vetero-product-main.webp"') ||
+    !/<img[^>]*data-product-main[^>]*fetchpriority="high"/.test(productHtml)) {
+  fail("The main product image must have high fetch priority to match its preload.");
+}
+const homepageHeroImage = fs.readFileSync("index.html", "utf8")
+  .match(/<figure class="hero-product-photo">[\\s\\S]*?<img[\\s\\S]*?>/i)?.[0] || "";
+if (!homepageHeroImage.includes('fetchpriority="high"') ||
+    !homepageHeroImage.includes('./assets/vetero-product-main.webp')) {
+  fail("The homepage hero image must use high fetch priority.");
+}
 const privacyHtml = fs.readFileSync("integritet.html", "utf8");
 const formStart = productHtml.indexOf('<form class="order-request-form"');
 const formEnd = productHtml.indexOf(">", formStart);
