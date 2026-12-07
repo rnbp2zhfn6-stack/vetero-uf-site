@@ -625,3 +625,27 @@
 @media (prefers-reduced-motion: reduce) {
   .vr-sim-stage, .vr-sim-svg { transition: none !important; }
 }
+
+
+/* Keep the material columns aligned after removing decorative step numbers. */
+.material-story-step { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 760px) {
+  .material-story-step { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Ratings are evidence, not testimonial copy: keep them compact and factual. */
+.customer-review-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 0;
+  padding: 16px 0;
+  border: 0;
+  border-top: 1px solid rgba(53,70,56,.2);
+  border-radius: 0;
+  background: transparent;
+}
+.review-comment { display: none; }
+.review-author { margin: 0; white-space: nowrap; }
