@@ -8,7 +8,9 @@ const pages = [
   { path: "/", name: "startsida" },
   { path: "/product.html", name: "produkt" },
   { path: "/villkor.html", name: "villkor" },
-  { path: "/integritet.html", name: "integritet" }
+  { path: "/integritet.html", name: "integritet" },
+  { path: "/404.html", name: "404" },
+  { path: "/qr-kod.html", name: "qr" }
 ];
 const viewports = [
   { name: "mobil-390", width: 390, height: 844 },
@@ -76,9 +78,11 @@ try {
       const failedImages = imageResults.filter(item => !item.ok);
       for (const item of failedImages) fail("Image failed on " + pageInfo.path + " at " + viewport.name + ": " + item.src);
 
-      const navLinks = await page.locator("#main-nav a").evaluateAll(links => links.map(link => link.href));
-      if (JSON.stringify(navLinks) !== JSON.stringify(expectedNav)) {
-        fail("Main navigation differs on " + pageInfo.path + " at " + viewport.name);
+      if (pageInfo.name !== "qr") {
+        const navLinks = await page.locator("#main-nav a").evaluateAll(links => links.map(link => link.href));
+        if (JSON.stringify(navLinks) !== JSON.stringify(expectedNav)) {
+          fail("Main navigation differs on " + pageInfo.path + " at " + viewport.name);
+        }
       }
 
       const overflow = await page.evaluate(() => ({
