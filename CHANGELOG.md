@@ -222,3 +222,12 @@
 - Lagt till en kort trestegsförklaring av köpförfrågan: skicka mejlet, få besked om tillgänglighet/frakt/totalpris och ta sedan ställning.
 - Håller produktens mått och köpprocess synliga utan nya externa bibliotek, video eller tunga effekter.
 - Utökat testerna för måttskissens tillgängliga SVG, stegen och formulärets mobilvy.
+
+
+## 7 december 2026 – mobil laddningsprioritet
+
+- Förladdar den verkliga huvudbilden på startsidan så att webbläsaren hittar den tidigare i sidladdningen.
+- Behåller hög bildprioritet på huvudbilden på både start- och produktsidan.
+- Flyttar effekternas inställningsfil från renderingsblockerande laddning till en uppskjuten skriptladdning.
+- Behåller den omedelbara växlingen från no-js till js så att den avsedda layouten inte väntar på konfigurationsfilen.
+- Lägger till kontroller för förladdning, skriptordning och att effekterna faktiskt initieras före interaktion.
