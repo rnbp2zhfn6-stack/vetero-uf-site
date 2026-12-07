@@ -141,3 +141,17 @@ Den tidigare FormSubmit-lösningen är borttagen. Uppgifterna skickas inte till 
 - En separat sektion beskriver de tre faktiska stegen i köpförfrågan: kunden öppnar och skickar mejlet själv, VeteRo återkommer med tillgänglighet/frakt/totalpris och köpet bekräftas först efter överenskommelse.
 - Förändringarna är gjorda med HTML och CSS utan externa bibliotek, nya tredjepartsskript eller video.
 - Playwright/axe och mobil-/desktopkontroller ska verifiera måttskissen, sektionen och den befintliga Gmail-first-funktionen före publicering.
+
+
+## Uppdatering – mobil laddningsprioritet, 7 december 2026
+
+Lighthouse-körningen från 7 december visade 92–93 i mobil prestanda på produkt- och startsidan, med LCP omkring 3,1–3,2 sekunder i den lokala testmiljön. Desktop nådde 100 i prestanda. LCP-värdena ligger över målet 2,5 sekunder och bör därför förbättras, även om den lokala mätningen inte är samma sak som fältdata från riktiga besök.
+
+Åtgärder:
+- Startsidan förladdar nu samma huvudbild som heron visar.
+- Produktsidans huvudbild har uttryckligen hög fetch-prioritet och har redan en preload.
+- Den lilla effektskonfigurationen blockerar inte längre HTML-parsningen; en mycket liten inline-växling behåller no-JS/JS-läget medan den fulla konfigurationen skjuts upp.
+- Playwright kontrollerar att inställningen har laddats innan sidan interageras med.
+- Asset-testet kontrollerar att hero-bilderna förladdas och att konfigurationen inte längre är en synkron head-script.
+
+Mät om mobil-LCP efter publicering. De största återstående möjligheterna i den lokala Lighthouse-rapporten är bättre komprimering/responsiva varianter av huvudbilden och mängden renderingsblockerande CSS. Ändra inte dessa utan att testa den visuella kvaliteten och hela sidans stilordning.

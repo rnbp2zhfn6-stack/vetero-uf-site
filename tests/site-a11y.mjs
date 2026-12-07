@@ -49,6 +49,21 @@ try {
         timeout: 45000
       });
       await page.locator("main").waitFor({ state: "visible" });
+      if (["startsida", "produkt"].includes(pageInfo.name)) {
+        const heroImage = pageInfo.name === "startsida"
+          ? page.locator(".hero-product-photo img")
+          : page.locator("[data-product-main]");
+        if (await heroImage.getAttribute("fetchpriority") !== "high") {
+          fail("The first-viewport product image must have high fetch priority on " + pageInfo.path + ".");
+        }
+        const effectsReady = await page.evaluate(() =>
+          document.documentElement.classList.contains("js") &&
+          Boolean(window.VETERO_EFFECTS)
+        );
+        if (!effectsReady) {
+          fail("Deferred effects configuration must initialize before page interactions on " + pageInfo.path + ".");
+        }
+      }
 
       const imageResults = await page.locator("img").evaluateAll(async images => {
         const requestedImages = images.filter(img => Boolean(img.getAttribute("src") || img.currentSrc));
