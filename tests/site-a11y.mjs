@@ -119,9 +119,12 @@ try {
             !(await sizeDiagram.locator("svg[aria-labelledby]").count())) {
           fail("The product dimension diagram must be visible and accessible on mobile.");
         }
-        const orderSteps = page.locator(".order-process-section .order-process-step");
-        if (await orderSteps.count() !== 3) {
-          fail("Product page must explain the three steps from inquiry to purchase.");
+        const inquiryNote = page.locator(".order-email-note");
+        const inquiryText = await inquiryNote.innerText();
+        if (!inquiryNote.isVisible() ||
+            !inquiryText.includes("tryck själv på Skicka") ||
+            !inquiryText.includes("inte bindande")) {
+          fail("Product page must explain that the customer sends the email and the inquiry is non-binding.");
         }
         const reviewCards = page.locator(".customer-reviews-section .customer-review-card");
         if (await reviewCards.count() !== 3) fail("Product page must display all three customer review cards.");
