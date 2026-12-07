@@ -129,7 +129,8 @@ if (!orderHandler.includes("Färdig mejlmall") ||
 }
 if (!orderScript.includes("data-order-quantity") ||
     !orderScript.includes("data-order-subtotal-label") ||
-    /currentInquiry\\.mailto|data-order-mailto/.test(orderScript)) {
+    orderScript.includes("currentInquiry.mailto") ||
+    orderScript.includes("data-order-mailto")) {
   fail("Order script should only calculate the subtotal; the email handler prepares the message.");
 }
 if (/FormSubmit|formsubmit/i.test(privacyHtml)) {
