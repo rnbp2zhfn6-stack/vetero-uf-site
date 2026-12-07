@@ -49,6 +49,15 @@ try {
         timeout: 45000
       });
       await page.locator("main").waitFor({ state: "visible" });
+      if (["startsida", "produkt"].includes(pageInfo.name)) {
+        const effectsReady = await page.evaluate(() =>
+          document.documentElement.classList.contains("js") &&
+          Boolean(window.VETERO_EFFECTS)
+        );
+        if (!effectsReady) {
+          fail("Deferred effects configuration must initialize before page interactions on " + pageInfo.path + ".");
+        }
+      }
 
       const imageResults = await page.locator("img").evaluateAll(async images => {
         const requestedImages = images.filter(img => Boolean(img.getAttribute("src") || img.currentSrc));
