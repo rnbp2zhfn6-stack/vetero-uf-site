@@ -36,7 +36,7 @@ if (isEnabled("scrollStory")) {
   }
 }
 
-/* 3. Kornillustration – 2 kanaler på bredden och cirka 8 fack längs kudden.
+/* 3. Kornillustration – 2 × 6 fack i innerkudden.
    Det här är en tydlig principskiss, inte en fysiksimulering eller ett mått på varje söm. */
 if (isEnabled("grainDemo")) {
   const demo = document.querySelector("[data-grain-demo]");
@@ -63,7 +63,7 @@ if (isEnabled("grainDemo")) {
       const top = 18;
       const middle = 90;
       const bottom = 162;
-      const columns = 8;
+      const columns = 6;
       const grainsPerCompartment = 8;
       const count = columns * 2 * grainsPerCompartment;
 
@@ -78,7 +78,7 @@ if (isEnabled("grainDemo")) {
         let maxY;
 
         if (type === "divided") {
-          // Eight lengthwise compartments, each split into two channels.
+          // Six lengthwise compartments, each split into two channels.
           // Keep every grain inside one of the 16 separate cells.
           const compartment = Math.floor(i / grainsPerCompartment);
           const column = Math.floor(compartment / 2);
