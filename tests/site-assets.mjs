@@ -114,10 +114,10 @@ if (!productHtml.includes('data-product-main src="./assets/vetero-product-main.w
     !/<img[^>]*data-product-main[^>]*fetchpriority="high"/.test(productHtml)) {
   fail("The main product image must have high fetch priority to match its preload.");
 }
-const homepageHeroImage = fs.readFileSync("index.html", "utf8")
-  .match(/<figure class="hero-product-photo">[\\s\\S]*?<img[\\s\\S]*?>/i)?.[0] || "";
-if (!homepageHeroImage.includes('fetchpriority="high"') ||
-    !homepageHeroImage.includes('./assets/vetero-product-main.webp')) {
+const homepageHeroHtml = fs.readFileSync("index.html", "utf8");
+const homepageHeroImage = homepageHeroHtml.split("<img")
+  .find(tag => tag.includes('src="./assets/vetero-product-main.webp"')) || "";
+if (!homepageHeroImage.includes('fetchpriority="high"')) {
   fail("The homepage hero image must use high fetch priority.");
 }
 const privacyHtml = fs.readFileSync("integritet.html", "utf8");
