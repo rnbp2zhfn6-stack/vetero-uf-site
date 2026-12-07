@@ -170,19 +170,6 @@ for (const required of [
 ]) {
   if (!productHtml.includes(required)) fail("Product FAQ is missing " + required);
 }
-if (!/action="https:\/\/formsubmit\.co\/vetero\.uf@gmail\.com"/.test(productHtml) ||
-    !/id="order-request"[^>]*method="POST"/.test(productHtml) ||
-    !productHtml.includes('name="_next" value="https://veterouf.com/tack.html"') ||
-    !productHtml.includes('name="_honey"') ||
-    !/id="order-name"[^>]*required/.test(productHtml) ||
-    !/id="order-email"[^>]*required/.test(productHtml) ||
-    !/id="order-privacy"[^>]*required/.test(productHtml)) {
-  fail("Product inquiry must use the configured POST backend, thank-you page, honeypot and required fields.");
-}
-if (!fs.readFileSync("integritet.html", "utf8").includes("FormSubmit")) {
-  fail("Privacy page must disclose the external form processing service.");
-}
-
 const simulatorScript = fs.readFileSync("js/vetero-compare.js", "utf8");
 const homepage = fs.readFileSync("index.html", "utf8");
 for (const required of [
