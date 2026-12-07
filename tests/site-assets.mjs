@@ -135,6 +135,20 @@ if (!orderScript.includes("data-order-quantity") ||
 if (/FormSubmit|formsubmit/i.test(privacyHtml)) {
   fail("Privacy page must describe local email drafting, not an external form backend.");
 }
+for (const required of [
+  'class="product-size-diagram"',
+  'id="product-size-title"',
+  'id="product-size-desc"',
+  "60 cm",
+  "15 cm",
+  'class="order-process-section"',
+  'id="order-process-title"',
+  "Skicka mejlet",
+  "Få besked från oss",
+  "Bestäm i lugn och ro"
+]) {
+  if (!productHtml.includes(required)) fail("Product page is missing useful product or order guidance: " + required);
+}
 const reviewSection = productHtml.match(/<section class="customer-reviews-section"[\s\S]*?<\/section>/i)?.[0] || "";
 if (!reviewSection) fail("Product page must show the customer review section.");
 for (const required of ["Marika", "Frida", "Inga-Lil", "5/5", "4,5/5"]) {
