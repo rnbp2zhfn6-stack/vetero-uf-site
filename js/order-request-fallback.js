@@ -28,7 +28,6 @@ if (form) {
       "Meddelande:",
       formData.get("message") || "Inget extra meddelande.",
       "",
-      "Jag har läst informationen om personuppgifter.",
       "Jag förstår att detta är en förfrågan och inte en bindande beställning."
     ].join("\n");
   }
