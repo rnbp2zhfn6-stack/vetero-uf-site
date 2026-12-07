@@ -838,8 +838,8 @@
   margin-top: auto;
   color: #5f6b60;
   font-size: 11px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  letter-spacing: .025em;
+  text-transform: none;
 }
 .customer-review-card-rating-only {
   grid-column: 1 / -1;
