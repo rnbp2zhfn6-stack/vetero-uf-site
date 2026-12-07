@@ -649,3 +649,9 @@
 }
 .review-comment { display: none; }
 .review-author { margin: 0; white-space: nowrap; }
+
+
+/* Accessibility: keep small editorial labels above WCAG AA contrast. */
+.vr-sim-card-head span { color: #6d6a55; }
+.product-intro-explainer-top .eyebrow,
+.product-intro-explainer-top figcaption .eyebrow { color: #586458; }
