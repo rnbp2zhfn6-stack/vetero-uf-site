@@ -1286,3 +1286,24 @@
 @media (prefers-reduced-motion: reduce) {
   .product-gallery-arrow { transition: none; }
 }
+
+
+/* 9 Dec 2026 – keep the small award photograph crisp instead of enlarging it. */
+.award-story-photo img {
+  width: min(100%, 400px);
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #f1eee6;
+}
+.product-intro-note {
+  margin-top: 9px;
+  color: #687064;
+  font-size: 12px;
+}
+.product-gallery-image-button:focus-visible,
+.product-gallery-arrow:focus-visible,
+.product-gallery-thumb:focus-visible {
+  outline: 2px solid #9a8254;
+  outline-offset: 3px;
+}
