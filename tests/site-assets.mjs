@@ -109,8 +109,8 @@ for (const page of ["index.html", "product.html"]) {
 }
 
 const homepageHtml = fs.readFileSync("index.html", "utf8");
-if (!homepageHtml.includes("<span>En vetekudde.</span><em>Med knytband och sydda fack.</em>")) {
-  fail("Homepage must state the product and its two main construction features in the hero headline.");
+if (!homepageHtml.includes("En vetekudde du kan knyta fast.") || !homepageHtml.includes("2 × 6 sydda fack")) {
+  fail("Homepage must explain the VeteRo product in clear, specific language.");
 }
 for (const page of ["index.html", "product.html", "villkor.html", "integritet.html"]) {
   const html = fs.readFileSync(page, "utf8");
@@ -197,10 +197,10 @@ for (const required of [
 }
 const reviewSection = productHtml.match(/<section class="customer-reviews-section"[\s\S]*?<\/section>/i)?.[0] || "";
 if (!reviewSection) fail("Product page must show the customer review section.");
-for (const required of ["Marika", "Frida", "Inga-Lil", "5/5", "4,5/5"]) {
+for (const required of ["Marika", "Frida", "5/5"]) {
   if (!reviewSection.includes(required)) fail("Customer review section is missing " + required + ".");
 }
-if (/4,8 av 5|4,8 av 5 i snitt|verified buyer|verifierad köpare/i.test(reviewSection)) {
+if (/4,8 av 5|4,5\/5|Inga-Lil|verified buyer|verifierad köpare/i.test(reviewSection)) {
   fail("Do not display an unsupported review average or purchase-verification claim.");
 }
 for (const page of ["index.html", "product.html", "villkor.html", "integritet.html", "404.html", "qr-kod.html"]) {
