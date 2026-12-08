@@ -155,7 +155,7 @@ if (!orderForm.includes("data-order-request") ||
     !/id="order-email"[^>]*required/.test(productHtml) ||
     productHtml.includes('id="order-privacy"') ||
     !productHtml.includes('class="form-privacy-note"') ||
-    !productHtml.includes("Fortsätt till Gmail")) {
+    !productHtml.includes("Förbered mejlförfrågan")) {
   fail("The order form must validate customer details, link to privacy information and use the Gmail-first flow without a form backend or pseudo-consent checkbox.");
 }
 if (/formsubmit/i.test(productHtml + orderHandler + privacyHtml)) {
@@ -259,7 +259,7 @@ for (const required of [
 for (const required of [
   "Hur rengör jag kudden?",
   "Hur värmer jag vetekudden?",
-  "Är en köpförfrågan bindande?"
+  "Hur fungerar frakt och betalning?"
 ]) {
   if (!productHtml.includes(required)) fail("Product FAQ is missing " + required);
 }
@@ -359,7 +359,7 @@ for (const [index, entry] of sitemapEntries.entries()) {
   }
 }
 const sitemapDates = [...sitemap.matchAll(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/gi)].map(match => match[1]);
-if (sitemapDates.length !== sitemapEntries.length || sitemapDates.some(date => date !== "2026-12-07")) {
+if (sitemapDates.length !== sitemapEntries.length || sitemapDates.some(date => date !== "2026-12-09")) {
   fail("Sitemap lastmod dates must match the current content update.");
 }
 
