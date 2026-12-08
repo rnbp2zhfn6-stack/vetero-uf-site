@@ -1094,3 +1094,80 @@
   .product-care-grid article { padding-top: 11px; }
   .product-details-section .product-benefit-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Photo update: genuine product details and award moment */
+.award-story-section {
+  padding-block: clamp(42px, 6vw, 76px);
+  border-block: 1px solid rgba(53, 70, 56, .12);
+}
+.award-story-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(260px, .92fr);
+  gap: clamp(22px, 5vw, 64px);
+  align-items: center;
+}
+.award-story-photo { margin: 0; }
+.award-story-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.award-story-photo figcaption {
+  margin-top: 9px;
+  color: #687064;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.award-story-copy { max-width: 470px; }
+.award-story-copy h2 { margin-bottom: 10px; }
+.award-story-copy > p:last-child { max-width: 420px; }
+
+.product-photo-story-section {
+  padding-block: clamp(44px, 6vw, 76px);
+}
+.product-photo-story-heading {
+  max-width: 620px;
+  margin-bottom: 22px;
+}
+.product-photo-story-heading > p:last-child { max-width: 470px; }
+.product-photo-story-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2.5vw, 26px);
+}
+.product-photo-story-grid figure {
+  min-width: 0;
+  margin: 0;
+  background: #F7F4EC;
+}
+.product-photo-story-grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+.product-photo-story-grid figcaption {
+  display: grid;
+  gap: 5px;
+  padding: 14px 16px 16px;
+}
+.product-photo-story-grid figcaption strong {
+  color: #354638;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(17px, 2vw, 21px);
+  font-weight: 500;
+}
+.product-photo-story-grid figcaption span {
+  color: #687064;
+  font-size: 12px;
+  line-height: 1.55;
+}
+@media (max-width: 680px) {
+  .award-story-grid,
+  .product-photo-story-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .award-story-copy { max-width: none; }
+  .product-photo-story-grid { gap: 16px; }
+}
