@@ -15,6 +15,7 @@ Officiell webbplats för VeteRo UF i Ulricehamn.
 - `js/site-config.js` – gemensamma värden för pris, e-post och storlek.
 - `js/vetero-storefront.js` – mobilmeny, produktbildens lightbox och kopiera e-post.
 - `js/vetero-effects-config.js` och `js/vetero-effects.js` – lätta effekter och läsprogress.
+- `js/vetero-motion.js` – mjuka, engångsbaserade scrollentréer och diskreta mikrointeraktioner med stöd för reducerad rörelse.
 - `js/vetero-compare.js` – interaktiv konstruktionstestare, scenarier, jämförelse och köpförfrågegenerator.
 
 ## Konstruktion och produktbilder
