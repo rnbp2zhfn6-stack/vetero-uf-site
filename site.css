@@ -596,3 +596,133 @@ html.no-js .vr-piece:disabled{opacity:1;cursor:default}
 .grain-reset-button:hover{transform:translateY(-1px);background:var(--beige);box-shadow:0 6px 16px rgba(41,44,39,.08)}
 .grain-reset-button:active{transform:scale(.98)}
 .grain-reset-button:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
+
+
+/* VeteRo motion system: calm entrances, tactile feedback and light transitions. */
+html.motion-ready .motion-reveal {
+  opacity: 0;
+  transform: translate3d(0, 15px, 0);
+  transition:
+    opacity .68s cubic-bezier(.22,.7,.25,1),
+    transform .68s cubic-bezier(.22,.7,.25,1);
+  transition-delay: var(--motion-delay, 0ms);
+}
+html.motion-ready .motion-reveal.is-motion-visible,
+html.motion-ready .motion-reveal:focus-within {
+  opacity: 1;
+  transform: none;
+}
+.motion-hover {
+  transition:
+    transform .32s cubic-bezier(.2,.72,.22,1),
+    box-shadow .32s ease,
+    border-color .24s ease,
+    background-color .24s ease;
+}
+.motion-media {
+  transition: transform .75s cubic-bezier(.2,.72,.22,1);
+  transform-origin: center;
+}
+.button,
+.header-cta,
+.menu-button,
+.product-gallery-arrow,
+.product-gallery-thumb,
+.text-link,
+.footer-links a,
+.social-links a {
+  transition:
+    color .22s ease,
+    background-color .22s ease,
+    border-color .22s ease,
+    box-shadow .28s ease,
+    transform .28s cubic-bezier(.2,.72,.22,1);
+}
+.button:active,
+.header-cta:active {
+  transform: translateY(0) scale(.99);
+}
+.site-header .nav a:not([aria-current])::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .28s cubic-bezier(.2,.72,.22,1);
+}
+.site-header .nav a:not([aria-current]):hover::after,
+.site-header .nav a:not([aria-current]):focus-visible::after {
+  transform: scaleX(1);
+}
+.hero .button span,
+.header-cta span,
+.social-links strong span {
+  display: inline-block;
+  transition: transform .24s cubic-bezier(.2,.72,.22,1);
+}
+.hero .button:hover span,
+.header-cta:hover span,
+.social-links a:hover strong span {
+  transform: translateX(3px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .motion-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(41, 52, 42, .075);
+  }
+  .motion-media:hover { transform: scale(1.025); }
+  .product-gallery-thumb:hover { transform: translateY(-2px); }
+  .text-link:hover { transform: translateX(2px); }
+}
+@keyframes motion-lightbox-in {
+  from { opacity: 0; transform: scale(.985); }
+  to { opacity: 1; transform: scale(1); }
+}
+.lightbox.is-open img {
+  animation: motion-lightbox-in .28s cubic-bezier(.2,.72,.22,1) both;
+}
+
+/* Native scroll timelines are a progressive enhancement; JS remains the fallback. */
+@supports (animation-timeline: scroll(root block)) {
+  html.native-scroll-progress .page-progress {
+    animation-name: motion-scroll-progress;
+    animation-duration: 1ms;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root block);
+  }
+  @keyframes motion-scroll-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+}
+@media (max-width: 760px) {
+  html.motion-ready .motion-reveal { transform: translate3d(0, 10px, 0); }
+  html.motion-ready .motion-reveal.is-motion-visible,
+  html.motion-ready .motion-reveal:focus-within { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.motion-ready .motion-reveal,
+  html.motion-ready .motion-reveal.is-motion-visible,
+  .motion-hover,
+  .motion-media,
+  .button,
+  .header-cta,
+  .menu-button,
+  .product-gallery-arrow,
+  .product-gallery-thumb,
+  .text-link,
+  .footer-links a,
+  .social-links a,
+  .hero .button span,
+  .header-cta span,
+  .social-links strong span {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
