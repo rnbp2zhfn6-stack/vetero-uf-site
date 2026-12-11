@@ -220,25 +220,32 @@ if (isEnabled("scrollProgress")) {
   const progress = document.querySelector("[data-page-progress]");
 
   if (progress) {
-    let scheduled = false;
-    const updateProgress = () => {
-      const root = document.documentElement;
-      const max = root.scrollHeight - window.innerHeight;
-      const amount = max > 0 ? clamp(window.scrollY / max, 0, 1) : 0;
-      progress.style.transform = "scaleX(" + amount + ")";
-      scheduled = false;
-    };
-    const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+    const supportsNativeTimeline = window.CSS &&
+      typeof window.CSS.supports === "function" &&
+      window.CSS.supports("animation-timeline: scroll(root block)");
 
-    const schedule = () => {
-      if (scheduled) return;
-      scheduled = true;
-      window.requestAnimationFrame(updateProgress);
-    };
+    if (supportsNativeTimeline) {
+      document.documentElement.classList.add("native-scroll-progress");
+    } else {
+      let scheduled = false;
+      const updateProgress = () => {
+        const root = document.documentElement;
+        const max = root.scrollHeight - window.innerHeight;
+        const amount = max > 0 ? Math.max(0, Math.min(1, window.scrollY / max)) : 0;
+        progress.style.transform = "scaleX(" + amount + ")";
+        scheduled = false;
+      };
 
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    updateProgress();
+      const schedule = () => {
+        if (scheduled) return;
+        scheduled = true;
+        window.requestAnimationFrame(updateProgress);
+      };
+
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule);
+      updateProgress();
+    }
   }
 }
 
