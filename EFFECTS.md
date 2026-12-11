@@ -1,8 +1,8 @@
 # VeteRo – webbplatsens interaktioner
 
-**Uppdaterad:** 30 november 2026  
-**Granskad version:** `review/public-site-review-2026-11-30`  
-**Publicering:** ändringarna ligger i en separat granskningsgren och är ännu inte mergade till `main`.
+**Uppdaterad:** 11 december 2026  
+**Granskad version:** `main`  
+**Publicering:** den mjuka animationslösningen ligger på `main` och publiceras via GitHub Pages.
 
 ## Startsidan
 - Huvudbild, kort produkttext, pris och köpförfrågan visas direkt.
@@ -52,3 +52,20 @@ Startsidan innehåller nu en sammanhängande "Jämför & testa VeteRo"-sektion:
 - Responsiv jämförelsetabell med en alternativkategori i taget på mobil.
 - Köpförfrågegenerator med antal, prisindikation, scenarioanteckning, mailto och kopiera.
 - Alla köpförfrågningar kräver att besökaren själv skickar mejlet.
+
+
+## Mjuk rörelse och mikrointeraktioner – 11 december 2026
+
+Webbplatsen använder nu ett gemensamt animationslager på startsidan, produktsidan, villkoren, integritetssidan och 404-sidan.
+
+- Innehåll visas en gång när det scrollas in i bild. Sektioner och upprepade kort får en kort, förskjuten rytm.
+- Startsidan får en försiktig introduktion i heron och lugna entréer för konstruktionen, materialen, samarbetena och teamet.
+- Produktsidan får samma behandling för bildgalleri, köpdel, omdömen, produktfakta, skötsel och FAQ.
+- Juridiska sidor får diskreta entréer per innehållssektion. Den utskriftsoptimerade QR-sidan hålls statisk.
+- Knappar, länkar, produktbilder och innehållskort får små hover- och tryckreaktioner på enheter som faktiskt har pekare och hover.
+- Läsprogressen använder en inbyggd CSS-scroll-tidslinje där den stöds, med requestAnimationFrame som reservlösning.
+- Rörelsen är engångsbaserad. Inga ständiga loopar, autoplay, parallax eller externa animationsbibliotek har lagts till.
+- `prefers-reduced-motion` respekteras. Vid reducerad rörelse visas allt innehåll direkt och scrollentréerna stängs av.
+- Om IntersectionObserver saknas visas sidan normalt utan att dölja innehåll.
+
+Automatiska tester kontrollerar att samtliga vanliga sidor laddar animationslagret, att scrollentréer aktiveras i normalt läge och att inget innehåll göms när reducerad rörelse är vald. Resultaten måste verifieras i GitHub Actions efter publicering.
