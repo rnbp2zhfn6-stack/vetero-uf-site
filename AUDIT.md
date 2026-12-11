@@ -1,6 +1,6 @@
 # Granskning av VeteRo UF:s webbplats
 
-**Senast uppdaterad:** 7 december 2026  
+**Senast uppdaterad:** 11 december 2026  
 **Repository:** `rnbp2zhfn6-stack/vetero-uf-site`  
 **Publicering:** `main` via GitHub Pages · https://veterouf.com/  
 **Senaste fullständiga kvalitetskontroll före merge:** GitHub Actions run `47843394988` · alla fyra jobb godkända.
@@ -175,3 +175,18 @@ Lighthouse-körningen från 7 december visade 92–93 i mobil prestanda på prod
 - Asset-testet kontrollerar att hero-bilderna förladdas och att konfigurationen inte längre är en synkron head-script.
 
 Mät om mobil-LCP efter publicering. De största återstående möjligheterna i den lokala Lighthouse-rapporten är bättre komprimering/responsiva varianter av huvudbilden och mängden renderingsblockerande CSS. Ändra inte dessa utan att testa den visuella kvaliteten och hela sidans stilordning.
+
+
+## Uppdatering – mjuk rörelse och mikrointeraktioner, 11 december 2026
+
+- Ett delat, fristående animationslager har lagts till på startsidan, produktsidan, villkoren, integritetssidan och 404-sidan.
+- Scrollentréer är engångsbaserade och använder IntersectionObserver. Rörelsen begränsas till opacity och transform.
+- Heron, produktbilder, materialsektioner, samarbeten, team, omdömen, FAQ, produktfakta, köpflöde och sidfot får samordnade entréer eller diskreta interaktionsreaktioner.
+- Hover-effekter aktiveras bara för enheter som rapporterar hover och fin pekare. Touch-användare får inte hover-baserad förflyttning.
+- Läsprogress använder CSS scroll timelines när webbläsaren stöder dem, annars requestAnimationFrame som reserv.
+- `prefers-reduced-motion` gör att sidan inte döljer innehåll eller spelar scrollentréer. Saknat stöd för IntersectionObserver ger samma statiska reservbeteende.
+- QR-utskriftssidan behålls statisk så att utskriften inte får onödiga effekter.
+- Automatiska kontroller har utökats för att verifiera delat skript, reducerad rörelse och att ett element visas när det rullas in i vyn.
+- Ingen permanent parallax, kontinuerlig animation, autoplay eller externt animationsbibliotek har lagts till.
+
+**Status:** kod och testförväntningar är uppdaterade. GitHub Actions-resultat och verklig mobilupplevelse ska granskas innan ändringen betraktas som helt verifierad.
