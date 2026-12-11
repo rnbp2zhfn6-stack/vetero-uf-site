@@ -12,9 +12,9 @@
   if (!main || !thumbs.length || !stage) return;
 
   const slides = [
-    { src: "./assets/vetero-product-main.webp", alt: "VeteRo-vetekudde med knytband fotograferad i hemmiljö" },
-    { src: "./assets/vetero-innerkudde-detail.webp", alt: "Den svarta separata innerkudden med sydda fack" },
-    { src: "./assets/vetero-knytband-detail.webp", alt: "VeteRo-örngott i ljust tyg med knytband" }
+    { src: "./assets/vetero-product-main.webp", alt: "VeteRo-vetekudde med knytband fotograferad i hemmiljö", width: 720, height: 1280 },
+    { src: "./assets/vetero-innerkudde-detail.webp", alt: "Den svarta separata innerkudden med sydda fack", width: 320, height: 427 },
+    { src: "./assets/vetero-knytband-detail.webp", alt: "VeteRo-örngott i ljust tyg med knytband", width: 400, height: 533 }
   ];
   let active = 0;
   let pointerStart = null;
@@ -24,6 +24,8 @@
     active = (index + slides.length) % slides.length;
     main.src = slides[active].src;
     main.alt = slides[active].alt;
+    main.width = slides[active].width;
+    main.height = slides[active].height;
     thumbs.forEach((thumb, i) => {
       const selected = i === active;
       thumb.classList.toggle("is-active", selected);
