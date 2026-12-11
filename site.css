@@ -460,7 +460,6 @@ html.no-js .page-progress{display:none}
   position:fixed;inset:0 auto auto 0;z-index:100;
   width:100%;height:3px;pointer-events:none;
   background:var(--sage);transform:scaleX(0);transform-origin:left center;
-  will-change:transform;
 }
 
 .story-section{padding:82px 0 88px;border-top:1px solid var(--line);background:#f3f0e8}
@@ -608,7 +607,8 @@ html.motion-ready .motion-reveal {
   transition-delay: var(--motion-delay, 0ms);
 }
 html.motion-ready .motion-reveal.is-motion-visible,
-html.motion-ready .motion-reveal:focus-within {
+html.motion-ready .motion-reveal:focus-within,
+html.motion-ready .motion-reveal:focus-visible {
   opacity: 1;
   transform: none;
 }
