@@ -152,8 +152,8 @@ try {
           fail("Product page must explain that the customer sends the email and the inquiry is non-binding.");
         }
         const reviewCards = page.locator(".customer-reviews-section .customer-review-card");
-        if (await reviewCards.count() !== 3) fail("Product page must display all three customer review cards.");
-        for (const reviewer of ["Marika", "Frida", "Inga-Lil"]) {
+        if (await reviewCards.count() !== 2) fail("Product page must display the two customer review cards currently published.");
+        for (const reviewer of ["Marika", "Frida"]) {
           if (!(await page.locator(".customer-reviews-section").innerText()).includes(reviewer)) {
             fail("Product page review section is missing " + reviewer + ".");
           }
