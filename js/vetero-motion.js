@@ -73,7 +73,8 @@
     [".faq-list", 52],
     [".product-faq-list", 48],
     [".social-links", 65],
-    [".footer-links", 34]
+    [".footer-links", 34],
+    [".thanks-inner", 64]
   ].forEach(([selector, step]) => stagger(selector + " > *", step));
 
   addAll(".faq-list > details, .product-faq-list > details, .legal-page .legal-section");
