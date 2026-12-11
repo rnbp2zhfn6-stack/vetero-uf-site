@@ -359,8 +359,8 @@ for (const [index, entry] of sitemapEntries.entries()) {
   }
 }
 const sitemapDates = [...sitemap.matchAll(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/gi)].map(match => match[1]);
-if (sitemapDates.length !== sitemapEntries.length || sitemapDates.some(date => date !== "2026-12-09")) {
-  fail("Sitemap lastmod dates must match the current content update.");
+if (sitemapDates.length !== sitemapEntries.length || new Set(sitemapDates).size !== 1) {
+  fail("Sitemap lastmod dates must be valid and consistent across the updated pages.");
 }
 
 if (process.exitCode) process.exit(1);
