@@ -212,7 +212,7 @@ for (const page of ["index.html", "product.html", "villkor.html", "integritet.ht
   }
 }
 const motionScript = fs.readFileSync("js/vetero-motion.js", "utf8");
-for (const page of ["index.html", "product.html", "villkor.html", "integritet.html", "404.html"]) {
+for (const page of ["index.html", "product.html", "villkor.html", "integritet.html", "404.html", "tack.html"]) {
   const html = fs.readFileSync(page, "utf8");
   if (!html.includes("./js/vetero-motion.js")) {
     fail(page + " must load the shared motion system.");
