@@ -211,6 +211,26 @@ for (const page of ["index.html", "product.html", "villkor.html", "integritet.ht
     if (html.includes(retiredAsset)) fail(page + " references non-existent split logo asset " + retiredAsset + ".");
   }
 }
+const motionScript = fs.readFileSync("js/vetero-motion.js", "utf8");
+for (const page of ["index.html", "product.html", "villkor.html", "integritet.html", "404.html"]) {
+  const html = fs.readFileSync(page, "utf8");
+  if (!html.includes("./js/vetero-motion.js")) {
+    fail(page + " must load the shared motion system.");
+  }
+}
+for (const required of [
+  "prefers-reduced-motion",
+  "IntersectionObserver",
+  "is-motion-visible"
+]) {
+  if (!motionScript.includes(required)) fail("Motion system is missing " + required + ".");
+}
+const motionStyles = fs.readFileSync("site.css", "utf8");
+if (!motionStyles.includes("html.motion-ready .motion-reveal") ||
+    !motionStyles.includes("@media (prefers-reduced-motion: reduce)")) {
+  fail("Shared motion styles must include progressive reveal and reduced-motion handling.");
+}
+
 const homepageFaqHtml = fs.readFileSync("index.html", "utf8");
 const countFaqItems = html => (html.match(/<details[^>]*>/gi) || []).length;
 if (countFaqItems(homepageFaqHtml) < 4) {
