@@ -48,6 +48,14 @@ try {
         timeout: 45000
       });
       await page.locator("main").waitFor({ state: "visible" });
+      const reducedMotionState = await page.evaluate(() => ({
+        motionReady: document.documentElement.classList.contains("motion-ready"),
+        hiddenTargets: [...document.querySelectorAll(".motion-reveal")]
+          .filter(node => getComputedStyle(node).opacity === "0").length
+      }));
+      if (reducedMotionState.motionReady || reducedMotionState.hiddenTargets > 0) {
+        fail("Reduced-motion preference must keep all content visible and skip scroll entrances on " + pageInfo.path + ".");
+      }
       if (["startsida", "produkt"].includes(pageInfo.name)) {
         const heroImage = pageInfo.name === "startsida"
           ? page.locator(".hero-product-photo img")
@@ -234,6 +242,21 @@ try {
   home.on("pageerror", error => homeErrors.push(error.message));
   await home.emulateMedia({ reducedMotion: "no-preference" });
   await home.goto(baseUrl + "/", { waitUntil: "domcontentloaded" });
+
+  const motionState = await home.evaluate(() => ({
+    ready: document.documentElement.classList.contains("motion-ready"),
+    revealCount: document.querySelectorAll(".motion-reveal").length,
+    reduced: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  }));
+  if (!motionState.ready || motionState.revealCount < 10 || motionState.reduced) {
+    fail("The homepage must initialize the one-time scroll-reveal system when reduced motion is not requested.");
+  }
+  await home.locator(".partners-heading").scrollIntoViewIfNeeded();
+  await home.waitForFunction(
+    () => document.querySelector(".partners-heading")?.classList.contains("is-motion-visible"),
+    null,
+    { timeout: 5000 }
+  ).catch(() => fail("A section heading did not reveal when it entered the viewport."));
 
   const menu = home.locator("#menu-toggle");
   await menu.focus();
