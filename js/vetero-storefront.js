@@ -97,6 +97,8 @@ lightboxOpen?.addEventListener("click", () => {
   previousFocus = document.activeElement;
   lightboxImage.src = mainImage.src;
   lightboxImage.alt = mainImage.alt || "VeteRo produktbild";
+  lightboxImage.width = mainImage.width || mainImage.naturalWidth || 720;
+  lightboxImage.height = mainImage.height || mainImage.naturalHeight || 1280;
   lightbox.classList.add("is-open");
   lightbox.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
