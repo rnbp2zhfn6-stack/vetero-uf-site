@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const pages = ["index.html", "product.html", "villkor.html", "integritet.html", "tack.html", "404.html", "qr-kod.html"];
+const pages = ["index.html", "product.html", "villkor.html", "integritet.html", "material.html", "tack.html", "404.html", "qr-kod.html"];
 const sourceFiles = [
   ...pages,
   ...fs.readdirSync("js").filter(file => file.endsWith(".js")).map(file => path.join("js", file)),
@@ -112,7 +112,7 @@ const homepageHtml = fs.readFileSync("index.html", "utf8");
 if (!homepageHtml.includes("En vetekudde du kan knyta fast.") || !homepageHtml.includes("2 × 6 sydda fack")) {
   fail("Homepage must explain the VeteRo product in clear, specific language.");
 }
-for (const page of ["index.html", "product.html", "villkor.html", "integritet.html"]) {
+for (const page of ["index.html", "product.html", "villkor.html", "integritet.html", "material.html"]) {
   const html = fs.readFileSync(page, "utf8");
   const navStart = html.indexOf('<nav class="nav" id="main-nav"');
   const navEnd = html.indexOf("</nav>", navStart);
@@ -121,7 +121,7 @@ for (const page of ["index.html", "product.html", "villkor.html", "integritet.ht
   const expected = [
     "https://veterouf.com/product.html",
     "https://veterouf.com/index.html#kornen",
-    "https://veterouf.com/index.html#material",
+    "https://veterouf.com/material.html",
     "https://veterouf.com/index.html#om-oss"
   ];
   if (JSON.stringify(links) !== JSON.stringify(expected)) {
@@ -203,7 +203,7 @@ for (const required of ["Marika", "Frida", "5/5"]) {
 if (/4,8 av 5|4,5\/5|Inga-Lil|verified buyer|verifierad köpare/i.test(reviewSection)) {
   fail("Do not display an unsupported review average or purchase-verification claim.");
 }
-for (const page of ["index.html", "product.html", "villkor.html", "integritet.html", "404.html", "qr-kod.html"]) {
+for (const page of ["index.html", "product.html", "villkor.html", "integritet.html", "material.html", "404.html", "qr-kod.html"]) {
   const html = fs.readFileSync(page, "utf8");
   if (!html.includes("./assets/vetero-logo.png")) fail(page + " is missing the supplied VeteRo logo.");
   if (!html.includes("./favicon.svg")) fail(page + " is missing the VeteRo cushion favicon.");
