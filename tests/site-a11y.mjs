@@ -9,6 +9,7 @@ const pages = [
   { path: "/product.html", name: "produkt" },
   { path: "/villkor.html", name: "villkor" },
   { path: "/integritet.html", name: "integritet" },
+  { path: "/material.html", name: "material" },
   { path: "/404.html", name: "404" },
   { path: "/qr-kod.html", name: "qr" }
 ];
@@ -20,7 +21,7 @@ const viewports = [
 const expectedNav = [
   "https://veterouf.com/product.html",
   "https://veterouf.com/index.html#kornen",
-  "https://veterouf.com/index.html#material",
+  "https://veterouf.com/material.html",
   "https://veterouf.com/index.html#om-oss"
 ];
 
