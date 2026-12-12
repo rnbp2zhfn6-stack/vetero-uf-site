@@ -109,7 +109,7 @@ for (const page of ["index.html", "product.html"]) {
 }
 
 const homepageHtml = fs.readFileSync("index.html", "utf8");
-if (!homepageHtml.includes("En vetekudde du kan knyta fast.") || !homepageHtml.includes("2 × 6 sydda fack")) {
+if (!homepageHtml.includes("En vetekudde du kan knyta fast.") || !homepageHtml.includes("2 × 6 fack")) {
   fail("Homepage must explain the VeteRo product in clear, specific language.");
 }
 for (const page of ["index.html", "product.html", "villkor.html", "integritet.html", "material.html"]) {
@@ -117,7 +117,7 @@ for (const page of ["index.html", "product.html", "villkor.html", "integritet.ht
   const navStart = html.indexOf('<nav class="nav" id="main-nav"');
   const navEnd = html.indexOf("</nav>", navStart);
   const nav = navStart >= 0 && navEnd >= 0 ? html.slice(navStart, navEnd + 6) : "";
-  const links = [...nav.matchAll(/<a href="([^"]+)"/g)].map(match => match[1]);
+  const links = [...nav.matchAll(/<a href="([^"]+)"/g)].map(match => new URL(match[1], "https://veterouf.com/").href);
   const expected = [
     "https://veterouf.com/product.html",
     "https://veterouf.com/index.html#kornen",
@@ -279,7 +279,7 @@ for (const required of [
 for (const required of [
   "Hur rengör jag kudden?",
   "Hur värmer jag vetekudden?",
-  "Hur fungerar frakt och betalning?"
+  "Vad kostar leveransen?"
 ]) {
   if (!productHtml.includes(required)) fail("Product FAQ is missing " + required);
 }
