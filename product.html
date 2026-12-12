@@ -82,14 +82,20 @@
       <input type="hidden" name="produktpris" value="249 kr per kudde">
       <div class="order-request-heading">
         <p class="eyebrow">Beställningsförfrågan</p><h2>Fråga om vetekudden</h2>
-        <p>Skicka en förfrågan så återkommer vi med frakt och totalpris.</p>
+        <p>Välj leveranssätt och se fraktkostnaden direkt. Du får bekräfta allt innan köpet blir klart.</p>
       </div>
       <div class="form-field"><label for="order-name">Namn</label><input id="order-name" name="name" type="text" autocomplete="name" maxlength="100" required></div>
       <div class="form-field"><label for="order-email">E-postadress</label><input id="order-email" name="email" type="email" autocomplete="email" maxlength="160" required></div>
       <div class="form-field"><label for="order-quantity">Antal kuddar</label><select id="order-quantity" name="antal" data-order-quantity><option value="1">1 kudde</option><option value="2">2 kuddar</option><option value="3">3 kuddar</option><option value="4">4 kuddar</option></select></div>
+      <div class="form-field"><label for="order-delivery">Leverans</label><select id="order-delivery" name="leverans" data-order-delivery required><option value="ulricehamn">Gratis hemleverans i Ulricehamn · 0 kr</option><option value="sweden">Frakt utanför Ulricehamn · 99 kr</option></select></div>
+      <div class="form-field"><label for="order-address">Leveransadress</label><input id="order-address" name="adress" type="text" autocomplete="street-address" maxlength="180" required placeholder="Gatuadress och nummer"></div>
+      <div class="form-field"><label for="order-postal">Postnummer</label><input id="order-postal" name="postnummer" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="12" required></div>
+      <div class="form-field"><label for="order-city">Ort</label><input id="order-city" name="ort" type="text" autocomplete="address-level2" maxlength="80" required placeholder="Ulricehamn eller annan ort"></div>
       <input type="hidden" name="varuvarde_exklusive_frakt" value="249 kr" data-order-subtotal>
-      <p class="order-subtotal-line">Produktpris: <strong data-order-subtotal-label>249 kr</strong> <span>Frakt meddelas innan du bestämmer dig.</span></p>
-      <p class="order-multiple-note">Köper du flera, till exempel som presenter? Välj antal här. Produktpriset räknas ut automatiskt och frakten bekräftas via mejl.</p>
+      <input type="hidden" name="fraktkostnad" value="0 kr" data-order-shipping>
+      <input type="hidden" name="totalpris_fore_bekraftelse" value="249 kr" data-order-total>
+      <div class="order-subtotal-line"><p>Produkter: <strong data-order-subtotal-label>249 kr</strong></p><p>Frakt: <strong data-order-shipping-label>0 kr</strong></p><p>Summa: <strong data-order-total-label>249 kr</strong></p></div>
+      <p class="order-multiple-note">Hemleverans i Ulricehamn är gratis. Till övriga Sverige kostar frakten 99 kr per beställning, oavsett antal kuddar.</p>
       <div class="form-field"><label for="order-message">Meddelande <span>(valfritt)</span></label><textarea id="order-message" name="message" rows="3" maxlength="600" placeholder="Skriv gärna om du har någon fråga."></textarea></div>
       <p class="form-privacy-note">Vi använder uppgifterna för att hantera din förfrågan. <a href="./integritet.html" target="_blank" rel="noopener noreferrer">Läs hur vi behandlar personuppgifter.</a></p>
       <p class="order-email-note">Ett färdigt mejl öppnas. Kontrollera uppgifterna och tryck själv på Skicka. Förfrågan är inte bindande.</p>
@@ -175,7 +181,7 @@
       <details><summary>Varierar tyget?</summary><p>Ja. Vi syr örngotten av restmaterial, så tyg och mönster kan skilja sig mellan kuddarna.</p></details>
       <details><summary>Varför är innerkudden indelad i 2 × 6 fack?</summary><p>Facken delar upp vetet i mindre avdelningar och begränsar hur mycket det kan förflytta sig längs kudden.</p></details>
       <details><summary>Var kommer materialet ifrån?</summary><p>Örngotten sys av restmaterial från flera företag. Innerkudden kommer från Andersson &amp; Hjalmarsson och vetet från Skräddaregårdens Lantbruk i Trädet.</p></details>
-      <details><summary>Hur fungerar frakt och betalning?</summary><p>När du skickat en köpförfrågan återkommer vi med aktuell tillgänglighet, betalningssätt, fraktkostnad och leveransinformation. Du får veta totalpriset innan köpet bekräftas.</p></details>
+      <details><summary>Vad kostar leveransen?</summary><p>Vi erbjuder gratis hemleverans i Ulricehamn. Till övriga Sverige kostar frakten 99 kr per beställning. Du ser frakten och summan i förfrågan innan du skickar den. Betalningssätt och leveransinformation bekräftas via mejl.</p></details>
       <details><summary>Hur beställer jag?</summary><p>Fyll i formuläret på produktsidan. Ett färdigt mejl öppnas som du själv kontrollerar och skickar. Förfrågan är inte bindande; köpet bekräftas först när vi kommit överens via mejl.</p></details>
     </div>
   </div>
