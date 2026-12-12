@@ -1265,7 +1265,7 @@
 }
 .partner-type {
   margin: 0 0 13px;
-  color: #737d70;
+  color: #566252;
   font-size: 10px;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -1309,3 +1309,28 @@
   .partners-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .partner-card { padding: 21px; }
 }
+
+
+/* VeteRo 2.0: clear product story and consistent review proof. */
+.home-reviews-section { padding-block: clamp(42px, 5.5vw, 66px); }
+.home-reviews-section .customer-reviews-heading > p:last-child {
+  max-width: 520px; margin-top: 12px; color: #5f695e; font-size: 13px; line-height: 1.7;
+}
+.home-reviews-link { display: inline-flex; margin-top: 22px; }
+.product-construction-section {
+  padding: clamp(46px, 6vw, 76px) 0; background: #F0EDE5; border-block: 1px solid rgba(53,70,56,.14);
+}
+.product-construction-layout {
+  display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr);
+  gap: clamp(28px,6vw,76px); align-items: center;
+}
+.product-construction-copy h2 {
+  margin: 10px 0 14px; color: #28372c;
+  font: 400 clamp(32px,4vw,46px)/1.08 Georgia,"Times New Roman",serif; letter-spacing: -.04em;
+}
+.product-construction-copy > p:not(.eyebrow) { max-width: 440px; color: #50584d; font-size: 14px; line-height: 1.75; }
+.product-construction-copy .construction-caption { margin-top: 18px; color: #5f695e; font-size: 11px; }
+.product-construction-figure { margin: 0; min-width: 0; }
+.product-construction-figure svg { display: block; width: 100%; height: auto; }
+.product-construction-figure figcaption { margin-top: 10px; color: #566252; font-size: 11px; text-align: center; }
+@media(max-width:760px) { .product-construction-layout { grid-template-columns: minmax(0,1fr); gap: 20px; } }
