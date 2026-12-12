@@ -50,6 +50,7 @@
   if (orderForm) {
     const quantity = orderForm.querySelector("[data-order-quantity]");
     const delivery = orderForm.querySelector("[data-order-delivery]");
+    const city = orderForm.querySelector("[name='ort']");
     const subtotalField = orderForm.querySelector("[data-order-subtotal]");
     const subtotalLabel = orderForm.querySelector("[data-order-subtotal-label]");
     const shippingField = orderForm.querySelector("[data-order-shipping]");
@@ -68,8 +69,15 @@
       if (totalField) totalField.value = total + " kr";
       if (totalLabel) totalLabel.textContent = total + " kr";
     };
+    const syncDeliveryToCity = () => {
+      if (!city || !delivery) return;
+      const isLocal = city.value.trim().toLocaleLowerCase("sv-SE") === config.freeDeliveryLocality;
+      if (city.value.trim()) delivery.value = isLocal ? "ulricehamn" : "sweden";
+      updateSubtotal();
+    };
     quantity?.addEventListener("change", updateSubtotal);
     delivery?.addEventListener("change", updateSubtotal);
+    city?.addEventListener("input", syncDeliveryToCity);
     updateSubtotal();
   }
 
