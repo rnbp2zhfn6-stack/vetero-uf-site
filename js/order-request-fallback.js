@@ -12,7 +12,9 @@ if (form) {
 
   function createMessage(formData) {
     const quantity = Number(formData.get("antal") || 1);
-    const total = formData.get("varuvarde_exklusive_frakt") || (quantity * 249) + " kr";
+    const subtotal = formData.get("varuvarde_exklusive_frakt") || (quantity * 249) + " kr";
+    const shipping = formData.get("fraktkostnad") || "0 kr";
+    const total = formData.get("totalpris_fore_bekraftelse") || subtotal;
     return [
       "Hej VeteRo!",
       "",
@@ -22,8 +24,13 @@ if (form) {
       "E-post: " + (formData.get("email") || ""),
       "Antal kuddar: " + quantity,
       "Produkt: " + (formData.get("produkt") || "VeteRo vetekudde 15 × 60 cm"),
-      "Produktpris: " + total,
-      "Frakt: Jag vill gärna få fraktkostnaden bekräftad innan köp.",
+      "Leveranssätt: " + (formData.get("leverans") === "ulricehamn" ? "Gratis hemleverans i Ulricehamn" : "Frakt utanför Ulricehamn"),
+      "Leveransadress: " + (formData.get("adress") || ""),
+      "Postnummer: " + (formData.get("postnummer") || ""),
+      "Ort: " + (formData.get("ort") || ""),
+      "Produktpris: " + subtotal,
+      "Frakt: " + shipping,
+      "Summa: " + total,
       "",
       "Meddelande:",
       formData.get("message") || "Inget extra meddelande.",
