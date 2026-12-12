@@ -9,7 +9,8 @@
     currencyLabel: "kr",
     size: "15 × 60 cm",
     stockStatus: null,
-    shippingPrice: null,
+    shippingPrice: 99,
+    freeDeliveryLocality: "ulricehamn",
     shippingTime: null,
     paymentMethods: [],
     pickupDetails: null,
@@ -48,15 +49,27 @@
   const orderForm = document.querySelector("[data-order-request]");
   if (orderForm) {
     const quantity = orderForm.querySelector("[data-order-quantity]");
+    const delivery = orderForm.querySelector("[data-order-delivery]");
     const subtotalField = orderForm.querySelector("[data-order-subtotal]");
     const subtotalLabel = orderForm.querySelector("[data-order-subtotal-label]");
+    const shippingField = orderForm.querySelector("[data-order-shipping]");
+    const shippingLabel = orderForm.querySelector("[data-order-shipping-label]");
+    const totalField = orderForm.querySelector("[data-order-total]");
+    const totalLabel = orderForm.querySelector("[data-order-total-label]");
     const updateSubtotal = () => {
       const count = Math.max(1, Math.min(4, Number(quantity?.value) || 1));
       const subtotal = count * config.price;
+      const shipping = delivery?.value === "sweden" ? config.shippingPrice : 0;
+      const total = subtotal + shipping;
       if (subtotalField) subtotalField.value = subtotal + " kr";
       if (subtotalLabel) subtotalLabel.textContent = subtotal + " kr";
+      if (shippingField) shippingField.value = shipping + " kr";
+      if (shippingLabel) shippingLabel.textContent = shipping + " kr";
+      if (totalField) totalField.value = total + " kr";
+      if (totalLabel) totalLabel.textContent = total + " kr";
     };
     quantity?.addEventListener("change", updateSubtotal);
+    delivery?.addEventListener("change", updateSubtotal);
     updateSubtotal();
   }
 
