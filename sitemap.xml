@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://veterouf.com/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <image:image>
       <image:loc>https://veterouf.com/assets/vetero-product-main.webp</image:loc>
       <image:title>VeteRo med knytband i en varm hemmiljö</image:title>
@@ -34,6 +34,6 @@
     </image:image>
   </url>
   <url><loc>https://veterouf.com/material.html</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://veterouf.com/villkor.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://veterouf.com/integritet.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://veterouf.com/villkor.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://veterouf.com/integritet.html</loc><lastmod>2026-12-12</lastmod></url>
 </urlset>
