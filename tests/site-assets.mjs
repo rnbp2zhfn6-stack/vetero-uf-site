@@ -16,6 +16,16 @@ function fail(message) {
   process.exitCode = 1;
 }
 
+const brandCss = fs.readFileSync("site.css", "utf8");
+for (const token of ["#B1A99B", "#6F8569", "#E4D4C3", "Playfair Display", "Lora", "Arial"]) {
+  if (!brandCss.toLowerCase().includes(token.toLowerCase())) fail("Brand system is missing " + token + ".");
+}
+if (!brandCss.includes('font-family: "Playfair Display"') ||
+    !brandCss.includes('font-family: "Lora"') ||
+    !brandCss.includes('--sans: Arial, Helvetica, sans-serif')) {
+  fail("The VeteRo type system must define Playfair Display, Lora and Arial.");
+}
+
 for (const file of sourceFiles) {
   if (!fs.existsSync(file)) {
     fail("Missing file " + file);

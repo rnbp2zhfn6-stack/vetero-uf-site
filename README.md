@@ -62,3 +62,8 @@ Konfiguration:
 ## Publicering
 
 Webbplatsen använder GitHub Pages med domänen https://veterouf.com. Ändringar i granskningsgrenen `review/public-site-review-2026-11-30` är inte publicerade på `main`.
+
+
+## Varumärkessystem
+
+Webbplatsens gemensamma CSS samordnar VeteRos färger och typografi. Playfair Display används i rubriker, Lora i lästext och Arial i navigation och gränssnitt. Typsnittsfilerna levereras från versionslåsta Fontsource-paket via jsDelivr CDN; se integritetssidan för information om den externa förfrågan.

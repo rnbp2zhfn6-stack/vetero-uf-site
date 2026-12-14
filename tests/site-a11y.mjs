@@ -140,6 +140,33 @@ try {
         if (!(await page.locator(".hero-order-note").isVisible())) {
           fail("Homepage hero must explain that the inquiry is non-binding and shipping is confirmed by email.");
         }
+        if (viewport.name === "mobil-390") {
+          const firstScreen = await page.evaluate(() => {
+            const title = document.querySelector(".hero h1");
+            const primary = document.querySelector(".hero-actions .button");
+            const photo = document.querySelector(".hero-product-photo");
+            const rect = element => element.getBoundingClientRect();
+            const styleVisible = element => {
+              const style = getComputedStyle(element);
+              return style.display !== "none" && style.visibility !== "hidden" &&
+                Number(style.opacity) > 0.9;
+            };
+            return {
+              titleVisible: styleVisible(title) && rect(title).width > 0,
+              primaryVisible: styleVisible(primary) && rect(primary).width > 0,
+              titleTop: rect(title).top,
+              primaryBottom: rect(primary).bottom,
+              photoTop: rect(photo).top,
+              viewportHeight: window.innerHeight
+            };
+          });
+          if (!firstScreen.titleVisible || !firstScreen.primaryVisible ||
+              firstScreen.primaryBottom > firstScreen.viewportHeight ||
+              firstScreen.photoTop < firstScreen.primaryBottom) {
+            fail("Mobile homepage must show the headline and primary CTA before the product photo in the first viewport. " +
+              JSON.stringify(firstScreen));
+          }
+        }
       }
 
       if (pageInfo.name === "produkt" && viewport.name === "mobil-390") {
@@ -178,6 +205,9 @@ try {
         if (!marketPhotoAfterFaq) fail("The market photo should follow the product information and FAQ.");
         await page.locator("#order-name").fill("Testköpare");
         await page.locator("#order-email").fill("test@example.com");
+        await page.locator("#order-address").fill("Testgatan 1");
+        await page.locator("#order-postal").fill("523 30");
+        await page.locator("#order-city").fill("Ulricehamn");
         await page.locator("#order-message").fill("Testmeddelande från automatisk kontroll.");
         await page.locator("#order-quantity").selectOption("2");
         const privacyNote = page.locator(".form-privacy-note");
