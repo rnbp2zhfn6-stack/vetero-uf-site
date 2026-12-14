@@ -33,7 +33,7 @@
     compartments: {
       number:"03 / 06",title:"Två rader med sex fack",
       lede:"Innerkudden har exakt 2 × 6 sydda fack.",
-      description:"De tolv facken delar upp vetet i mindre avdelningar och begränsar hur mycket det kan förflytta sig längs kudden.",
+      description:"Innerkudden är indelad i 2 × 6 sydda fack. De tolv facken delar upp vetet i mindre avdelningar och begränsar hur mycket det kan förflytta sig längs kudden.",
       image:"./assets/vetero-innerkudde-detail.webp",alt:"Närbild av VeteRos innerkudde där de sydda facken syns",
       width:320,height:427,x:"50%",y:"39%",caption:"Originalfoto som visar innerkuddens sydda indelning."
     },
@@ -79,7 +79,7 @@
     point.style.setProperty("--point-x",detail.x);
     point.style.setProperty("--point-y",detail.y);
     point.textContent = detail.number.slice(0,2);
-    point.setAttribute("aria-label","Visa detalj: " + detail.title);
+    point.setAttribute("aria-label",detail.number.slice(0,2) + ". Visa detalj: " + detail.title);
     point.hidden = false;
     if (zoom) zoom.hidden = false;
     if (caption) caption.textContent = detail.caption;

@@ -1581,3 +1581,12 @@ button,input,textarea,select,label,
   .product-explorer-image-frame,.product-explorer-point,.product-explorer-options button,
   .product-construction-figure [data-construction-visual-layer] { transition:none !important; }
 }
+
+
+/* Footer prose sits on a dark field; retain accessible contrast. */
+.site-footer .footer-brand-block p,
+.site-footer .footer-note,
+.site-footer .footer-bottom,
+.site-footer .footer-links {
+  color: rgba(255,253,250,.9) !important;
+}
