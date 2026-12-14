@@ -5,7 +5,7 @@ Officiell webbplats för VeteRo UF i Ulricehamn.
 ## Webbplatsens filer
 
 - `index.html` – startsida med den interaktiva sektionen Jämför & testa VeteRo.
-- `product.html` – produktinformation, kundbetyg, lokalt bildgalleri, FAQ och köpförfrågan.
+- `product.html` – produktinformation, interaktiv produktutforskare, lokalt bildgalleri, FAQ och köpförfrågan.
 - `villkor.html` – köp- och leveransvillkor.
 - `integritet.html` – information om personuppgifter.
 - `qr-kod.html` – utskriftsvänlig QR-kod.
@@ -15,6 +15,7 @@ Officiell webbplats för VeteRo UF i Ulricehamn.
 - `js/site-config.js` – gemensamma värden för pris, e-post och storlek.
 - `js/vetero-storefront.js` – mobilmeny, produktbildens lightbox och kopiera e-post.
 - `js/vetero-effects-config.js` och `js/vetero-effects.js` – lätta effekter och läsprogress.
+- `js/product-explorer.js` – sex interaktiva produktdetaljer, bildmarkeringar, förstoring och lagerstyrd konstruktionsskiss.
 - `js/vetero-motion.js` – mjuka, engångsbaserade scrollentréer och diskreta mikrointeraktioner med stöd för reducerad rörelse.
 - `js/vetero-compare.js` – interaktiv konstruktionstestare, scenarier, jämförelse och köpförfrågegenerator.
 
@@ -24,7 +25,7 @@ Startsidan visar två schematiska principbilder: utan fack och VeteRo med fack. 
 
 De riktiga produktfotona ligger lokalt i `assets/`. Delningsbilden är en separat, förenklad illustration i formatet 1200 × 630 px. Produktbild och delningsbild ska inte blandas ihop.
 
-Ingen 3D-visare, AR-modell eller extern bild-/typsnittstjänst laddas av huvudsidorna.
+Ingen 3D-visare eller AR-modell används. Produktutforskaren använder riktiga lokala produktbilder, en lätt SVG-principskiss och vanlig JavaScript utan externa animationsbibliotek. Playfair Display och Lora levereras från versionslåsta Fontsource-filer via jsDelivr; se integritetssidan.
 
 ## Beställning
 
@@ -61,7 +62,7 @@ Konfiguration:
 
 ## Publicering
 
-Webbplatsen använder GitHub Pages med domänen https://veterouf.com. Ändringar i granskningsgrenen `review/public-site-review-2026-11-30` är inte publicerade på `main`.
+Webbplatsen använder GitHub Pages med domänen https://veterouf.com. Ändringar granskas i en separat gren och via pull request innan de slås ihop till `main`, som publiceras med GitHub Pages.
 
 
 ## Varumärkessystem

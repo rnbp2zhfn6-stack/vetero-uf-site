@@ -1,3 +1,11 @@
+## 14 december 2026 – interaktiv produktutforskare och enhetligt varumärkeslager
+
+- Lagt det slutliga varumärkeslagret sist i de gemensamma stilfilerna så att äldre regler inte längre skriver över Playfair Display, Lora, Arial och VeteRos färger.
+- Byggt en interaktiv produktutforskare med sex detaljer kopplade till befintliga originalfotografier: örngott, innerkudde, fack, knytband, mått och skötsel.
+- Lagt in responsiva bildmarkeringar och förstoring via den befintliga lightboxen. Ingen ny bildgenerering eller produktförvrängning används.
+- Gjort konstruktionsskissen interaktiv med tre lager: örngott, innerkudde och 2 × 6 fack. Den statiska grundskissen visas även utan JavaScript.
+- Utökat rörelsesamordningen och regressionstesterna utan att installera en ny animationsdependency.
+
 ## 7 december 2026 – Produktflöde och mobil bildvisning
 
 - Flyttat kundomdömen närmare köpförfrågan och återgett de kundkommentarer som VeteRo fått.
