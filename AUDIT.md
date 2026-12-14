@@ -190,3 +190,15 @@ Mät om mobil-LCP efter publicering. De största återstående möjligheterna i 
 - Ingen permanent parallax, kontinuerlig animation, autoplay eller externt animationsbibliotek har lagts till.
 
 **Status:** kod och testförväntningar är uppdaterade. GitHub Actions-resultat och verklig mobilupplevelse ska granskas innan ändringen betraktas som helt verifierad.
+
+
+## Uppdatering – gemensamt varumärkessystem, 14 december 2026
+
+- Det befintliga designsystemet har fått ett sammanhållet varumärkeslager i site.css, som redan laddas av samtliga sidor. HTML-struktur, produktgalleri, jämförelsefunktion, navigation, köpflöde, befintliga bilder och GitHub Pages-konfiguration behålls.
+- Typografihierarkin är konsekvent: Playfair Display för rubriker, Lora för lästext och Arial för navigation, formulär, knappar och övriga gränssnittselement.
+- VeteRos angivna färger används som grund: #B1A99B, #6F8569 och #E4D4C3. En mörkare grön ton används för text och primära knappar där den ljusare salviagröna inte ger tillräcklig kontrast mot vit text.
+- Playfair Display och Lora hämtas från versionslåsta Fontsource-filer via jsDelivr CDN. Det innebär en extern förfrågan för typsnitt. Integritetssidan beskriver nu den tekniska information som CDN-leverantören kan behandla. En helt självvärd lösning kräver att WOFF2-filerna läggs till i assets/fonts och att CSS-källorna ändras till lokala filer.
+- Enhetliga fokusmarkeringar, mobilanpassad spacing och stöd för prefers-reduced-motion ingår i varumärkeslagret.
+- Asset-testet kontrollerar att färg- och typografitokens finns i den gemensamma CSS-filen.
+- Ingen ändring har gjorts i DNS, HTTPS-inställningar, e-postflöde, betalning, lagerstatus eller leveransvillkor.
+- Kodändringarna behöver passera GitHub Actions och kontrolleras på den publicerade domänen innan de betraktas som helt verifierade.

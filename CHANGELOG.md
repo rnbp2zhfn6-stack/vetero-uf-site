@@ -238,3 +238,10 @@
 - Flyttar effekternas inställningsfil från renderingsblockerande laddning till en uppskjuten skriptladdning.
 - Behåller den omedelbara växlingen från no-js till js så att den avsedda layouten inte väntar på konfigurationsfilen.
 - Lägger till kontroller för förladdning, skriptordning och att effekterna faktiskt initieras före interaktion.
+
+
+## 14 december 2026 – gemensamt varumärkessystem
+
+- Samordnade Playfair Display, Lora och Arial med VeteRos färgpalett i webbplatsens gemensamma CSS.
+- Förtydligade integritetsinformationen om CDN-levererade typsnitt.
+- Utökade asset-kontrollen för designlagret.
