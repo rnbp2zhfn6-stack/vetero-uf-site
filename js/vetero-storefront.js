@@ -90,20 +90,23 @@ function closeLightbox() {
   previousFocus?.focus();
 }
 
-if (lightboxOpen) lightboxOpen.disabled = false;
-
-lightboxOpen?.addEventListener("click", () => {
-  if (!mainImage?.src || !lightboxImage || !lightbox) return;
+function openLightbox(sourceImage) {
+  if (!sourceImage?.src || !lightboxImage || !lightbox) return;
   previousFocus = document.activeElement;
-  lightboxImage.src = mainImage.src;
-  lightboxImage.alt = mainImage.alt || "VeteRo produktbild";
-  lightboxImage.width = mainImage.width || mainImage.naturalWidth || 720;
-  lightboxImage.height = mainImage.height || mainImage.naturalHeight || 1280;
+  lightboxImage.src = sourceImage.src;
+  lightboxImage.alt = sourceImage.alt || "VeteRo produktbild";
+  lightboxImage.width = sourceImage.width || sourceImage.naturalWidth || 720;
+  lightboxImage.height = sourceImage.height || sourceImage.naturalHeight || 1280;
   lightbox.classList.add("is-open");
   lightbox.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
   lightboxClose?.focus();
-});
+}
+
+if (lightboxOpen) lightboxOpen.disabled = false;
+lightboxOpen?.addEventListener("click", () => openLightbox(mainImage));
+const explorerZoom = $("[data-explorer-zoom]");
+explorerZoom?.addEventListener("click", () => openLightbox($("[data-explorer-image]")));
 
 lightboxClose?.addEventListener("click", closeLightbox);
 lightbox?.addEventListener("click", event => {

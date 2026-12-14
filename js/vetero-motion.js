@@ -44,6 +44,10 @@
     ".contact-grid > div",
     ".product-intro-explainer-top > div",
     ".product-photo-gallery",
+    ".product-explorer-intro",
+    ".product-explorer-visual",
+    ".product-explorer-panel",
+    ".product-construction-figure",
     ".buy-panel",
     ".customer-reviews-heading",
     ".product-care-panel",
@@ -68,6 +72,8 @@
     [".team-list", 56],
     [".customer-reviews-grid", 70],
     [".product-benefit-grid", 52],
+    [".product-explorer-options", 42],
+    [".product-construction-controls", 42],
     [".product-material-grid", 58],
     [".product-care-grid", 58],
     [".faq-list", 52],
@@ -82,13 +88,14 @@
   // Add restrained pointer interactions only to genuine content cards.
   document.querySelectorAll(
     ".partner-card, .material-story-step, .team-person, .product-benefit, " +
-    ".product-care-grid article, .customer-review-card, .vr-sim-card"
+    ".product-care-grid article, .customer-review-card, .vr-sim-card, " +
+    ".product-explorer-options button, .product-construction-controls button"
   ).forEach(node => node.classList.add("motion-hover"));
 
   // Product photography gets a very small hover response on pointer devices.
   document.querySelectorAll(
     ".hero-product-photo img, .team-photo img, .product-gallery-stage img, " +
-    ".product-event-photo img"
+    ".product-explorer-image-frame img, .product-event-photo img"
   ).forEach(node => node.classList.add("motion-media"));
 
   if (!targets.size) return;

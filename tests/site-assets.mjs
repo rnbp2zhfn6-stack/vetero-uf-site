@@ -406,3 +406,31 @@ if (!homepage.includes("material-story-steps") ||
     !homepage.includes("vetero-team.webp")) {
   fail("Homepage must include the material process and the real VeteRo team.");
 }
+
+const explorerHtml = fs.readFileSync("product.html", "utf8");
+const explorerScript = fs.readFileSync("js/product-explorer.js", "utf8");
+const explorerStyles = fs.readFileSync("site-refinement.css", "utf8");
+if (!explorerHtml.includes('data-product-explorer') ||
+    !explorerHtml.includes('./js/product-explorer.js')) {
+  fail("The product page must load the interactive product explorer.");
+}
+for (const key of ["fabric", "inner", "compartments", "ties", "dimensions", "care"]) {
+  if (!explorerHtml.includes('data-explorer-detail="' + key + '"') ||
+      !explorerScript.includes(key + ": {")) {
+    fail("The product explorer is missing the working detail: " + key);
+  }
+}
+for (const image of ["vetero-product-main.webp","vetero-innerkudde-detail.webp","vetero-knytband-detail.webp"]) {
+  if (!explorerScript.includes(image)) fail("The product explorer must use the supplied photograph " + image);
+}
+for (const layer of ["cover","inner","compartments"]) {
+  if (!explorerHtml.includes('data-construction-layer-button="' + layer + '"') ||
+      !explorerHtml.includes('data-construction-visual-layer="' + layer + '"')) {
+    fail("The layered construction diagram is missing " + layer);
+  }
+}
+for (const required of ["data-explorer-point","data-explorer-zoom","aria-pressed","prefers-reduced-motion"]) {
+  if (!explorerHtml.includes(required) && !explorerScript.includes(required) && !explorerStyles.includes(required)) {
+    fail("The product explorer is missing an interaction or accessibility feature: " + required);
+  }
+}

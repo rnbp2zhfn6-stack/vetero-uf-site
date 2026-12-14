@@ -175,6 +175,56 @@ try {
             !(await sizeDiagram.locator("svg[aria-labelledby]").count())) {
           fail("The product dimension diagram must be visible and accessible on mobile.");
         }
+
+        const explorer = page.locator("[data-product-explorer]");
+        if (await explorer.count() !== 1) fail("The interactive product explorer must appear once.");
+        const explorerOptions = explorer.locator("[data-explorer-detail]");
+        if (await explorerOptions.count() !== 6) fail("The product explorer must expose six genuine product details.");
+        await explorer.locator('[data-explorer-detail="inner"]').click();
+        const explorerImage = explorer.locator("[data-explorer-image]");
+        if (!(await explorerImage.getAttribute("src")).includes("vetero-innerkudde-detail.webp") ||
+            !(await explorer.locator("[data-explorer-title]").innerText()).includes("separat innerkudde")) {
+          fail("Selecting the inner pillow must show its genuine photo and description.");
+        }
+        await explorer.locator('[data-explorer-detail="compartments"]').click();
+        if (!(await explorer.locator("[data-explorer-description]").innerText()).includes("2 × 6") ||
+            await explorer.locator('[data-explorer-detail="compartments"]').getAttribute("aria-pressed") !== "true") {
+          fail("The compartment detail must explain the exact 2 × 6 construction and expose its selected state.");
+        }
+        await explorer.locator('[data-explorer-detail="ties"]').click();
+        if (!(await explorerImage.getAttribute("src")).includes("vetero-knytband-detail.webp") ||
+            !(await explorer.locator("[data-explorer-point]").isVisible())) {
+          fail("The ties detail must use the real knot photo and a visible image marker.");
+        }
+        const pointPosition = await explorer.locator("[data-explorer-point]").evaluate(node => ({
+          left: node.style.getPropertyValue("--point-x"),
+          top: node.style.getPropertyValue("--point-y")
+        }));
+        if (!pointPosition.left.endsWith("%") || !pointPosition.top.endsWith("%")) {
+          fail("Product image markers must use responsive positions within the actual image.");
+        }
+        await explorer.locator("[data-explorer-zoom]").click();
+        const explorerLightbox = page.locator("[data-lightbox]");
+        if (await explorerLightbox.getAttribute("aria-hidden") !== "false" ||
+            !(await explorerLightbox.locator("img").getAttribute("src")).includes("vetero-knytband-detail.webp")) {
+          fail("The explorer zoom control must open the existing accessible lightbox for the selected photo.");
+        }
+        await page.keyboard.press("Escape");
+        if (await explorerLightbox.getAttribute("aria-hidden") !== "true") {
+          fail("The shared product lightbox must close with Escape.");
+        }
+        const constructionControls = page.locator("[data-construction-controls]");
+        const coverLayerButton = page.locator('[data-construction-layer-button="cover"]');
+        if (!(await constructionControls.isVisible())) fail("The construction diagram must expose its interactive layer controls.");
+        await coverLayerButton.click();
+        if (await coverLayerButton.getAttribute("aria-pressed") !== "true" ||
+            !(await page.locator('[data-construction-visual-layer="cover"]').evaluate(node => node.classList.contains("is-highlighted")))) {
+          fail("The outer cover layer must be highlighted when selected.");
+        }
+        await coverLayerButton.click();
+        if (await coverLayerButton.getAttribute("aria-pressed") !== "false") {
+          fail("The construction layer selector must be reversible.");
+        }
         const purchaseTop = await page.locator("#bestall").evaluate(node => node.getBoundingClientRect().top + window.scrollY);
         const eventPhotoTop = await page.locator(".product-event-section").evaluate(node => node.getBoundingClientRect().top + window.scrollY);
         if (eventPhotoTop <= purchaseTop || await page.locator(".product-layout .product-event-photo").count()) {

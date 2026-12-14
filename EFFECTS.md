@@ -1,6 +1,6 @@
 # VeteRo – webbplatsens interaktioner
 
-**Uppdaterad:** 11 december 2026  
+**Uppdaterad:** 14 december 2026  
 **Granskad version:** `main`  
 **Publicering:** den mjuka animationslösningen ligger på `main` och publiceras via GitHub Pages.
 
@@ -9,7 +9,9 @@
 - Jämförelsen visar principen bakom en kudde utan fack och VeteRos sydda fack.
 - Reglaget lutar båda illustrationerna samtidigt och fungerar med tangentbord.
 - Illustrationerna är principbilder, inte en fysisk simulering.
-- Ingen 3D-visare, klickbar hotspot-modul eller roterbar kudde laddas.
+- En interaktiv produktutforskare använder sex valbara detaljer på VeteRos riktiga produktfoton: örngott, innerkudde, 2 × 6 fack, knytband, mått och skötsel.
+- Bildmarkeringar är placerade relativt respektive foto, och den valda bilden kan förstoras i samma tillgängliga lightbox som galleriet.
+- Konstruktionsskissen kan markera örngott, innerkudde eller de tolv facken. Alla lager syns även utan JavaScript.
 - Produkt- och teamfotografierna hämtas från lokala WebP-filer i `assets/`.
 
 ## Produktsidan
@@ -23,7 +25,7 @@
 - Mobilmenyn kan öppnas och stängas med knappen och Escape.
 - Läsprogress och diskret headerförminskning används när effekterna är aktiverade.
 - Reducerad rörelse respekteras.
-- Huvudsidorna laddar inte bilder eller typsnitt från Wix eller Google.
+- Produktbilderna ligger lokalt. Playfair Display och Lora hämtas från versionslåsta Fontsource-filer via jsDelivr; detta beskrivs på integritetssidan.
 
 ## Medvetet inte implementerat
 - Ingen 3D-modell, AR eller fysiksimulering.
@@ -33,6 +35,13 @@
 
 ## Kvalitetskontroll
 GitHub Actions kör länk-, Schema.org-, asset-, Playwright/axe- och Lighthouse-kontroller. Den kontrollerar även domänens HTTP/HTTPS-omdirigering och response headers. Rapporter sparas som GitHub Actions-artifacts.
+
+## Produktutforskare – 14 december 2026
+
+- Sex produktdetaljer är kopplade till tre verkliga VeteRo-bilder. Inga genererade produktbilder eller påhittade konstruktioner används.
+- Förstoring använder den befintliga lightboxen, med fokusåtergång och Escape-stängning.
+- Lagerknapparna markerar örngott, separat innerkudde och 2 × 6 fack i en förenklad SVG-skiss.
+- Inga nya externa paket har lagts till. GSAP, ScrollTrigger, Rive, Lottie, Three.js och WebGL används inte eftersom upplevelsen inte behöver dem.
 
 ## Tillgänglighet
 - Grundinformation och bilder är synliga även utan JavaScript.
