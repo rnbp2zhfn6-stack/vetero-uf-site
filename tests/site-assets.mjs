@@ -20,9 +20,9 @@ const brandCss = fs.readFileSync("site.css", "utf8");
 for (const token of ["#B1A99B", "#6F8569", "#E4D4C3", "Playfair Display", "Lora", "Arial"]) {
   if (!brandCss.toLowerCase().includes(token.toLowerCase())) fail("Brand system is missing " + token + ".");
 }
-if (!/font-family:\\s*"Playfair Display"/i.test(brandCss) ||
-    !/font-family:\\s*"Lora"/i.test(brandCss) ||
-    !/font-family:\\s*Arial/i.test(brandCss)) {
+if (!brandCss.includes('font-family: "Playfair Display"') ||
+    !brandCss.includes('font-family: "Lora"') ||
+    !brandCss.includes('--sans: Arial, Helvetica, sans-serif')) {
   fail("The VeteRo type system must define Playfair Display, Lora and Arial.");
 }
 

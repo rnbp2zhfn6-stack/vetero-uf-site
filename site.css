@@ -906,3 +906,6 @@ button, input, textarea, select, .site-header, .nav, .eyebrow,
     transition-duration: .01ms !important;
   }
 }
+
+/* Accent text uses the darker brand green to meet WCAG AA contrast. */
+.hero h1 em, .section-heading h2 em { color: var(--green) !important; }
