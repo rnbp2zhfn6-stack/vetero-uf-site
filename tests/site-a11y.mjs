@@ -178,6 +178,9 @@ try {
         if (!marketPhotoAfterFaq) fail("The market photo should follow the product information and FAQ.");
         await page.locator("#order-name").fill("Testköpare");
         await page.locator("#order-email").fill("test@example.com");
+        await page.locator("#order-address").fill("Testgatan 1");
+        await page.locator("#order-postal").fill("523 30");
+        await page.locator("#order-city").fill("Ulricehamn");
         await page.locator("#order-message").fill("Testmeddelande från automatisk kontroll.");
         await page.locator("#order-quantity").selectOption("2");
         const privacyNote = page.locator(".form-privacy-note");

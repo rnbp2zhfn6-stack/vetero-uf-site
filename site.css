@@ -883,7 +883,7 @@ button, input, textarea, select, .site-header, .nav, .eyebrow,
 .stock { color: var(--green); }
 .stock:before { background: var(--sage); }
 .stock.out { color: #8A3F35; }
-.breadcrumbs a { color: var(--green); }
+.breadcrumbs a { color: var(--green); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .skip-link { background: var(--green); color: var(--white); }
 @media (min-width: 1000px) {
   .hero-grid { gap: clamp(42px, 5.6vw, 82px); }
