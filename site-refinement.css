@@ -1352,3 +1352,40 @@
 .materials-partner-links a { padding:17px 0; border-bottom:1px solid rgba(53,70,56,.2); color:#354638; font-size:13px; text-decoration:underline; text-underline-offset:4px; }
 .materials-cta-section { padding:clamp(42px,6vw,72px) 0; background:#F0EDE5; }
 @media(max-width:760px){.materials-origin-grid,.materials-local-grid{grid-template-columns:minmax(0,1fr);gap:12px}.materials-local-grid{gap:24px}}
+
+
+/* Mobile homepage hero: lead with the product proposition and visible CTA. */
+@media (max-width: 760px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .hero-copy {
+    order: -1;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-product-photo {
+    order: 0;
+  }
+  .hero h1.hero-logo-title {
+    margin: 14px 0 18px;
+  }
+  .hero h1.hero-logo-title span {
+    font-size: clamp(50px, 12vw, 66px);
+    line-height: 1;
+  }
+  .hero-copy > p:not(.eyebrow) {
+    max-width: 44ch;
+    margin-bottom: 18px;
+  }
+  .hero-actions .button {
+    width: 100%;
+  }
+  /* The first-screen message must never depend on scroll-reveal timing. */
+  html.motion-ready .hero-copy > .motion-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
