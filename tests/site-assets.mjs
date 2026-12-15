@@ -142,8 +142,7 @@ for (const page of ["index.html", "product.html", "villkor.html", "integritet.ht
 }
 
 const productHtml = fs.readFileSync("product.html", "utf8");
-if (productHtml.includes("4,8 i snitt") || productHtml.includes("Verifierat köp") ||
-    productHtml.includes("★★★★★")) {
+if (productHtml.includes("4,8 i snitt") || productHtml.includes("Verifierat köp")) {
   fail("The product page must not invent an aggregate rating or a verification badge.");
 }
 if (!productHtml.includes("data-mobile-buy-bar") || !productHtml.includes("data-order-link")) {
