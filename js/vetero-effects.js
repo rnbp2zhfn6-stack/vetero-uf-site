@@ -10,27 +10,55 @@ if (!isEnabled("grainDemo")) {
 if (isEnabled("stickyGallery")) document.documentElement.classList.add("effects-sticky-gallery");
 if (isEnabled("faqMotion") && !reduceMotion) document.documentElement.classList.add("effects-faq-motion");
 
-/* 2. Scroll-historien använder vanliga dokumentflödet.
-   Ingen pinning, snap eller låst scroll. */
+/* 2. Scroll-historien använder vanligt dokumentflöde och en sticky bildpanel.
+   Ingen scroll-låsning, snap eller horisontell scrolltvingning. */
 if (isEnabled("scrollStory")) {
-  const steps = [...document.querySelectorAll("[data-story-step]")];
-  const links = [...document.querySelectorAll("[data-story-link]")];
+  const story = document.querySelector("[data-material-story]");
+  const steps = story ? [...story.querySelectorAll("[data-story-step]")] : [];
+  const links = story ? [...story.querySelectorAll("[data-story-link]")] : [];
+  const images = story ? [...story.querySelectorAll("[data-material-story-image]")] : [];
+  const currentLabel = story?.querySelector("[data-material-story-current]");
+  const progress = story?.querySelector("[data-material-story-progress]");
 
   if (steps.length && "IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(entries => {
-      const current = entries
-        .filter(entry => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    const activate = step => {
+      const index = steps.indexOf(step);
+      if (index < 0) return;
+      const key = step.dataset.materialStoryStep;
 
-      if (!current) return;
       links.forEach(link => {
-        if (link.getAttribute("href") === "#" + current.target.id) {
+        if (link.getAttribute("href") === "#" + step.id) {
           link.setAttribute("aria-current", "step");
         } else {
           link.removeAttribute("aria-current");
         }
       });
-    }, { threshold: [0.25, 0.5, 0.75], rootMargin: "-15% 0px -35% 0px" });
+
+      images.forEach(image => {
+        const active = image.dataset.materialStoryImage === key;
+        image.hidden = !active;
+        image.classList.toggle("is-active", active);
+        image.setAttribute("aria-hidden", String(!active));
+      });
+
+      if (currentLabel) currentLabel.textContent = String(index + 1).padStart(2, "0");
+      if (progress) progress.style.width = ((index + 1) / steps.length * 100) + "%";
+      story.dataset.activeStory = key;
+    };
+
+    links.forEach(link => {
+      link.addEventListener("click", () => {
+        const target = steps.find(step => "#" + step.id === link.getAttribute("href"));
+        if (target) activate(target);
+      });
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      const current = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (current) activate(current.target);
+    }, { threshold: [0.2, 0.35, 0.5, 0.65], rootMargin: "-18% 0px -32% 0px" });
 
     steps.forEach(step => observer.observe(step));
   }
@@ -78,8 +106,6 @@ if (isEnabled("grainDemo")) {
         let maxY;
 
         if (type === "divided") {
-          // Six lengthwise compartments, each split into two channels.
-          // Keep every grain inside one of the 16 separate cells.
           const compartment = Math.floor(i / grainsPerCompartment);
           const column = Math.floor(compartment / 2);
           const row = compartment % 2;
@@ -141,7 +167,6 @@ if (isEnabled("grainDemo")) {
       });
 
       particles.divided.forEach(particle => {
-        // Varje fack behåller sina korn. De kan röra sig inom facket, men inte vidare till nästa.
         const edge = toRight ? particle.maxX : particle.minX;
         const x = particle.x + (edge - particle.x) * progress * 0.78;
         const y = particle.y + (particle.maxY - particle.y) * progress * 0.12;
@@ -248,4 +273,3 @@ if (isEnabled("scrollProgress")) {
     }
   }
 }
-

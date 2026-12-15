@@ -17,6 +17,7 @@ Officiell webbplats för VeteRo UF i Ulricehamn.
 - `js/vetero-effects-config.js` och `js/vetero-effects.js` – lätta effekter och läsprogress.
 - `js/product-explorer.js` – sex interaktiva produktdetaljer, bildmarkeringar, förstoring och lagerstyrd konstruktionsskiss.
 - `js/vetero-motion.js` – mjuka, engångsbaserade scrollentréer och diskreta mikrointeraktioner med stöd för reducerad rörelse.
+- `js/vetero-effects.js` – scrollprogress, scrollstyrd materialberättelse och mobilens snabba köpfält.
 - `js/vetero-compare.js` – interaktiv konstruktionstestare, scenarier, jämförelse och köpförfrågegenerator.
 
 ## Konstruktion och produktbilder
@@ -68,3 +69,7 @@ Webbplatsen använder GitHub Pages med domänen https://veterouf.com. Ändringar
 ## Varumärkessystem
 
 Webbplatsens gemensamma CSS samordnar VeteRos färger och typografi. Playfair Display används i rubriker, Lora i lästext och Arial i navigation och gränssnitt. Typsnittsfilerna levereras från versionslåsta Fontsource-paket via jsDelivr CDN; se integritetssidan för information om den externa förfrågan.
+
+## Redaktionell upplevelse
+
+Startsidan berättar om VeteRos tre produktdelar med en sticky originalbild på större skärmar, kapitelstyrning och diskreta bildmasker. Mobilvyn använder vanligt dokumentflöde. Inbyggda View Transitions används när webbläsaren stöder dem; ingen extern animationsmotor krävs.
