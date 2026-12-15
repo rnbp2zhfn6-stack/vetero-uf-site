@@ -125,6 +125,7 @@ try {
       if (pageInfo.name === "produkt" && viewport.name === "mobil-390") {
         await page.locator("#order-name").fill("Testköpare");
         await page.locator("#order-email").fill("test@example.com");
+        await page.locator("#order-address").fill("Testgatan 1");
         await page.locator("#order-postal").fill("523 30");
         await page.locator("#order-city").fill("Ulricehamn");
         await page.locator("#order-message").fill("Testmeddelande från automatisk kontroll.");
