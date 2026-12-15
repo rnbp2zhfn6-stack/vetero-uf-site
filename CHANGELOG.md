@@ -1,3 +1,12 @@
+## 15 december 2026 – scrollstyrd materialberättelse och rörelseförfining
+
+- Ersatt den tidigare enkla materialraden på startsidan med en redaktionell berättelse i tre kapitel: örngott, separat innerkudde och knytband.
+- Kopplat varje kapitel till ett befintligt originalfoto. Den aktiva bilden, kapitelräknaren, förloppslinjen och ankarnavigeringen följer läsarens position via IntersectionObserver.
+- Lagt till en sticky bildpanel på större skärmar och tagit bort sticky-beteendet på mobil för att behålla läsbarheten.
+- Lagt till diskreta clip-path-bildövergångar och inbyggda View Transitions för interna sidbyten där webbläsaren stöder det.
+- Förstärkt regressionstesterna för de tre kapitlen, de lokala bildresurserna och mobilens snabba köpfält.
+- Ingen scroll-låsning, kontinuerlig parallax, genererad produktbild eller extern animationsdependency har lagts till.
+
 ## 14 december 2026 – interaktiv produktutforskare och enhetligt varumärkeslager
 
 - Lagt det slutliga varumärkeslagret sist i de gemensamma stilfilerna så att äldre regler inte längre skriver över Playfair Display, Lora, Arial och VeteRos färger.

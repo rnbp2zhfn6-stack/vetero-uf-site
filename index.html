@@ -127,19 +127,74 @@
   </div>
 </section>
 
-<section class="section material-section" id="material" aria-labelledby="material-title">
-  <div class="wrap">
+<section class="section material-section material-story-section" id="material" aria-labelledby="material-title">
+  <div class="wrap material-story-shell" data-material-story>
     <div class="material-story-heading">
-      <p class="eyebrow">Material</p>
-      <h2 id="material-title">Vi tar vara på tyg som redan finns.</h2>
-      <p>Örngotten sys av restmaterial. Vetet kommer från Skräddaregårdens Lantbruk i Trädet.</p>
+      <p class="eyebrow">Material &amp; tillverkning</p>
+      <h2 id="material-title">Tre delar. En kudde med en tydlig historia.</h2>
+      <p>Följ VeteRo från yttertyg till innerkudde. Varje del har sin egen funktion och sitt eget ursprung.</p>
     </div>
-    <div class="material-story-steps">
-      <article class="material-story-step"><div><p class="material-story-label">Örngott</p><h3>Restmaterial från flera företag</h3><p>Sys och färdigställs i Ulricehamn.</p></div></article>
-      <article class="material-story-step"><div><p class="material-story-label">Innerkudde</p><h3>Andersson &amp; Hjalmarsson</h3></div></article>
-      <article class="material-story-step"><div><p class="material-story-label">Vete</p><h3>Skräddaregårdens Lantbruk</h3><p>Från Trädet.</p></div></article>
+
+    <div class="material-story-layout">
+      <div class="material-story-visual" role="group" aria-label="Originalbilder av VeteRos olika delar">
+        <div class="material-story-image-stage">
+          <figure class="material-story-image is-active" data-material-story-image="cover" aria-hidden="false">
+            <img src="./assets/vetero-product-main.webp"
+                 alt="VeteRo-vetekudde med örngott av restmaterial och knytband, fotograferad i hemmiljö"
+                 width="720" height="1280" loading="lazy" decoding="async">
+            <figcaption>01 / 03 <span>Örngottet</span></figcaption>
+          </figure>
+          <figure class="material-story-image" data-material-story-image="inner" hidden aria-hidden="true">
+            <img src="./assets/vetero-innerkudde-detail.webp"
+                 alt="VeteRos separata innerkudde där indelningen i sydda fack syns"
+                 width="320" height="427" loading="lazy" decoding="async">
+            <figcaption>02 / 03 <span>Innerkudden</span></figcaption>
+          </figure>
+          <figure class="material-story-image" data-material-story-image="ties" hidden aria-hidden="true">
+            <img src="./assets/vetero-knytband-detail.webp"
+                 alt="Närbild av VeteRos örngott och knytband vid kortsidan"
+                 width="400" height="533" loading="lazy" decoding="async">
+            <figcaption>03 / 03 <span>Knytbanden</span></figcaption>
+          </figure>
+        </div>
+        <div class="material-story-meter" aria-hidden="true">
+          <span class="material-story-meter-count"><span data-material-story-current>01</span> / 03</span>
+          <span class="material-story-meter-track"><span data-material-story-progress></span></span>
+        </div>
+        <nav class="material-story-nav" aria-label="Hoppa mellan produktens delar">
+          <a href="#material-story-cover" data-story-link aria-current="step"><span>01</span> Örngott</a>
+          <a href="#material-story-inner" data-story-link><span>02</span> Innerkudde</a>
+          <a href="#material-story-ties" data-story-link><span>03</span> Knytband</a>
+        </nav>
+      </div>
+
+      <div class="material-story-chapters">
+        <article class="material-story-step" id="material-story-cover" data-story-step data-material-story-step="cover">
+          <p class="material-story-index">01 <span>Yttersta lagret</span></p>
+          <h3>Örngott av restmaterial.</h3>
+          <p>Örngotten sys av restmaterial från flera företag och färdigställs i Ulricehamn. Vilka textilier som finns tillgängliga kan variera, så tyg och mönster kan skilja sig mellan olika kuddar.</p>
+          <a class="material-story-inline-link" href="./material.html">Läs om materialens ursprung <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="material-story-step" id="material-story-inner" data-story-step data-material-story-step="inner">
+          <p class="material-story-index">02 <span>Insidan</span></p>
+          <h3>En separat innerkudde.</h3>
+          <p>Innerkudden kommer från Andersson &amp; Hjalmarsson. Den ligger separat inuti örngottet och innehåller vetefyllningen.</p>
+          <p class="material-story-detail">Innerkudden är indelad i exakt 2 × 6 sydda fack.</p>
+        </article>
+        <article class="material-story-step" id="material-story-ties" data-story-step data-material-story-step="ties">
+          <p class="material-story-index">03 <span>Fästpunkterna</span></p>
+          <h3>Knytband i båda ändar.</h3>
+          <p>Band sitter vid båda kortsidorna. De gör att du kan fästa vetekudden där den används.</p>
+          <a class="material-story-inline-link" href="./product.html#produktinfo">Se mått och alla produktdetaljer <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
     </div>
-    <a class="text-link material-story-link" href="./product.html#produktinfo">Se alla produktdetaljer <span aria-hidden="true">↗</span></a>
+
+    <div class="material-story-origin">
+      <span class="material-story-origin-mark" aria-hidden="true">V</span>
+      <p><strong>Vetefyllningen</strong> kommer från Skräddaregårdens Lantbruk i Trädet.</p>
+      <a href="./material.html">Möt samarbetena bakom VeteRo <span aria-hidden="true">↗</span></a>
+    </div>
   </div>
 </section>
 

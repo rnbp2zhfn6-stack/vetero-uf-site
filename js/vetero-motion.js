@@ -27,14 +27,14 @@
     });
   };
 
-  // Hero and main section introductions.
   stagger(".hero-copy > *", 64);
   [
     ".hero-product-photo",
     ".vr-lab-heading",
     ".vr-sim-controls",
     ".material-story-heading",
-    ".material-story-link",
+    ".material-story-visual",
+    ".material-story-origin",
     ".partners-heading",
     ".partners-closing",
     ".about-intro .section-heading",
@@ -64,10 +64,9 @@
     ".footer-main > .footer-links"
   ].forEach(addAll);
 
-  // Small, coordinated entrances for repeated content.
   [
     [".vr-sim-grid", 62],
-    [".material-story-steps", 62],
+    [".material-story-chapters", 78],
     [".partners-grid", 70],
     [".team-list", 56],
     [".customer-reviews-grid", 70],
@@ -85,17 +84,15 @@
 
   addAll(".faq-list > details, .product-faq-list > details, .legal-page .legal-section");
 
-  // Add restrained pointer interactions only to genuine content cards.
   document.querySelectorAll(
     ".partner-card, .material-story-step, .team-person, .product-benefit, " +
     ".product-care-grid article, .customer-review-card, .vr-sim-card, " +
-    ".product-explorer-options button, .product-construction-controls button"
+    ".product-explorer-options button, .product-construction-controls button, .material-story-nav a"
   ).forEach(node => node.classList.add("motion-hover"));
 
-  // Product photography gets a very small hover response on pointer devices.
   document.querySelectorAll(
     ".hero-product-photo img, .team-photo img, .product-gallery-stage img, " +
-    ".product-explorer-image-frame img, .product-event-photo img"
+    ".product-explorer-image-frame img, .product-event-photo img, .material-story-image img"
   ).forEach(node => node.classList.add("motion-media"));
 
   if (!targets.size) return;
@@ -115,7 +112,6 @@
 
   targets.forEach(node => observer.observe(node));
 
-  // If the preference changes while the page is open, reveal everything immediately.
   const respectPreferenceChange = event => {
     if (!event.matches) return;
     observer.disconnect();
