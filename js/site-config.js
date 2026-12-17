@@ -9,7 +9,7 @@
     currencyLabel: "kr",
     size: "15 × 60 cm",
     stockStatus: null,
-    shippingPrice: 99,
+    shippingPrice: null,
     freeDeliveryLocality: "ulricehamn",
     shippingTime: null,
     paymentMethods: [],
@@ -60,14 +60,15 @@
     const updateSubtotal = () => {
       const count = Math.max(1, Math.min(4, Number(quantity?.value) || 1));
       const subtotal = count * config.price;
-      const shipping = delivery?.value === "sweden" ? config.shippingPrice : 0;
-      const total = subtotal + shipping;
+      const isLocalDelivery = delivery?.value === "ulricehamn";
+      const shippingText = isLocalDelivery ? "0 kr" : "Meddelas efter förfrågan";
+      const totalText = isLocalDelivery ? subtotal + " kr" : "Bekräftas via mejl";
       if (subtotalField) subtotalField.value = subtotal + " kr";
       if (subtotalLabel) subtotalLabel.textContent = subtotal + " kr";
-      if (shippingField) shippingField.value = shipping + " kr";
-      if (shippingLabel) shippingLabel.textContent = shipping + " kr";
-      if (totalField) totalField.value = total + " kr";
-      if (totalLabel) totalLabel.textContent = total + " kr";
+      if (shippingField) shippingField.value = shippingText;
+      if (shippingLabel) shippingLabel.textContent = isLocalDelivery ? "0 kr" : "Meddelas via mejl";
+      if (totalField) totalField.value = totalText;
+      if (totalLabel) totalLabel.textContent = totalText;
     };
     const syncDeliveryToCity = () => {
       if (!city || !delivery) return;
