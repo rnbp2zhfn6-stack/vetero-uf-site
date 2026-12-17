@@ -3,8 +3,8 @@
   "use strict";
 
   const settings = {
-    scrollStory: true,
-    grainDemo: true,
+    scrollStory: false,
+    grainDemo: false,
     stickyPurchaseBar: true,
     stickyGallery: true,
     headerShrink: true,
