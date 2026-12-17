@@ -78,38 +78,22 @@
     </figure>
 
     <p class="product-guide-note"><strong>Ta ut innerkudden ur örngottet före uppvärmning. Värm bara innerkudden.</strong> Följ bruksanvisningen som följer med.</p>
-    <form class="order-request-form" id="order-request" data-order-request>
-      <input type="hidden" name="produkt" value="Vetekudde med knytband 15 × 60 cm">
-      <input type="hidden" name="produktpris" value="249 kr per kudde">
+    <section class="order-request-form order-mail-card" id="order-request" aria-labelledby="order-request-title">
       <div class="order-request-heading">
-        <p class="eyebrow">Beställningsförfrågan</p><h2>Fråga om vetekudden</h2>
-        <p>Fyll i dina uppgifter så öppnas ett färdigt mejl. Vi återkommer med fraktpris och betalningsinformation innan du bestämmer dig.</p>
+        <p class="eyebrow">Beställningsförfrågan</p>
+        <h2 id="order-request-title">Beställ via mejl</h2>
+        <p>Tryck på knappen så öppnas ett färdigt mejl till oss. Fyll i den korta mallen och tryck på Skicka.</p>
       </div>
-      <div class="form-field"><label for="order-name">Namn</label><input id="order-name" name="name" type="text" autocomplete="name" maxlength="100" required></div>
-      <div class="form-field"><label for="order-email">E-postadress</label><input id="order-email" name="email" type="email" autocomplete="email" maxlength="160" required></div>
-      <div class="form-field"><label for="order-quantity">Antal kuddar</label><select id="order-quantity" name="antal" data-order-quantity><option value="1">1 kudde</option><option value="2">2 kuddar</option><option value="3">3 kuddar</option><option value="4">4 kuddar</option></select></div>
-      <div class="form-field"><label for="order-delivery">Leverans</label><select id="order-delivery" name="leverans" data-order-delivery required><option value="" selected disabled>Välj leveranssätt</option><option value="ulricehamn">Gratis hemleverans i Ulricehamn</option><option value="sweden">Annan ort · fraktpris meddelas via mejl</option></select></div>
-      <div class="form-field"><label for="order-address">Leveransadress</label><input id="order-address" name="adress" type="text" autocomplete="street-address" maxlength="180" required placeholder="Gatuadress och nummer"></div>
-      <div class="form-field"><label for="order-postal">Postnummer</label><input id="order-postal" name="postnummer" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="12" required></div>
-      <div class="form-field"><label for="order-city">Ort</label><input id="order-city" name="ort" type="text" autocomplete="address-level2" maxlength="80" required placeholder="Ulricehamn eller annan ort"></div>
-      <input type="hidden" name="varuvarde_exklusive_frakt" value="249 kr" data-order-subtotal>
-      <input type="hidden" name="fraktkostnad" value="Meddelas efter förfrågan" data-order-shipping>
-      <input type="hidden" name="totalpris_fore_bekraftelse" value="Bekräftas via mejl" data-order-total>
-      <div class="order-subtotal-line"><p>Produkter: <strong data-order-subtotal-label>249 kr</strong></p><p>Frakt: <strong data-order-shipping-label>Meddelas via mejl</strong></p><p>Summa: <strong data-order-total-label>Bekräftas via mejl</strong></p></div>
-      <ol class="order-process" aria-label="Så fungerar köpet">
-        <li><strong>Skicka förfrågan</strong><span>Berätta hur många kuddar du vill ha och vart de ska skickas.</span></li>
-        <li><strong>Vi räknar frakten</strong><span>För andra orter beräknar vi frakten utifrån vikt och paketstorlek.</span></li>
-        <li><strong>Du tar ställning</strong><span>Du får totalpriset innan du tackar ja till köpet.</span></li>
-      </ol>
-      <p class="order-multiple-note">Hemleverans i Ulricehamn är gratis. För andra orter räknar vi ut frakten när vi vet beställningens vikt och paketstorlek. Vi mejlar priset innan du behöver bestämma dig.</p>
-      <div class="form-field"><label for="order-message">Meddelande <span>(valfritt)</span></label><textarea id="order-message" name="message" rows="3" maxlength="600" placeholder="Skriv gärna om du har någon fråga."></textarea></div>
-      <p class="form-privacy-note">Vi använder uppgifterna för att hantera din förfrågan. <a href="./integritet.html" target="_blank" rel="noopener noreferrer">Läs hur vi behandlar personuppgifter.</a></p>
-      <p class="order-email-note">Ett färdigt mejl öppnas med dina uppgifter. Kontrollera det och tryck själv på Skicka. Förfrågan är inte bindande.</p>
+      <div class="order-subtotal-line" aria-label="Pris och leverans">
+        <p>Vetekudde <strong>249 kr/st</strong></p>
+        <p>Hemleverans i Ulricehamn <strong>Gratis</strong></p>
+        <p>Övriga orter <strong>Frakt räknas ut efter förfrågan</strong></p>
+      </div>
+      <p class="order-multiple-note">För leverans utanför Ulricehamn räknar vi frakten utifrån paketets vikt och storlek. Du får totalpriset via mejl och godkänner det innan beställningen bekräftas.</p>
+      <a class="button buy-button" href="mailto:vetero.uf@gmail.com?subject=Best%C3%A4llningsf%C3%B6rfr%C3%A5gan%20VeteRo&amp;body=Hej%20VeteRo!%0D%0A%0D%0AJag%20vill%20best%C3%A4lla%20vetekuddar.%0D%0A%0D%0AAntal%20kuddar%3A%0D%0ANamn%3A%0D%0ATelefonnummer%3A%0D%0ALeveransort%20och%20postnummer%3A%0D%0AGatuadress%3A%0D%0A%0D%0A%C3%96vrigt%3A%0D%0A%0D%0AJag%20f%C3%B6rst%C3%A5r%20att%20detta%20%C3%A4r%20en%20f%C3%B6rfr%C3%A5gan.%20Jag%20godk%C3%A4nner%20totalpriset%20inklusive%20frakt%20innan%20best%C3%A4llningen%20bekr%C3%A4ftas.">Skapa beställningsmejl</a>
+      <p class="order-email-note">Mejlet skickas inte automatiskt. Kontrollera mallen och tryck själv på Skicka. Då kommer förfrågan direkt till VeteRo UF.</p>
       <p class="order-terms-note"><a href="./villkor.html">Läs köp- och leveransvillkor</a>.</p>
-      <button class="button buy-button" type="submit">Öppna mejlförfrågan</button>
-
-      <noscript><p class="form-noscript-note">För att skicka en förfrågan behöver du e-post. Mejla <a href="mailto:vetero.uf@gmail.com">vetero.uf@gmail.com</a> och ange namn, e-postadress, antal kuddar och eventuella frågor.</p></noscript>
-    </form>
+    </section>
     
   </section>
 </div></div>
