@@ -13,8 +13,8 @@ if (form) {
   function createMessage(formData) {
     const quantity = Number(formData.get("antal") || 1);
     const subtotal = formData.get("varuvarde_exklusive_frakt") || (quantity * 249) + " kr";
-    const shipping = formData.get("fraktkostnad") || "0 kr";
-    const total = formData.get("totalpris_fore_bekraftelse") || subtotal;
+    const shipping = formData.get("fraktkostnad") || "Meddelas efter förfrågan";
+    const total = formData.get("totalpris_fore_bekraftelse") || "Bekräftas via mejl";
     return [
       "Hej VeteRo!",
       "",
