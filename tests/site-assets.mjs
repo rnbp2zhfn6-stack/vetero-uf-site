@@ -133,6 +133,7 @@ for (const page of ["index.html", "product.html", "villkor.html", "integritet.ht
     "https://veterouf.com/product.html",
     "https://veterouf.com/index.html#kornen",
     "https://veterouf.com/material.html",
+    "https://veterouf.com/bruksanvisning.html",
     "https://veterouf.com/index.html#om-oss"
   ];
   const actual = [...nav.matchAll(/href="([^"]+)"/g)].map(match => match[1]);
