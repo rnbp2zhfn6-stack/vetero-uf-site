@@ -488,3 +488,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .material-story-step { min-height: 0; padding-block: 20px; }
   .header-guide-link { min-height: 38px; font-size: 9px; }
 }
+
+/* Respect the hidden state used by the scroll-story controller. */
+.material-story-visual img[hidden] { display: none !important; }
+@media(max-width:390px) {
+  .header-guide-link { display: none; }
+}
